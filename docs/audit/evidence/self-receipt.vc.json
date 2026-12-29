@@ -1,0 +1,73 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "OmniRustVerificationReceipt"
+  ],
+  "id": "urn:omni-rust:receipt:9024799b6d8fac07",
+  "issuer": "did:key:omni-rust",
+  "issuanceDate": "2026-12-29T17:13:47Z",
+  "credentialSubject": {
+    "allRequiredPassed": true,
+    "checks": [
+      {
+        "check_name": "arch_lint_or001_or010",
+        "details": {
+          "activeErrors": 0,
+          "activeInfos": 0,
+          "activeWarns": 0,
+          "sampleFindings": [],
+          "suppressed": 0,
+          "totalFindings": 0
+        },
+        "duration_ms": 151,
+        "status": "Passed",
+        "summary": "OR001-OR010: 0 errors, 0 warnings, 0 infos, 0 suppressed",
+        "tier": "L0"
+      },
+      {
+        "check_name": "test_runner_capability",
+        "details": {
+          "executionSkipped": true,
+          "nextestAvailable": true,
+          "selectedRunner": "cargo-nextest"
+        },
+        "duration_ms": 0,
+        "status": "Passed",
+        "summary": "cargo-nextest available (test execution skipped via skip_cargo_check=true)",
+        "tier": "L1"
+      },
+      {
+        "check_name": "alloc_gate_capability",
+        "details": {
+          "crateDirExists": true,
+          "manifestReferencesAllocGate": true
+        },
+        "duration_ms": 0,
+        "status": "Passed",
+        "summary": "omni-rust-alloc-gate CountingAllocator crate present in workspace",
+        "tier": "L1"
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 3,
+      "skippedToolMissing": 0,
+      "total": 3
+    },
+    "requestedTier": "L1",
+    "schemaVersion": "1.0.0",
+    "totalDurationMs": 151,
+    "workspace": "."
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ed25519-blake3-jcs-2026",
+    "proofPurpose": "assertionMethod",
+    "verificationMethod": "urn:omni-rust:ed25519:366263186ccc29d6a6772814cc4d0775c2e746577fc9a4c48ac37af9eadc35ee",
+    "blake3Digest": "80ad5b0aabf717cbc10450106441f4015f634dfa930010cb6a2a892f570ccb29",
+    "proofValue": "7bffe896fb9a43aada2e8cc84144699e9a1a5f1bd6c1100b9d1732de29a6684f906657138590451be7d04633e6906cb6aca8cd888a1bf84f8f9bf9c15dc1590f"
+  }
+}

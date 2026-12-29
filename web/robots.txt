@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vnknowledge2014.github.io/omni-rust/sitemap.xml

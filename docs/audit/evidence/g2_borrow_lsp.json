@@ -1,0 +1,322 @@
+{
+  "compiler_cal_audit": {
+    "borrow_corpus": {
+      "cases": [
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0382",
+          "has_synthesized_patch": true,
+          "id": "e0382_string_move",
+          "loan_events": 3,
+          "observed_code": "E0382",
+          "primary_binding": "s",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0382",
+          "has_synthesized_patch": false,
+          "id": "e0382_vec_into_iter",
+          "loan_events": 3,
+          "observed_code": "E0382",
+          "primary_binding": "items",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0499",
+          "has_synthesized_patch": false,
+          "id": "e0499_double_mut_scalar",
+          "loan_events": 3,
+          "observed_code": "E0499",
+          "primary_binding": "x",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0499",
+          "has_synthesized_patch": false,
+          "id": "e0499_double_mut_vec",
+          "loan_events": 3,
+          "observed_code": "E0499",
+          "primary_binding": "v",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0502",
+          "has_synthesized_patch": false,
+          "id": "e0502_shared_then_mut_vec",
+          "loan_events": 3,
+          "observed_code": "E0502",
+          "primary_binding": "data",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0502",
+          "has_synthesized_patch": false,
+          "id": "e0502_shared_then_mut_struct",
+          "loan_events": 3,
+          "observed_code": "E0502",
+          "primary_binding": "state",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0505",
+          "has_synthesized_patch": false,
+          "id": "e0505_move_while_borrowed",
+          "loan_events": 4,
+          "observed_code": "E0505",
+          "primary_binding": "buf",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0506",
+          "has_synthesized_patch": false,
+          "id": "e0506_assign_while_borrowed",
+          "loan_events": 3,
+          "observed_code": "E0506",
+          "primary_binding": "x",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0507",
+          "has_synthesized_patch": false,
+          "id": "e0507_move_out_of_shared_ref",
+          "loan_events": 1,
+          "observed_code": "E0507",
+          "primary_binding": "h.name",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 20,
+          "top_repair_strategy": "SplitFieldBorrow"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0515",
+          "has_synthesized_patch": true,
+          "id": "e0515_return_local_ref",
+          "loan_events": 1,
+          "observed_code": "E0515",
+          "primary_binding": "local",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 30,
+          "top_repair_strategy": "ReturnOwnedOrTake"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0597",
+          "has_synthesized_patch": false,
+          "id": "e0597_short_lived_borrow",
+          "loan_events": 4,
+          "observed_code": "E0597",
+          "primary_binding": "local",
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        },
+        {
+          "clone_fallback_cost": 95,
+          "expected_code": "E0106",
+          "has_synthesized_patch": false,
+          "id": "e0106_missing_lifetime",
+          "loan_events": 3,
+          "observed_code": "E0106",
+          "primary_binding": null,
+          "structural_ranked_ahead_of_clone": true,
+          "top_repair_cost": 10,
+          "top_repair_strategy": "ScopeNarrowing"
+        }
+      ],
+      "parsed_graphs": 12,
+      "structural_ahead_of_clone": 12,
+      "structural_ahead_ratio": 1.0,
+      "total_cases": 12
+    },
+    "cal_degradation": {
+      "ring3_to_ring1_reason": "Ring 3 private rustc shim and Ring 2 rustc_public MIR unavailable; downgraded to Ring 1 stable surface",
+      "ring3_to_ring2_reason": "Ring 3 private rustc shim unavailable or incompatible; downgraded to Ring 2 rustc_public MIR",
+      "ring3_without_shim_with_public_mir": "Ring2RustcPublicMir",
+      "ring3_without_shim_without_public_mir": "Ring1StableSurface"
+    },
+    "impact_plan": {
+      "changed_files": [
+        "crates/omni-rust-borrow/src/lib.rs"
+      ],
+      "impacted_crates": [
+        "omni-rust-borrow",
+        "omni-rust-cli",
+        "omni-rust-compiler",
+        "omni-rust-protocol",
+        "omni-rust-verify"
+      ],
+      "nextest_command": "cargo nextest run -p omni-rust-borrow -p omni-rust-cli -p omni-rust-compiler -p omni-rust-protocol -p omni-rust-verify",
+      "reason": "1 directly changed crate(s) and 4 transitive reverse-dependent crate(s) impacted"
+    },
+    "mir_inspection": {
+      "alloc_sites": [
+        "Box::<usize>::new",
+        "Vec::<usize>::push",
+        "Vec::<usize>::with_capacity"
+      ],
+      "basic_blocks": 14,
+      "branches": 2,
+      "calls": [
+        "Box::<usize>::new",
+        "Vec::<usize>::push",
+        "Vec::<usize>::len",
+        "Vec::<usize>::with_capacity"
+      ],
+      "drop_edges": 4,
+      "has_unsafe": false,
+      "name": "branch_and_alloc",
+      "storage_dead_count": 0,
+      "storage_live_count": 0
+    },
+    "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "speculate": {
+      "candidates": [
+        {
+          "clone_penalty": false,
+          "compile_ms": 255,
+          "error_count": 1,
+          "id": "bad_patch",
+          "passed": false,
+          "warning_count": 0
+        },
+        {
+          "clone_penalty": true,
+          "compile_ms": 124,
+          "error_count": 0,
+          "id": "clone_patch",
+          "passed": true,
+          "warning_count": 0
+        },
+        {
+          "clone_penalty": false,
+          "compile_ms": 111,
+          "error_count": 0,
+          "id": "structural_patch",
+          "passed": true,
+          "warning_count": 0
+        }
+      ],
+      "original_workspace_unmodified": true,
+      "winner_id": "structural_patch"
+    },
+    "toolchain_used": "1.95.0-x86_64-apple-darwin",
+    "type_layouts": [
+      {
+        "align_bytes": 8,
+        "fields": [
+          {
+            "align_bytes": 1,
+            "name": "a",
+            "offset_bytes": 0,
+            "size_bytes": 1,
+            "type_name": "u8"
+          },
+          {
+            "align_bytes": 8,
+            "name": "b",
+            "offset_bytes": 8,
+            "size_bytes": 8,
+            "type_name": "u64"
+          },
+          {
+            "align_bytes": 1,
+            "name": "c",
+            "offset_bytes": 16,
+            "size_bytes": 1,
+            "type_name": "u8"
+          }
+        ],
+        "method": "stable_offset_of_probe",
+        "padding_bytes": 14,
+        "total_size_bytes": 24,
+        "type_name": "Padded"
+      },
+      {
+        "align_bytes": 8,
+        "fields": [
+          {
+            "align_bytes": 8,
+            "name": "b",
+            "offset_bytes": 0,
+            "size_bytes": 8,
+            "type_name": "u64"
+          },
+          {
+            "align_bytes": 1,
+            "name": "a",
+            "offset_bytes": 8,
+            "size_bytes": 1,
+            "type_name": "u8"
+          },
+          {
+            "align_bytes": 1,
+            "name": "c",
+            "offset_bytes": 9,
+            "size_bytes": 1,
+            "type_name": "u8"
+          }
+        ],
+        "method": "stable_offset_of_probe",
+        "padding_bytes": 6,
+        "total_size_bytes": 16,
+        "type_name": "Packed"
+      }
+    ]
+  },
+  "gate": "G2/H2",
+  "lsp_typed_hole": {
+    "child_pid": 5591,
+    "clean_shutdown_no_orphan": true,
+    "completion_query": {
+      "active_ring": "Ring1StableSurface",
+      "col_1based": 16,
+      "completion_count": 248,
+      "line_1based": 3,
+      "sample_completions": [
+        "into_raw_parts",
+        "into_parts",
+        "into_raw_parts_with_allocator",
+        "into_parts_with_allocator",
+        "into_boxed_slice",
+        "leak",
+        "into_iter",
+        "try_into",
+        "max",
+        "min",
+        "clamp",
+        "into"
+      ]
+    },
+    "hover_query": {
+      "active_ring": "Ring1StableSurface",
+      "col_1based": 9,
+      "expected_type": "let x: Vec<String>",
+      "hover_markdown": "```rust\nlet x: Vec<String>\n```\n\n---\n\nsize = 24 (0x18), align = 0x8, needs Drop",
+      "line_1based": 2
+    }
+  }
+}

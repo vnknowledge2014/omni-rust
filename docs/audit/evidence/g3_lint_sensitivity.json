@@ -1,0 +1,95 @@
+{
+  "gate": "G3_H3_lint_sensitivity",
+  "total_rules": 10,
+  "true_positives": 10,
+  "false_positives": 0,
+  "tpr": 1.0,
+  "fpr": 0.0,
+  "suppression_verified": true,
+  "router_profiles_verified": 3,
+  "playbooks_count": 10,
+  "workspace_dogfood_active_errors": 0,
+  "workspace_dogfood_active_warns": 0,
+  "rules": [
+    {
+      "rule_id": "OR001",
+      "description": "Blocking call or synchronous Mutex::lock inside async context",
+      "defect_detected": true,
+      "defect_finding_count": 3,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR002",
+      "description": "LinkedList usage in types, paths, or imports",
+      "defect_detected": true,
+      "defect_finding_count": 2,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR003",
+      "description": "Unbounded channel constructors lacking backpressure",
+      "defect_detected": true,
+      "defect_finding_count": 3,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR004",
+      "description": "Excessive .clone() or Rc<RefCell<_>> / Arc<Mutex<_>> in hot paths",
+      "defect_detected": true,
+      "defect_finding_count": 2,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR005",
+      "description": "unsafe block/fn/impl outside declared quarantine crates",
+      "defect_detected": true,
+      "defect_finding_count": 2,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR006",
+      "description": ".unwrap()/.expect()/panic!() in non-test production code",
+      "defect_detected": true,
+      "defect_finding_count": 3,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR007",
+      "description": "Direct ambient I/O or SystemTime::now inside *-core crates",
+      "defect_detected": true,
+      "defect_finding_count": 2,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR008",
+      "description": "MSRV/Edition feature incompatibility via version catalog",
+      "defect_detected": true,
+      "defect_finding_count": 5,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR009",
+      "description": "4-Ring layering violation in *-core Cargo.toml",
+      "defect_detected": true,
+      "defect_finding_count": 3,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    },
+    {
+      "rule_id": "OR010",
+      "description": "Large unboxed enum variant or wasted struct alignment padding",
+      "defect_detected": true,
+      "defect_finding_count": 2,
+      "clean_false_positive": false,
+      "clean_finding_count": 0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "omni-rust-architect"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Omni-Rust Ring 2: 8-axis System Design/DSA/Paradigm router, playbooks, and OR001-OR010 Design-as-Lints."
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+omni-rust-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+syn.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

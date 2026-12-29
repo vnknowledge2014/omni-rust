@@ -1,0 +1,41 @@
+[package]
+name = "omni-rust-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Omni-Rust Ring 4: Unified CLI binaries (omni-rust, omni-rustup, omni-rustc)."
+
+[[bin]]
+name = "omni-rust"
+path = "src/main.rs"
+
+[[bin]]
+name = "omni-rustup"
+path = "src/bin/omni-rustup.rs"
+
+[[bin]]
+name = "omni-rustc"
+path = "src/bin/omni-rustc.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+omni-rust-architect.workspace = true
+omni-rust-borrow.workspace = true
+omni-rust-compiler.workspace = true
+omni-rust-core.workspace = true
+omni-rust-dst.workspace = true
+omni-rust-ports.workspace = true
+omni-rust-protocol.workspace = true
+omni-rust-silicon.workspace = true
+omni-rust-up.workspace = true
+omni-rust-verify.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

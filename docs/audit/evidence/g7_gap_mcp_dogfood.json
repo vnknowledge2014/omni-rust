@@ -1,0 +1,41 @@
+{
+  "gate": "G7_GAP_MCP_DOGFOOD",
+  "mcp": {
+    "omni_rust_architect_ok": true,
+    "omni_rust_toolchain_ok": true,
+    "omni_rust_upstream_submit_denied": true,
+    "protocol_version": "2024-11-05",
+    "tool_count": 6,
+    "tool_names": [
+      "omni_rust_toolchain",
+      "omni_rust_architect",
+      "omni_rust_compiler",
+      "omni_rust_verify",
+      "omni_rust_silicon",
+      "omni_rust_upstream"
+    ],
+    "tools_list_bytes": 2402,
+    "tools_list_estimated_tokens": 600
+  },
+  "ngc": {
+    "branches_count": 4,
+    "describe_ok": true,
+    "hardware_logical_cores": 16,
+    "hardware_simd_tier": "Avx2",
+    "health_status": "ok",
+    "lint_omni_rust_core_active_errors": 0,
+    "lint_omni_rust_core_active_warns": 0,
+    "max_line_bytes": 16777216,
+    "oversize_rejected": true,
+    "policy_reference": "rust-lang/rust LLM/AI Contribution Policy (August 2026)",
+    "protocol_version": "gap-ngc/2.1",
+    "uds_parent_dir_mode": "0700",
+    "uds_roundtrip_ok": true,
+    "uds_socket_mode": "0600",
+    "uds_symlink_refused": true,
+    "upstream_doctor_toolchains": 3,
+    "upstream_submit_denied": true,
+    "upstream_submit_error_code": -32003
+  },
+  "passed": true
+}

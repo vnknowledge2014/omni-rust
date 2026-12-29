@@ -1,0 +1,13 @@
+[package]
+name = "omni-rust-alloc-gate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Isolated dev/test allocation-counting GlobalAlloc harness (only crate permitted unsafe)."
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true

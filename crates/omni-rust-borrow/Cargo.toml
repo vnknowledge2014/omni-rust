@@ -1,0 +1,19 @@
+[package]
+name = "omni-rust-borrow"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Omni-Rust Ring 2: Borrow/lifetime loan graph parser, structural repair ranker, and MIR summary parser."
+
+[dependencies]
+omni-rust-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

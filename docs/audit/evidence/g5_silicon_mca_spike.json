@@ -1,0 +1,86 @@
+{
+  "gate": "G5",
+  "status": "PASS",
+  "multi_arch_symbol": "axpy_f32_8",
+  "silicon_report": {
+    "host": {
+      "simd_tier": "Avx2",
+      "logical_cores": 16,
+      "cache_line_bytes": 64,
+      "host_arch": "x86_64",
+      "host_os": "macos",
+      "host_mcpu_hint": "skylake"
+    },
+    "target_reports": [
+      {
+        "target_triple": "x86_64-apple-darwin",
+        "mcpu": "skylake",
+        "symbol": "axpy_f32_8",
+        "instructions": 900,
+        "total_uops": 2000.0,
+        "block_rthroughput": 3.3333333333333335,
+        "ipc": 2.1686746987951806,
+        "simd_instruction_ratio": 0.4444444444444444,
+        "branch_instruction_ratio": 0.1111111111111111,
+        "raw_summary_lines": [
+          "llvm_cpu_name=skylake",
+          "iterations=100",
+          "total_cycles=415",
+          "dispatch_width=6",
+          "uops_per_cycle=4.819",
+          "region_instructions=9",
+          "simd_instructions=4/9",
+          "branch_instructions=1/9"
+        ]
+      },
+      {
+        "target_triple": "aarch64-apple-darwin",
+        "mcpu": "apple-m3",
+        "symbol": "axpy_f32_8",
+        "instructions": 800,
+        "total_uops": 1100.0,
+        "block_rthroughput": 2.0,
+        "ipc": 1.3093289689034373,
+        "simd_instruction_ratio": 0.875,
+        "branch_instruction_ratio": 0.125,
+        "raw_summary_lines": [
+          "llvm_cpu_name=apple-a16",
+          "iterations=100",
+          "total_cycles=611",
+          "dispatch_width=6",
+          "uops_per_cycle=1.800",
+          "region_instructions=8",
+          "simd_instructions=7/8",
+          "branch_instructions=1/8"
+        ]
+      }
+    ]
+  },
+  "micro_spike": {
+    "benchmark_name": "aos_dyn_vec_vs_zero_alloc_soa_static",
+    "winner": "zero_alloc_soa_static",
+    "speedup_ratio": 83.01363636363637,
+    "zero_alloc_advantage": true,
+    "variant_a": {
+      "name": "alloc_aos_vec",
+      "alloc_count": 66048,
+      "alloc_bytes": 3670016,
+      "type_size_bytes": 48,
+      "p50_ns": 18263,
+      "p95_ns": 38735,
+      "p99_ns": 43997,
+      "mca": null
+    },
+    "variant_b": {
+      "name": "zero_alloc_soa_static",
+      "alloc_count": 0,
+      "alloc_bytes": 0,
+      "type_size_bytes": 9,
+      "p50_ns": 220,
+      "p95_ns": 221,
+      "p99_ns": 223,
+      "mca": null
+    },
+    "rationale": "zero_alloc_soa_static beat alloc_aos_vec with p50=220ns (p95=221ns, p99=223ns) vs p50=18263ns (p95=38735ns, p99=43997ns) (83.01x faster); allocs 0 (0B) vs 66048 (3670016B); type_size 9B vs 48B [zero-alloc advantage]"
+  }
+}

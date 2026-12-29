@@ -1,0 +1,16 @@
+{
+  "gate": "G4_DST_500_SEEDS",
+  "seed_start": 1,
+  "seeds_per_suite": 500,
+  "buggy_skip_fsync_failures": 477,
+  "buggy_first_failing_seed": 1,
+  "buggy_first_failure_reason": "lost acknowledged write seq=1 key=delta after primary crash",
+  "replay_digest_run_1": "1cfd5b25e2070007917c7b35c2681c0f86c6f39b767de8d4c7cbd7433e303de0",
+  "replay_digest_run_2": "1cfd5b25e2070007917c7b35c2681c0f86c6f39b767de8d4c7cbd7433e303de0",
+  "replay_bit_exact_match": true,
+  "buggy_unordered_net_failures": 497,
+  "buggy_unordered_first_failing_seed": 1,
+  "fixed_failures": 0,
+  "fixed_suite_blake3_digest": "dbb5f0159823192f3afbb0f4490ee890da567ebdb0c1fe2a174ea3e8f40fed71",
+  "passed": true
+}

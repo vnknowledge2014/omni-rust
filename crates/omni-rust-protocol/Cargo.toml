@@ -1,0 +1,29 @@
+[package]
+name = "omni-rust-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Omni-Rust Ring 4: Zero-coupling GAP NGC JSON-RPC 2.0 (stdio/unix) and compact static MCP server."
+
+[dependencies]
+blake3.workspace = true
+omni-rust-architect.workspace = true
+omni-rust-borrow.workspace = true
+omni-rust-compiler.workspace = true
+omni-rust-core.workspace = true
+omni-rust-dst.workspace = true
+omni-rust-ports.workspace = true
+omni-rust-silicon.workspace = true
+omni-rust-up.workspace = true
+omni-rust-verify.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,208 @@
+{
+  "companion_tools": [
+    {
+      "name": "rust-anything",
+      "sha256": "58fca1a45e6bf18f09a9bb2d5916f08a05b59707dbc8f6d034e568d293b2e4f3",
+      "status": {
+        "Available": {
+          "path": "/Users/mike/.cargo/bin/rust-anything",
+          "version": "rust-anything 5.1.1"
+        }
+      }
+    },
+    {
+      "name": "gap",
+      "sha256": "aff9494d48a5d12ee8f5662bc671db3d0a5f90d8cdb47d606fe75cd92cbc9494",
+      "status": {
+        "Available": {
+          "path": "/Users/mike/.cargo/bin/gap",
+          "version": "gap 2.1.1"
+        }
+      }
+    },
+    {
+      "name": "cargo-nextest",
+      "sha256": "92a975e18c64edb8fc06d3b399221e38517c68304bf5329cf62e1b6fb3850770",
+      "status": {
+        "Available": {
+          "path": "/usr/local/bin/cargo-nextest",
+          "version": "cargo-nextest 0.9.152"
+        }
+      }
+    },
+    {
+      "name": "cargo-miri",
+      "sha256": null,
+      "status": {
+        "RequiresNightly": {
+          "reason": "error: the 'miri' component which provides the command 'cargo-miri' is not available for the 'stable-x86_64-apple-darwin' toolchain"
+        }
+      }
+    },
+    {
+      "name": "cargo-kani",
+      "sha256": null,
+      "status": {
+        "Missing": {
+          "install_hint": "cargo install --locked kani-verifier && cargo kani setup"
+        }
+      }
+    },
+    {
+      "name": "cargo-dylint",
+      "sha256": null,
+      "status": {
+        "Missing": {
+          "install_hint": "cargo install cargo-dylint dylint-link"
+        }
+      }
+    },
+    {
+      "name": "cargo-mutants",
+      "sha256": null,
+      "status": {
+        "Missing": {
+          "install_hint": "cargo install --locked cargo-mutants"
+        }
+      }
+    },
+    {
+      "name": "cargo-bisect-rustc",
+      "sha256": null,
+      "status": {
+        "Missing": {
+          "install_hint": "cargo install cargo-bisect-rustc"
+        }
+      }
+    },
+    {
+      "name": "treereduce",
+      "sha256": null,
+      "status": {
+        "Missing": {
+          "install_hint": "cargo install treereduce-rust"
+        }
+      }
+    },
+    {
+      "name": "rea",
+      "sha256": null,
+      "status": {
+        "Missing": {
+          "install_hint": "Install rea binary from upstream release or source."
+        }
+      }
+    },
+    {
+      "name": "cargo-expand",
+      "sha256": "018cb10b768d8bdf55705f0697473b5dbc0a9e3ba8a30bd199c8cc8f19e96842",
+      "status": {
+        "Available": {
+          "path": "/Users/mike/.cargo/bin/cargo-expand",
+          "version": "cargo-expand 1.0.123"
+        }
+      }
+    },
+    {
+      "name": "cargo-llvm-cov",
+      "sha256": "6e7e0356139f43aca225af64b28b8b2e845c9adeed2863e5fbbd831af0a1b3c7",
+      "status": {
+        "Available": {
+          "path": "/Users/mike/.cargo/bin/cargo-llvm-cov",
+          "version": "cargo-llvm-cov 0.9.0"
+        }
+      }
+    },
+    {
+      "name": "cargo-audit",
+      "sha256": "89d7a3303c9cb723ff429bcce6b3d92bdfad12721737310ad60c597e8358f2c1",
+      "status": {
+        "Available": {
+          "path": "/Users/mike/.cargo/bin/cargo-audit",
+          "version": "cargo-audit-audit 0.22.2"
+        }
+      }
+    }
+  ],
+  "delta_reducer_e0308": {
+    "iterations": 76,
+    "original_lines": 40,
+    "preserved_failure": true,
+    "reduced_lines": 4
+  },
+  "gate": "G1_TOOLCHAIN_HOST",
+  "generated_at": "2026-12-29T17:16:14Z",
+  "hardware": {
+    "cache_line_bytes": 64,
+    "host_arch": "x86_64",
+    "host_mcpu_hint": "skylake",
+    "host_os": "macos",
+    "logical_cores": 16,
+    "simd_tier": "Avx2"
+  },
+  "installed_targets_count": 12,
+  "installed_toolchains": [
+    {
+      "is_default": true,
+      "is_nightly": false,
+      "name": "stable-x86_64-apple-darwin",
+      "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+    },
+    {
+      "is_default": false,
+      "is_nightly": false,
+      "name": "1.95.0-x86_64-apple-darwin",
+      "version": "rustc 1.95.0 (59807616e 2026-04-14)"
+    },
+    {
+      "is_default": false,
+      "is_nightly": false,
+      "name": "1.98.1-x86_64-apple-darwin",
+      "version": "rustc 1.98.1 (48a229cea 2026-09-01)"
+    }
+  ],
+  "llvm_mca_path": "/usr/local/opt/llvm/bin/llvm-mca",
+  "llvm_objdump_path": "/usr/local/opt/llvm/bin/llvm-objdump",
+  "llvm_tools_count": 9,
+  "passed": true,
+  "path_rustc_entries": [
+    {
+      "canonical_path": "/usr/local/Cellar/rust/1.100.1/bin/rustc",
+      "is_homebrew": true,
+      "is_rustup_proxy": false,
+      "path": "/usr/local/bin/rustc",
+      "version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)"
+    },
+    {
+      "canonical_path": "/Users/mike/.cargo/bin/rustup",
+      "is_homebrew": false,
+      "is_rustup_proxy": true,
+      "path": "/Users/mike/.cargo/bin/rustc",
+      "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+    }
+  ],
+  "path_shadowing_detected": true,
+  "resolved_msrv_1_98_1": {
+    "cargo_path": "/Users/mike/.rustup/toolchains/1.98.1-x86_64-apple-darwin/bin/cargo",
+    "rustc_path": "/Users/mike/.rustup/toolchains/1.98.1-x86_64-apple-darwin/bin/rustc",
+    "selection_reason": "exact rustup match for MSRV 1.98.1 -> '1.98.1-x86_64-apple-darwin'",
+    "toolchain_name": "1.98.1-x86_64-apple-darwin"
+  },
+  "resolved_stable": {
+    "cargo_path": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo",
+    "rustc_path": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rustc",
+    "toolchain_name": "stable-x86_64-apple-darwin"
+  },
+  "rustup_path": "/Users/mike/.cargo/bin/rustup",
+  "rustup_which_rustc": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rustc",
+  "schema_version": "1.0.0",
+  "shadowing_fix_hint": "Homebrew rustc at '/usr/local/bin/rustc' shadows rustup on PATH; prepend \"$HOME/.cargo/bin\" before '/usr/local/bin' in your shell profile (or unlink the Homebrew rust package). Omni-Rust bypasses this automatically via absolute RUSTC/CARGO overrides.",
+  "upstream_inbox": {
+    "ai_policy_reference": "rust-lang/rust LLM/AI Contribution Policy (August 2026)",
+    "auto_submit_allowed_in_draft": false,
+    "auto_submit_forbidden": true,
+    "draft_id": "diagnostics-667bbeba1009",
+    "human_signoff_required": true
+  },
+  "version_delta_1_80_to_1_88_recipes": 6
+}

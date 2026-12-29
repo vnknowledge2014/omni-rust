@@ -1,0 +1,100 @@
+# Omni-Rust GAP v2.1.0 Mount Configuration
+#
+# Mounts:
+#   1. omni_rust — Omni-Rust NGC JSON-RPC 2.0 peer over hash-pinned stdio (`omni-rust serve-ngc`)
+#   2. rust_lsp  — Exact compiler-backed `rust-analyzer` LSP bridge (`gap-ngc-lsp`)
+#   3. code      — Vectorless AST + structural code graph fallback (`gap-ngc-code`)
+#   4. docs      — Vectorless Omni-Rust skill & playbook knowledge vault
+#
+# Companion Cedar policy: policies/omni-rust.cedar
+# Validate:
+#   gap config check gap.toml
+#   gap policy check --schema /Users/mike/Documents/GraphProtocol/policies/schema.cedarschema --policy policies/omni-rust.cedar
+#
+# Note: `omni-rust` points to the canonical release build at `target/release/omni-rust`.
+# Rebuild (`cargo build --release -p omni-rust-cli`) and re-stamp `sha256` whenever replacing the binary.
+# After moving this folder (`mv /Users/mike/Documents/rust_bloody /Users/mike/Documents/omni-rust`), update `endpoint` below.
+
+profile = "dev"
+
+[server]
+listen = "127.0.0.1:8080"
+shutdown_grace_ms = 5000
+
+[gateway]
+default_tenant = "default"
+facade_spotlight = true
+
+[auth]
+allow_anonymous = false
+
+[telemetry]
+log_level = "info"
+log_json = true
+service_name = "omni-rust-gap"
+
+# 1. Omni-Rust GAP NGC JSON-RPC 2.0 peer (`omni_rustc`, `omni_rust_verify`, `omni_rust_silicon`, `omni_rust_upstream`).
+[[branches]]
+id = "omni_rust"
+protocol = "peer"
+trust = "T1"
+
+[branches.peer]
+transport = "stdio"
+endpoint = "stdio:///Users/mike/Documents/rust_bloody/target/release/omni-rust"
+args = ["serve-ngc"]
+sha256 = "03aa28ab610b2cd960e1bfe4c9f28f5753789003fab22c25bb5859d926e27f6e"
+idle_ttl_ms = 300000
+
+# 2. Exact compiler-backed semantic queries via `rust-analyzer` (non-symlink rustup binary).
+[[branches]]
+id = "rust_lsp"
+protocol = "lsp"
+trust = "T1"
+
+[branches.lsp]
+root_dir = "."
+allow_writes = false
+allow_unpinned_dev = false
+max_frame_bytes = 16777216
+idle_ttl_ms = 300000
+request_timeout_ms = 10000
+
+[[branches.lsp.servers]]
+language = "rust"
+command = "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rust-analyzer"
+sha256 = "dee292c5350517c2e7a8d0f0049c35a44aa0b1479aa77c2948d0b493a9a26877"
+args = []
+idle_ttl_ms = 300000
+request_timeout_ms = 10000
+max_in_flight = 16
+
+# 3. Vectorless AST + structural code graph fallback.
+[[branches]]
+id = "code"
+protocol = "code"
+trust = "T1"
+
+[branches.code]
+repo_id = "omni-rust"
+root_dir = "."
+retrieval_mode = "vectorless"
+enabled_languages = ["rust"]
+
+# 4. Vectorless Omni-Rust skill & architecture playbook vault.
+[[branches]]
+id = "docs"
+protocol = "docs"
+trust = "T1"
+
+[branches.docs]
+kind = "docs"
+root_dir = "skills/omni-rust"
+retrieval_mode = "vectorless"
+
+[[api_keys]]
+id = "dev-agent"
+# Replace with blake3(<your-local-dev-key>) before running the gateway daemon.
+key_hash = "8a7d1134387be2f4aeb799122161c9868d94bdbec857230c917947a746ac8ba3"
+tenant = "default"
+scopes = ["read"]

@@ -1,0 +1,16 @@
+[package]
+name = "omni-rust-ports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Omni-Rust Ring 1: Capability traits for Clock, Fs, Process, and Rng with OS adapters."
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

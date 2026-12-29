@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "gate": "G0_WORKSPACE_INTEGRITY",
+  "generated_at": "2026-12-29T17:15:52Z",
+  "mode": "fast",
+  "workspace_edition": "2024",
+  "workspace_msrv": "1.88.0",
+  "cargo_path": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo",
+  "cargo_version": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "rustc_path": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rustc",
+  "rustc_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "crates_total": 12,
+  "control_plane_crates_count": 11,
+  "control_plane_crates": [
+    "omni-rust-core",
+    "omni-rust-ports",
+    "omni-rust-architect",
+    "omni-rust-borrow",
+    "omni-rust-dst",
+    "omni-rust-up",
+    "omni-rust-compiler",
+    "omni-rust-silicon",
+    "omni-rust-verify",
+    "omni-rust-protocol",
+    "omni-rust-cli"
+  ],
+  "quarantine_crate": "omni-rust-alloc-gate",
+  "forbid_unsafe_checked_roots": [
+    "crates/omni-rust-core/src/lib.rs",
+    "crates/omni-rust-ports/src/lib.rs",
+    "crates/omni-rust-architect/src/lib.rs",
+    "crates/omni-rust-borrow/src/lib.rs",
+    "crates/omni-rust-dst/src/lib.rs",
+    "crates/omni-rust-up/src/lib.rs",
+    "crates/omni-rust-compiler/src/lib.rs",
+    "crates/omni-rust-silicon/src/lib.rs",
+    "crates/omni-rust-verify/src/lib.rs",
+    "crates/omni-rust-protocol/src/lib.rs",
+    "crates/omni-rust-cli/src/main.rs",
+    "crates/omni-rust-cli/src/bin/omni-rustc.rs",
+    "crates/omni-rust-cli/src/bin/omni-rustup.rs"
+  ],
+  "forbid_unsafe_missing": [],
+  "non_test_scan": {
+    "control_plane_totals": {
+      "unsafe": 0,
+      "unwrap": 0,
+      "expect": 0,
+      "panic": 0
+    },
+    "quarantine_totals": {
+      "unsafe": 9,
+      "unwrap": 0,
+      "expect": 0,
+      "panic": 0
+    },
+    "offenders": [],
+    "per_crate": {
+      "omni-rust-core": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-ports": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-architect": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-borrow": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-dst": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-alloc-gate": {
+        "is_quarantine": true,
+        "forbid_unsafe_code": null,
+        "non_test_unsafe": 9,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-up": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-compiler": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-silicon": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-verify": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-protocol": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      },
+      "omni-rust-cli": {
+        "is_quarantine": false,
+        "forbid_unsafe_code": true,
+        "non_test_unsafe": 0,
+        "non_test_unwrap": 0,
+        "non_test_expect": 0,
+        "non_test_panic": 0
+      }
+    }
+  },
+  "cargo_check": {
+    "command": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo check --workspace --all-targets",
+    "exit_code": 0,
+    "duration_ms": 537,
+    "passed": true
+  },
+  "cargo_clippy": {
+    "command": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo clippy --workspace --all-targets -- -D warnings",
+    "exit_code": 0,
+    "duration_ms": 788,
+    "passed": true
+  },
+  "nextest": {
+    "command": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo nextest run --workspace -E 'not (binary(e2e_port_receipt_audit) | binary(live_lsp_hole_audit) | binary(silicon_spike_audit))'",
+    "exit_code": 0,
+    "duration_ms": 26880,
+    "tests_run": 88,
+    "passed_count": 88,
+    "failed_count": 0,
+    "skipped_count": 0,
+    "passed": true
+  },
+  "g1_to_g7_evidence": {
+    "G1": {
+      "file": "docs/audit/evidence/g1_toolchain_host.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "shadowing=True, ddmin=40->4, targets=12"
+    },
+    "G2": {
+      "file": "docs/audit/evidence/g2_borrow_lsp.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "borrow=12/12, winner=structural_patch, completions=248"
+    },
+    "G3": {
+      "file": "docs/audit/evidence/g3_lint_sensitivity.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "tp=10/10, fp=0, suppression=True"
+    },
+    "G4": {
+      "file": "docs/audit/evidence/g4_dst_500seeds.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "skip_fsync=477/500, unordered=497/500, fixed=0/500, replay_exact=True"
+    },
+    "G5": {
+      "file": "docs/audit/evidence/g5_silicon_mca_spike.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "targets=2, winner=zero_alloc_soa_static, speedup=83.01x, allocs=0vs66048"
+    },
+    "G6": {
+      "file": "docs/audit/evidence/g6_port_receipt.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "selftest=4/4, parity_clean=8/8, mutant_mismatched=2, vc_tamper_rejected=true"
+    },
+    "G7": {
+      "file": "docs/audit/evidence/g7_gap_mcp_dogfood.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "ngc_branches=4, uds=0700/0600, mcp_tools=6 (2402B/~600tok), submit_denied=True"
+    },
+    "self_receipt": {
+      "file": "docs/audit/evidence/self-receipt.vc.json",
+      "present": true,
+      "valid_json": true,
+      "passed": true,
+      "note": "id=urn:omni-rust:receipt:9024799b6d8fac07, cryptosuite=ed25519-blake3-jcs-2026"
+    }
+  },
+  "self_pubkey_present": true,
+  "gap_config_check": {
+    "command": "/Users/mike/.cargo/bin/gap config check gap.toml",
+    "exit_code": 0,
+    "passed": true,
+    "output": "ok: `/Users/mike/Documents/rust_bloody/gap.toml` valid (4 branches)"
+  },
+  "self_receipt_verify": {
+    "command": "/Users/mike/Documents/rust_bloody/target/release/omni-rust receipt verify docs/audit/evidence/self-receipt.vc.json --pubkey docs/audit/evidence/self-pubkey.pem",
+    "exit_code": 0,
+    "passed": true,
+    "output": "{\n  \"blake3_digest\": \"80ad5b0aabf717cbc10450106441f4015f634dfa930010cb6a2a892f570ccb29\",\n  \"id\": \"urn:omni-rust:receipt:9024799b6d8fac07\",\n  \"issuer\": \"did:key:omni-rust\",\n  \"valid\": true\n}"
+  },
+  "g0_passed": true,
+  "passed": true
+}

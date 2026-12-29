@@ -1,0 +1,338 @@
+/* Omni-Rust Portal — Zero-Dependency CSP-Safe Client Interactivity
+ * Implements Modern Web Guidance patterns:
+ *  - Two-state system/override dark-mode toggle (<meta name="color-scheme">)
+ *  - Modal <dialog> scroll-snap mobile drawer with IntersectionObserver + fallbacks
+ *  - popover="hint" toggletip ARIA sync + Safari beforetoggle auto fallback
+ *  - Live search dialog (/ or Ctrl+K), copy buttons, 8-axis router, 12-crate explorer
+ */
+(() => {
+  "use strict";
+
+  const lang = document.documentElement.lang === "vi" ? "vi" : "en";
+  const esc = (s) =>
+    String(s ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+
+  // 1. Two-state dark-mode toggle (modern-web-guidance)
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  const themeBtn = document.getElementById("theme-toggle");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function getStoredScheme() {
+    try {
+      const v = localStorage.getItem("color-scheme");
+      return v === "light" || v === "dark" ? v : null;
+    } catch {
+      return null;
+    }
+  }
+  function effectiveScheme() {
+    return getStoredScheme() ?? (systemDark.matches ? "dark" : "light");
+  }
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    const isDark = effectiveScheme() === "dark";
+    themeBtn.setAttribute(
+      "aria-label",
+      lang === "vi"
+        ? isDark ? "Chuyển giao diện sáng" : "Chuyển giao diện tối"
+        : isDark ? "Switch to light theme" : "Switch to dark theme"
+    );
+  }
+  function applySchemeMeta(stored) {
+    if (metaScheme) metaScheme.setAttribute("content", stored ?? "light dark");
+    syncThemeLabel();
+  }
+  themeBtn?.addEventListener("click", () => {
+    const target = effectiveScheme() === "dark" ? "light" : "dark";
+    const sys = systemDark.matches ? "dark" : "light";
+    try {
+      if (target === sys) localStorage.removeItem("color-scheme");
+      else localStorage.setItem("color-scheme", target);
+    } catch {
+      // Ignore storage failures in restricted contexts.
+    }
+    applySchemeMeta(target === sys ? null : target);
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === "color-scheme") applySchemeMeta(getStoredScheme());
+  });
+  systemDark.addEventListener("change", syncThemeLabel);
+  syncThemeLabel();
+
+  // 2. popover="hint" toggletip fallback + ARIA sync (modern-web-guidance)
+  const probe = document.createElement("div");
+  probe.setAttribute("popover", "hint");
+  if ("popover" in probe && probe.popover !== "hint") {
+    document.addEventListener(
+      "beforetoggle",
+      (ev) => {
+        const t = ev.target;
+        if (!(t instanceof HTMLElement)) return;
+        const isToggletip =
+          t.getAttribute("popover") === "hint" &&
+          t.id &&
+          document.querySelector(`[popovertarget="${CSS.escape(t.id)}"]`);
+        if (ev.newState === "open" && isToggletip) {
+          t.setAttribute("popover", "auto");
+        }
+      },
+      true
+    );
+  }
+  const ownedToggletips = new Set();
+  document.querySelectorAll("[interestfor]").forEach((trigger) => {
+    const id = trigger.getAttribute("interestfor");
+    const target = id ? document.getElementById(id) : null;
+    if (!target || target.getAttribute("popover") !== "hint") return;
+    if (!target.hasAttribute("role")) target.setAttribute("role", "tooltip");
+    if (trigger.hasAttribute("popovertarget")) {
+      if (!trigger.hasAttribute("aria-expanded")) {
+        trigger.setAttribute("aria-expanded", String(target.matches(":popover-open")));
+      }
+      ownedToggletips.add(trigger);
+    } else if (!trigger.hasAttribute("aria-describedby")) {
+      trigger.setAttribute("aria-describedby", id);
+    }
+  });
+  document.addEventListener(
+    "toggle",
+    (ev) => {
+      const target = ev.target;
+      if (!(target instanceof HTMLElement) || !target.id) return;
+      document
+        .querySelectorAll(`[interestfor="${CSS.escape(target.id)}"]`)
+        .forEach((tr) => {
+          if (ownedToggletips.has(tr)) {
+            tr.setAttribute("aria-expanded", String(ev.newState === "open"));
+          }
+        });
+    },
+    true
+  );
+
+  // 3. Mobile <dialog> scroll-snap drawer with IntersectionObserver + fallbacks
+  const drawer = document.getElementById("mobile-drawer");
+  const openBtn = document.getElementById("drawer-open");
+  const closeBtn = document.getElementById("drawer-close");
+  if (drawer instanceof HTMLDialogElement && openBtn && closeBtn) {
+    const scroller = drawer.querySelector(".Drawer-scroller");
+    const sheet = drawer.querySelector(".Drawer-sheet");
+    if (scroller && sheet) {
+      async function openDrawer() {
+        drawer.showModal();
+        openBtn.setAttribute("aria-expanded", "true");
+        if (!CSS.supports("scroll-initial-target", "nearest")) {
+          scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+        scroller.scrollTo({ left: 0, behavior: "auto" });
+      }
+      function closeDrawer() {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
+        openBtn.setAttribute("aria-expanded", "false");
+      }
+      const visibleThreshold = 1 / Math.max(window.innerWidth, 1);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries.at(-1);
+          if (!entry) return;
+          if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+            drawer.close();
+            openBtn.setAttribute("aria-expanded", "false");
+          }
+          if (entry.intersectionRatio >= 0.99) {
+            openBtn.setAttribute("aria-expanded", "true");
+          }
+        },
+        { root: drawer, threshold: [visibleThreshold, 0.99] }
+      );
+      observer.observe(sheet);
+      if (!CSS.supports("animation-timeline: scroll()")) {
+        scroller.addEventListener("scroll", () => {
+          const ratio = 1 - scroller.scrollLeft / Math.max(sheet.offsetWidth, 1);
+          drawer.style.setProperty("--drawer-backdrop", String(Math.max(0, Math.min(1, ratio))));
+        });
+      }
+      openBtn.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", (ev) => {
+        if (!sheet.contains(ev.target)) closeDrawer();
+      });
+      drawer.addEventListener("cancel", (ev) => {
+        if (ev.cancelable) {
+          ev.preventDefault();
+          closeDrawer();
+        }
+      });
+    }
+  }
+
+  // 4. Copy buttons
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target instanceof Element ? ev.target.closest("[data-copy]") : null;
+    if (!btn) return;
+    const pre = btn.closest(".code-wrap")?.querySelector("pre code");
+    if (!pre) return;
+    navigator.clipboard?.writeText(pre.textContent ?? "").then(() => {
+      const orig = btn.textContent;
+      btn.textContent = lang === "vi" ? "Đã chép" : "Copied";
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1400);
+    }).catch(() => {});
+  });
+
+  // 5. Search dialog (/ or Ctrl+K)
+  const searchDialog = document.getElementById("search-dialog");
+  const searchOpen = document.getElementById("search-open");
+  const searchClose = document.getElementById("search-close");
+  const searchInput = document.getElementById("search-input");
+  const searchResults = document.getElementById("search-results");
+  const rootPrefix = document.body.dataset.rootPrefix ?? "";
+
+  function renderSearch(q) {
+    if (!searchResults) return;
+    const items = Array.isArray(window.OMNI_SEARCH_INDEX) ? window.OMNI_SEARCH_INDEX : [];
+    const term = q.trim().toLowerCase();
+    const hits = items
+      .filter((it) => !term || `${it.title} ${it.summary} ${it.text}`.toLowerCase().includes(term))
+      .slice(0, 12);
+    if (!hits.length) {
+      searchResults.innerHTML = `<p class="muted" style="padding:0.75rem">${esc(
+        lang === "vi" ? "Không tìm thấy mục phù hợp." : "No matching topics found."
+      )}</p>`;
+      return;
+    }
+    searchResults.innerHTML = hits
+      .map(
+        (h) =>
+          `<a class="search-item" href="${esc(rootPrefix + h.url)}"><strong>${esc(h.title)}</strong><span>${esc(h.summary)}</span></a>`
+      )
+      .join("");
+  }
+  function openSearch() {
+    if (!(searchDialog instanceof HTMLDialogElement)) return;
+    if (!searchDialog.open) searchDialog.showModal();
+    renderSearch(searchInput?.value ?? "");
+    searchInput?.focus();
+  }
+  searchOpen?.addEventListener("click", openSearch);
+  searchClose?.addEventListener("click", () => searchDialog?.close());
+  searchInput?.addEventListener("input", () => renderSearch(searchInput.value));
+  searchDialog?.addEventListener("click", (ev) => {
+    if (ev.target === searchDialog) searchDialog.close();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+      ev.preventDefault();
+      openSearch();
+    } else if (ev.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName ?? "")) {
+      ev.preventDefault();
+      openSearch();
+    }
+  });
+
+  // 6. Interactive 8-Axis Constraint Router (Home)
+  const routerRoot = document.getElementById("router-calc");
+  if (routerRoot) {
+    const presets = {
+      performance: { ext: "fixed", own: "cyclic", hot: "hot", share: "pure", trust: "internal", exec: "cpu", life: "compile", rep: "behavior" },
+      security: { ext: "fixed", own: "tree", hot: "cold", share: "pure", trust: "untrusted", exec: "cpu", life: "compile", rep: "behavior" },
+      distributed: { ext: "fixed", own: "tree", hot: "cold", share: "multi", trust: "untrusted", exec: "io", life: "runtime", rep: "behavior" },
+      "legacy-migration": { ext: "open", own: "cyclic", hot: "hot", share: "read", trust: "untrusted", exec: "io", life: "runtime", rep: "schema" },
+      "mega-repo": { ext: "open", own: "tree", hot: "cold", share: "read", trust: "internal", exec: "io", life: "compile", rep: "schema" },
+    };
+    const fields = ["ext", "own", "hot", "share", "trust", "exec", "life", "rep"];
+    const out = document.getElementById("router-output");
+    function evaluateRouter() {
+      const v = Object.fromEntries(fields.map((k) => [k, document.getElementById(`ax-${k}`)?.value]));
+      const primary = [];
+      const dsa = [];
+      const warns = [];
+      if (v.hot === "hot" || v.own === "cyclic") {
+        primary.push("DOD / SoA");
+        dsa.push("Flat Vec + typed index / slotmap");
+      }
+      if (v.ext === "fixed") primary.push("FP / ADT (enum + match)");
+      else primary.push("Trait Objects (dyn Trait / plugins)");
+      if (v.life === "compile") primary.push("Typestate");
+      else primary.push("Sans-IO State Machine");
+      if (v.trust === "untrusted") dsa.push("Parse-Don't-Validate + SipHash + #![forbid(unsafe_code)]");
+      else dsa.push("FxHashMap / AHashMap (internal validated keys)");
+      if (v.share === "read") dsa.push("RCU (arc-swap)");
+      if (v.share === "multi") dsa.push("Bounded Actor / sharded map");
+      if (v.rep === "schema") primary.push("#[derive] / build.rs codegen");
+      else primary.push("Generics + Traits");
+      if (v.own === "cyclic" && v.hot === "hot") {
+        warns.push(lang === "vi" ? "Chặn xung khắc #1: Không dùng Rc<RefCell>/Arc<Mutex> trong hot path — dùng Arena/SoA." : "Anti-Synergy #1 blocked: avoid Rc<RefCell>/Arc<Mutex> on hot paths; use Arena/SoA.");
+      }
+      if (v.exec === "io" && v.hot === "hot") {
+        warns.push(lang === "vi" ? "Chặn xung khắc #2: Tách CPU nặng khỏi Tokio executor bằng spawn_blocking hoặc rayon." : "Anti-Synergy #2 guarded: isolate heavy CPU from Tokio via spawn_blocking or rayon.");
+      }
+      const tier = v.trust === "untrusted" && (v.exec === "io" || v.exec === "rt") ? "L2-L3 (DST + Miri/Kani)" : v.hot === "hot" ? "L1-L2 (Alloc Gate + llvm-mca)" : "L0-L1 (OR001-OR010 + nextest)";
+      if (out) {
+        out.innerHTML =
+          `<div><strong>${lang === "vi" ? "Paradigm chính:" : "Primary paradigms:"}</strong> ${primary.map((p) => `<span class="badge badge-acc">${esc(p)}</span>`).join(" ")}</div>` +
+          `<div style="margin-top:0.55rem"><strong>${lang === "vi" ? "DSA & biên đề xuất:" : "DSA & boundary:"}</strong> ${dsa.map((d) => `<code>${esc(d)}</code>`).join(" · ")}</div>` +
+          `<div style="margin-top:0.55rem"><strong>${lang === "vi" ? "Bậc kiểm chứng:" : "Recommended tier:"}</strong> <span class="badge badge-ok">${esc(tier)}</span></div>` +
+          (warns.length ? `<div style="margin-top:0.55rem;color:var(--warn)"><strong>${esc(warns.join(" "))}</strong></div>` : "");
+      }
+    }
+    routerRoot.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        routerRoot.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const p = presets[btn.dataset.preset];
+        if (!p) return;
+        fields.forEach((k) => {
+          const el = document.getElementById(`ax-${k}`);
+          if (el) el.value = p[k];
+        });
+        evaluateRouter();
+      });
+    });
+    fields.forEach((k) => document.getElementById(`ax-${k}`)?.addEventListener("change", evaluateRouter));
+    evaluateRouter();
+  }
+
+  // 7. Interactive 12-Crate Ring Explorer (Architecture)
+  const ringGrid = document.getElementById("ring-crates-grid");
+  if (ringGrid) {
+    const crates = [
+      { ring: "0", name: "omni-rust-core", role_en: "Canonical v1 schemas, HardwareProfile, 19-entry version catalog, W3C VC v2.0 Ed25519+BLAKE3 receipts.", role_vi: "Schema v1 chuẩn, HardwareProfile, catalog 19 tính năng Rust, receipt W3C VC v2.0." },
+      { ring: "1", name: "omni-rust-ports", role_en: "Clock/Fs/Process/Rng capability traits and scrubbed direct-argv OS adapters.", role_vi: "Capability traits Clock/Fs/Process/Rng và OS adapter gọi argv trực tiếp." },
+      { ring: "2", name: "omni-rust-architect", role_en: "8-axis router, 5 synergy chains, 10 playbooks, and OR001-OR010 syn AST linter.", role_vi: "Router 8 trục, 5 chuỗi vàng, 10 playbook và lint AST OR001-OR010." },
+      { ring: "2", name: "omni-rust-borrow", role_en: "rustc JSON borrow loan-graph parser, structural repair ranker, and MIR summary parser.", role_vi: "Phân tích đồ thị borrow JSON, xếp hạng sửa cấu trúc và parser MIR." },
+      { ring: "2", name: "omni-rust-dst", role_en: "Seeded SimClock, SimNet, SimFs crash/torn-write simulation & reference WAL store.", role_vi: "Mô phỏng tất định SimClock/SimNet/SimFs crash & WAL chuẩn." },
+      { ring: "Q", name: "omni-rust-alloc-gate", role_en: "Isolated test-only CountingAllocator GlobalAlloc (only crate permitted unsafe).", role_vi: "Vùng cách ly duy nhất chứa unsafe: CountingAllocator đo cấp phát heap." },
+      { ring: "3", name: "omni-rust-up", role_en: "PATH-shadowing-proof rustup resolver, LLVM finder, watchdog matrix, ddmin, Upstream Inbox.", role_vi: "Resolver rustup chống shadowing, tìm LLVM, watchdog, ddmin và Upstream Inbox." },
+      { ring: "3", name: "omni-rust-compiler", role_en: "CAL 3-ring orchestrator, warm rust-analyzer typed-hole daemon, speculative overlays, layout, impact.", role_vi: "CAL 3 vòng, daemon rust-analyzer, speculative overlay, layout và impact." },
+      { ring: "3", name: "omni-rust-silicon", role_en: "Multi-arch llvm-mca Silicon Twin (skylake, apple-m3) and release Micro-Spike arena.", role_vi: "Silicon Twin llvm-mca đa kiến trúc và đấu trường Micro-Spike release." },
+      { ring: "3", name: "omni-rust-verify", role_en: "L0-L3 ladder, rust-anything 5.1.1 / static branch oracle, and VC receipt builder.", role_vi: "Thang L0-L3, oracle rust-anything 5.1.1/REA và bộ tạo VC receipt." },
+      { ring: "4", name: "omni-rust-protocol", role_en: "GAP NGC gap-ngc/2.1 (stdio & 0700/0600 UDS) and compact 6-tool static MCP server.", role_vi: "GAP NGC (stdio & UDS 0700/0600) và MCP tĩnh 6 tool (~600 token)." },
+      { ring: "4", name: "omni-rust-cli", role_en: "Three unified clap binaries: omni-rust, omni-rustup, and omni-rustc.", role_vi: "3 binary hợp nhất: omni-rust, omni-rustup và omni-rustc." },
+    ];
+    function drawRings(filter) {
+      ringGrid.innerHTML = crates
+        .filter((c) => filter === "all" || c.ring === filter)
+        .map(
+          (c) =>
+            `<article class="wiki-card"><h3><code>${esc(c.name)}</code> <span class="badge ${c.ring === "Q" ? "badge-warn" : "badge-acc"}">${c.ring === "Q" ? "Quarantine" : "Ring " + c.ring}</span></h3><p>${esc(lang === "vi" ? c.role_vi : c.role_en)}</p></article>`
+        )
+        .join("");
+    }
+    document.querySelectorAll("#ring-chips [data-ring]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ring-chips [data-ring]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        drawRings(btn.dataset.ring);
+      });
+    });
+    drawRings("all");
+  }
+})();

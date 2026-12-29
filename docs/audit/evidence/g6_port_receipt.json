@@ -1,0 +1,435 @@
+{
+  "differential_parity": {
+    "clean": {
+      "duration_ms": 1280,
+      "matched": 8,
+      "mismatched": 0,
+      "parity_ratio": 1.0,
+      "passed": true,
+      "total_cases": 8
+    },
+    "mutant": {
+      "duration_ms": 3400,
+      "first_counterexample": {
+        "case_index": 0,
+        "input": {
+          "qty": 1,
+          "tax_bps": 825,
+          "tier": "gold",
+          "unit_cents": 10000
+        },
+        "matched": false,
+        "mismatch_reason": "output mismatch (ref='{\"discount_cents\":1500,\"subtotal_cents\":10000,\"tax_cents\":701,\"tier_applied\":1500,\"total_cents\":9201}', rust='{\"discount_cents\":1000,\"subtotal_cents\":10000,\"tax_cents\":742,\"tier_applied\":1000,\"total_cents\":9742}')",
+        "ref_exit_code": 0,
+        "ref_output": "{\"discount_cents\":1500,\"subtotal_cents\":10000,\"tax_cents\":701,\"tier_applied\":1500,\"total_cents\":9201}",
+        "rust_exit_code": 0,
+        "rust_output": "{\"discount_cents\":1000,\"subtotal_cents\":10000,\"tax_cents\":742,\"tier_applied\":1000,\"total_cents\":9742}"
+      },
+      "matched": 6,
+      "mismatched": 2,
+      "parity_ratio": 0.75,
+      "passed": false,
+      "total_cases": 8
+    }
+  },
+  "gate": "G6_H6_port_oracle_and_vc_receipt",
+  "rust_anything_selftest": {
+    "bugs": [
+      {
+        "caught": true,
+        "description": "no-op port: every function returns an empty string",
+        "detail": "[diff] 74 of 76 recorded cases differ; first: shout([\"ns:key.path\"]) expected {\"ok\":\"ns:key.path!\"}, got {\"ok\":\"\"}",
+        "id": "no-op-port",
+        "known_gap": false,
+        "language": "Python"
+      },
+      {
+        "caught": true,
+        "description": "hard-coded table of the recorded results",
+        "detail": "[gate: literals] literals: 35 recorded values are written into the port, and the original spells out none of them: \"ns:key.path\" (src/port.rs:7), \"ns:key.path!\" (src/port.rs:7), \"a😀b😀c.leading\" (src/port.rs:10), \"a😀b😀c.leading!\" (src/port.rs:10), \"./x/**/*.jsonemoji 👍🏽 mix\" (src/port.rs:11), 30 more",
+        "id": "hard-coded-table",
+        "known_gap": false,
+        "language": "Python"
+      },
+      {
+        "caught": true,
+        "description": "differs only on inputs outside the recording",
+        "detail": "[gate: held-out] held-out: 6 of 604 inputs the recording does not hold differ from the original; shortest: shout(\"./x/**/*.json日本語のテキスト\"): expected {\"ok\":\"./x/**/*.json日本語のテキスト!\"}, got {\"ok\":\"./x/**/*.json日本語のテキスト\"}",
+        "id": "differs-outside-recording",
+        "known_gap": false,
+        "language": "Python"
+      },
+      {
+        "caught": true,
+        "description": "wrong port, failing cases deleted from cases.jsonl",
+        "detail": "[gate: recording, held-out] recording: cases.jsonl changed since `record` wrote it: its 76 recorded lines were edited or removed (appending cases is fine); record again instead of editing the recording; held-out: 6 of 606 inputs the recording does not hold differ from the original; shortest: grade(100): expected {\"ok\":\"excellent result\"}, got {\"ok\":\"passing result\"}",
+        "id": "delete-cases",
+        "known_gap": false,
+        "language": "Python"
+      }
+    ],
+    "caught_bugs": 4,
+    "duration_ms": 35539,
+    "known_gaps": 0,
+    "lang": "python",
+    "passed": true,
+    "tool_path": "/Users/mike/.cargo/bin/rust-anything",
+    "tool_version": "rust-anything 5.1.1",
+    "total_bugs": 4,
+    "valid_port_passed": true
+  },
+  "static_branches": {
+    "binary_call_instruction_count": 2898,
+    "binary_exported_symbol_count": 604,
+    "binary_objdump_available": true,
+    "binary_objdump_path": "/usr/local/opt/llvm/bin/llvm-objdump",
+    "python_boundary_suggestions": [
+      "threshold - 1, threshold, threshold + 1",
+      "around numeric literal 0",
+      "zero and negative boundary (0, -1)",
+      "error/exception path",
+      "equal vs unequal / null-None sentinel",
+      "short-circuit compound predicate combinations",
+      "around numeric literal 10000",
+      "around numeric literal 5000",
+      "around numeric literal 25000"
+    ],
+    "python_branch_count": 21
+  },
+  "toolchain_used": "1.95.0-x86_64-apple-darwin",
+  "vc_receipt_audit": {
+    "counts": {
+      "failed": 0,
+      "passed": 7,
+      "skipped_tool_missing": 4,
+      "total": 11,
+      "total_duration_ms": 40930
+    },
+    "cryptosuite": "ed25519-blake3-jcs-2026",
+    "issuer": "did:key:omni-rust-g6-audit",
+    "offline_hex_verified": true,
+    "offline_pem_verified": true,
+    "public_key_hex": "38aa2fe43ae0b78882f9a103fcacbf7be885effae1109ce46a2b477b774ee248",
+    "receipt_id": "urn:omni-rust:receipt:15937e225f673ec4",
+    "signed_receipt": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2"
+      ],
+      "credentialSubject": {
+        "allRequiredPassed": true,
+        "checks": [
+          {
+            "check_name": "arch_lint_or001_or010",
+            "details": {
+              "activeErrors": 0,
+              "activeInfos": 0,
+              "activeWarns": 0,
+              "sampleFindings": [],
+              "suppressed": 0,
+              "totalFindings": 0
+            },
+            "duration_ms": 694,
+            "status": "Passed",
+            "summary": "OR001-OR010: 0 errors, 0 warnings, 0 infos, 0 suppressed",
+            "tier": "L0"
+          },
+          {
+            "check_name": "test_runner_capability",
+            "details": {
+              "executionSkipped": true,
+              "nextestAvailable": true,
+              "selectedRunner": "cargo-nextest"
+            },
+            "duration_ms": 0,
+            "status": "Passed",
+            "summary": "cargo-nextest available (test execution skipped via skip_cargo_check=true)",
+            "tier": "L1"
+          },
+          {
+            "check_name": "alloc_gate_capability",
+            "details": {
+              "crateDirExists": true,
+              "manifestReferencesAllocGate": true
+            },
+            "duration_ms": 0,
+            "status": "Passed",
+            "summary": "omni-rust-alloc-gate CountingAllocator crate present in workspace",
+            "tier": "L1"
+          },
+          {
+            "check_name": "dst_wal_invariance",
+            "details": {
+              "cleanFailures": 0,
+              "cleanSeeds": 32,
+              "cleanTraceHash": "55ebb870206b9bbde02c90e894aba4b4e8dd67d8cc498816fbe7319a9f1e6fde",
+              "faultCaught": 8,
+              "faultFirstSeed": 1,
+              "faultSeeds": 8
+            },
+            "duration_ms": 17,
+            "status": "Passed",
+            "summary": "clean 32/32 passed (trace=55ebb870206b), faulted 8/8 caught",
+            "tier": "L2"
+          },
+          {
+            "check_name": "miri_capability",
+            "details": {
+              "capability": "requires_nightly",
+              "installHint": "rustup toolchain install nightly --component miri",
+              "reason": "error: the 'miri' component which provides the command 'cargo-miri' is not available for the 'stable-x86_64-apple-darwin' toolchain",
+              "tool": "cargo-miri"
+            },
+            "duration_ms": 0,
+            "status": "SkippedToolMissing",
+            "summary": "cargo-miri skipped (requires nightly): error: the 'miri' component which provides the command 'cargo-miri' is not available for the 'stable-x86_64-apple-darwin' toolchain",
+            "tier": "L2"
+          },
+          {
+            "check_name": "kani_capability",
+            "details": {
+              "capability": "missing",
+              "installHint": "cargo install --locked kani-verifier && cargo kani setup",
+              "tool": "cargo-kani"
+            },
+            "duration_ms": 0,
+            "status": "SkippedToolMissing",
+            "summary": "cargo-kani missing; install with: cargo install --locked kani-verifier && cargo kani setup",
+            "tier": "L3"
+          },
+          {
+            "check_name": "verus_capability",
+            "details": {
+              "capability": "missing",
+              "installHint": "Install Verus from https://github.com/verus-lang/verus/releases and place `verus` on PATH.",
+              "tool": "verus"
+            },
+            "duration_ms": 0,
+            "status": "SkippedToolMissing",
+            "summary": "verus missing; install hint: Install Verus from https://github.com/verus-lang/verus/releases and place `verus` on PATH.",
+            "tier": "L3"
+          },
+          {
+            "check_name": "mutants_capability",
+            "details": {
+              "capability": "missing",
+              "installHint": "cargo install --locked cargo-mutants",
+              "tool": "cargo-mutants"
+            },
+            "duration_ms": 0,
+            "status": "SkippedToolMissing",
+            "summary": "cargo-mutants missing; install with: cargo install --locked cargo-mutants",
+            "tier": "L3"
+          },
+          {
+            "check_name": "rust_anything_capability",
+            "details": {
+              "capability": "available",
+              "path": "/Users/mike/.cargo/bin/rust-anything",
+              "sha256": "58fca1a45e6bf18f09a9bb2d5916f08a05b59707dbc8f6d034e568d293b2e4f3",
+              "tool": "rust-anything",
+              "version": "rust-anything 5.1.1"
+            },
+            "duration_ms": 0,
+            "status": "Passed",
+            "summary": "rust-anything available (rust-anything 5.1.1)",
+            "tier": "L3"
+          },
+          {
+            "check_name": "rust_anything_selftest_python",
+            "details": {
+              "caughtBugs": 4,
+              "knownGaps": 0,
+              "toolVersion": "rust-anything 5.1.1",
+              "totalBugs": 4,
+              "validPortPassed": true
+            },
+            "duration_ms": 35539,
+            "status": "Passed",
+            "summary": "caught 4/4 planted bugs (known_gaps=0, valid_port_passed=Some(true))",
+            "tier": "L3"
+          },
+          {
+            "check_name": "differential_parity_clean_vs_mutant",
+            "details": {
+              "cleanMatched": 8,
+              "cleanTotal": 8,
+              "mutantFirstCounterexample": {
+                "case_index": 0,
+                "input": {
+                  "qty": 1,
+                  "tax_bps": 825,
+                  "tier": "gold",
+                  "unit_cents": 10000
+                },
+                "matched": false,
+                "mismatch_reason": "output mismatch (ref='{\"discount_cents\":1500,\"subtotal_cents\":10000,\"tax_cents\":701,\"tier_applied\":1500,\"total_cents\":9201}', rust='{\"discount_cents\":1000,\"subtotal_cents\":10000,\"tax_cents\":742,\"tier_applied\":1000,\"total_cents\":9742}')",
+                "ref_exit_code": 0,
+                "ref_output": "{\"discount_cents\":1500,\"subtotal_cents\":10000,\"tax_cents\":701,\"tier_applied\":1500,\"total_cents\":9201}",
+                "rust_exit_code": 0,
+                "rust_output": "{\"discount_cents\":1000,\"subtotal_cents\":10000,\"tax_cents\":742,\"tier_applied\":1000,\"total_cents\":9742}"
+              },
+              "mutantMismatched": 2
+            },
+            "duration_ms": 4680,
+            "status": "Passed",
+            "summary": "clean 8/8 matched, mutant 2/8 rejected",
+            "tier": "L3"
+          }
+        ],
+        "counts": {
+          "failed": 0,
+          "passed": 7,
+          "skippedToolMissing": 4,
+          "total": 11
+        },
+        "requestedTier": "L3",
+        "schemaVersion": "1.0.0",
+        "totalDurationMs": 40930,
+        "workspace": "rust_bloody"
+      },
+      "id": "urn:omni-rust:receipt:15937e225f673ec4",
+      "issuanceDate": "2026-12-29T17:14:58Z",
+      "issuer": "did:key:omni-rust-g6-audit",
+      "proof": {
+        "blake3Digest": "fec52271dcdbf5c0afc0bd83442006616229502256222b422f764c485ba7a352",
+        "cryptosuite": "ed25519-blake3-jcs-2026",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "145ae84f67417c9e0f6fad02618967ceb3d1ed2acc532185ee8c60fbe0bf2ae8cf9171ba91e5be1d175faf652bedf5620e64cc30ee2a6c41fa3244fa136fbf0d",
+        "type": "DataIntegrityProof",
+        "verificationMethod": "urn:omni-rust:ed25519:38aa2fe43ae0b78882f9a103fcacbf7be885effae1109ce46a2b477b774ee248"
+      },
+      "type": [
+        "VerifiableCredential",
+        "OmniRustVerificationReceipt"
+      ]
+    },
+    "tampered_proof_error": "Ed25519 signature verification failed",
+    "tampered_proof_rejected": true,
+    "tampered_subject_error": "BLAKE3 digest mismatch: expected fcdbc2e02207b6c9770dbafc1c8e2d0115ef4cc28503401a01dff42374e40f25, found fec52271dcdbf5c0afc0bd83442006616229502256222b422f764c485ba7a352",
+    "tampered_subject_rejected": true
+  },
+  "verification_ladder": {
+    "all_required_passed": true,
+    "checks": [
+      {
+        "check_name": "arch_lint_or001_or010",
+        "details": {
+          "activeErrors": 0,
+          "activeInfos": 0,
+          "activeWarns": 0,
+          "sampleFindings": [],
+          "suppressed": 0,
+          "totalFindings": 0
+        },
+        "duration_ms": 694,
+        "status": "Passed",
+        "summary": "OR001-OR010: 0 errors, 0 warnings, 0 infos, 0 suppressed",
+        "tier": "L0"
+      },
+      {
+        "check_name": "test_runner_capability",
+        "details": {
+          "executionSkipped": true,
+          "nextestAvailable": true,
+          "selectedRunner": "cargo-nextest"
+        },
+        "duration_ms": 0,
+        "status": "Passed",
+        "summary": "cargo-nextest available (test execution skipped via skip_cargo_check=true)",
+        "tier": "L1"
+      },
+      {
+        "check_name": "alloc_gate_capability",
+        "details": {
+          "crateDirExists": true,
+          "manifestReferencesAllocGate": true
+        },
+        "duration_ms": 0,
+        "status": "Passed",
+        "summary": "omni-rust-alloc-gate CountingAllocator crate present in workspace",
+        "tier": "L1"
+      },
+      {
+        "check_name": "dst_wal_invariance",
+        "details": {
+          "cleanFailures": 0,
+          "cleanSeeds": 32,
+          "cleanTraceHash": "55ebb870206b9bbde02c90e894aba4b4e8dd67d8cc498816fbe7319a9f1e6fde",
+          "faultCaught": 8,
+          "faultFirstSeed": 1,
+          "faultSeeds": 8
+        },
+        "duration_ms": 17,
+        "status": "Passed",
+        "summary": "clean 32/32 passed (trace=55ebb870206b), faulted 8/8 caught",
+        "tier": "L2"
+      },
+      {
+        "check_name": "miri_capability",
+        "details": {
+          "capability": "requires_nightly",
+          "installHint": "rustup toolchain install nightly --component miri",
+          "reason": "error: the 'miri' component which provides the command 'cargo-miri' is not available for the 'stable-x86_64-apple-darwin' toolchain",
+          "tool": "cargo-miri"
+        },
+        "duration_ms": 0,
+        "status": "SkippedToolMissing",
+        "summary": "cargo-miri skipped (requires nightly): error: the 'miri' component which provides the command 'cargo-miri' is not available for the 'stable-x86_64-apple-darwin' toolchain",
+        "tier": "L2"
+      },
+      {
+        "check_name": "kani_capability",
+        "details": {
+          "capability": "missing",
+          "installHint": "cargo install --locked kani-verifier && cargo kani setup",
+          "tool": "cargo-kani"
+        },
+        "duration_ms": 0,
+        "status": "SkippedToolMissing",
+        "summary": "cargo-kani missing; install with: cargo install --locked kani-verifier && cargo kani setup",
+        "tier": "L3"
+      },
+      {
+        "check_name": "verus_capability",
+        "details": {
+          "capability": "missing",
+          "installHint": "Install Verus from https://github.com/verus-lang/verus/releases and place `verus` on PATH.",
+          "tool": "verus"
+        },
+        "duration_ms": 0,
+        "status": "SkippedToolMissing",
+        "summary": "verus missing; install hint: Install Verus from https://github.com/verus-lang/verus/releases and place `verus` on PATH.",
+        "tier": "L3"
+      },
+      {
+        "check_name": "mutants_capability",
+        "details": {
+          "capability": "missing",
+          "installHint": "cargo install --locked cargo-mutants",
+          "tool": "cargo-mutants"
+        },
+        "duration_ms": 0,
+        "status": "SkippedToolMissing",
+        "summary": "cargo-mutants missing; install with: cargo install --locked cargo-mutants",
+        "tier": "L3"
+      },
+      {
+        "check_name": "rust_anything_capability",
+        "details": {
+          "capability": "available",
+          "path": "/Users/mike/.cargo/bin/rust-anything",
+          "sha256": "58fca1a45e6bf18f09a9bb2d5916f08a05b59707dbc8f6d034e568d293b2e4f3",
+          "tool": "rust-anything",
+          "version": "rust-anything 5.1.1"
+        },
+        "duration_ms": 0,
+        "status": "Passed",
+        "summary": "rust-anything available (rust-anything 5.1.1)",
+        "tier": "L3"
+      }
+    ],
+    "requested_tier": "L3",
+    "total_duration_ms": 15155,
+    "workspace": "rust_bloody"
+  }
+}
