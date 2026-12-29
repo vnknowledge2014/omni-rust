@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           CODE_CHANGED=true
-          if [[ "${EVENT_NAME}" == "push" && "${BEFORE_SHA}" =~ ^[0-9a-f]{40}$ && "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ]]; then
+          if [[ "${EVENT_NAME}" == "push" && "${BEFORE_SHA}" =~ ^[0-9a-f]{40,64}$ && ! "${BEFORE_SHA}" =~ ^0+$ ]]; then
             if git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
               CHANGED="$(git -c core.quotepath=false diff --no-renames --name-only "${BEFORE_SHA}" HEAD)"
               if ! printf '%s\n' "${CHANGED}" | grep -Eq '^(crates/|Cargo\.toml$|Cargo\.lock$|rustfmt\.toml$|clippy\.toml$|\.github/workflows/ci\.yml$)'; then
@@ -144,7 +144,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           toolchain: stable
-          components: clippy, rust-analyzer
+          components: clippy, rust-analyzer, rust-src
       - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2
         with:
           tool: cargo-nextest

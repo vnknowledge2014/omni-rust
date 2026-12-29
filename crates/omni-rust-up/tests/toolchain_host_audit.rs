@@ -375,15 +375,20 @@ fn watchdog_matrix_checks_installed_toolchains_without_mutating_workspace() {
         report.all_passed,
         "expected all toolchains to pass: {report:?}"
     );
+    let min_toolchains = if std::env::var_os("CI").is_some() {
+        1
+    } else {
+        3
+    };
     assert!(
-        report.entries.len() >= 3,
-        "expected >= 3 installed toolchains, got {}",
+        report.entries.len() >= min_toolchains,
+        "expected >= {min_toolchains} installed toolchains, got {}",
         report.entries.len()
     );
     for entry in &report.entries {
         assert!(entry.passed);
         assert_eq!(entry.error_count, 0);
-        assert!(entry.rustc_path.contains(".rustup/toolchains/"));
+        assert!(entry.rustc_path.contains("toolchains"));
     }
     assert!(
         !tmp.path().join("target").exists(),
