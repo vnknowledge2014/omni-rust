@@ -6,7 +6,8 @@ strictly allowlisted, CSRF-protected loopback endpoints backed by the compiled
 `omni-rust`, `omni-rustc`, and `omni-rustup` binaries:
   - GET  /api/status
   - POST /api/run   (borrow | lint | dst | silicon_inspect | silicon_spike |
-                     receipt_verify | port_selftest | upstream_submit_test)
+                     receipt_verify | port_branches | port_selftest |
+                     upstream_submit_test)
 
 Security invariants:
   - Binds strictly to 127.0.0.1 (no 0.0.0.0 exposure).
@@ -411,12 +412,30 @@ def make_handler(bound_port: int):
                 })
                 return
 
+            if op == "port_branches":
+                omni_rust = BINARIES["omni_rust"]
+                if not omni_rust:
+                    self._send_json(503, {"error": "omni-rust binary not found"})
+                    return
+                rc, stdout, stderr, ms = run_cmd([omni_rust, "port", "branches", str(WEB_DIR / "serve.py"), "--json"])
+                self._send_json(200, {
+                    "op": op,
+                    "exit_code": rc,
+                    "elapsed_ms": ms,
+                    "data": try_parse_json(stdout),
+                    "stderr": stderr[:4000],
+                })
+                return
+
             if op == "port_selftest":
                 omni_rust = BINARIES["omni_rust"]
                 if not omni_rust:
                     self._send_json(503, {"error": "omni-rust binary not found"})
                     return
-                rc, stdout, stderr, ms = run_cmd([omni_rust, "port", "selftest", "--json"], timeout_s=60.0)
+                rc, stdout, stderr, ms = run_cmd(
+                    [omni_rust, "port", "selftest", "--lang", "python", "--only", "no-op-port", "--json"],
+                    timeout_s=30.0,
+                )
                 self._send_json(200, {
                     "op": op,
                     "exit_code": rc,

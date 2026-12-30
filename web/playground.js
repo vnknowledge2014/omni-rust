@@ -68,6 +68,7 @@
     receiptTamperIdx: -1,
     receiptLiveRes: null,
     portMode: "mutant",
+    portBusy: false,
     portSelftestNote: null,
     cedarActionId: "submit",
     cedarLiveRes: null,
@@ -290,7 +291,7 @@
           `<path d="M 196 154 L 248 154 L 248 98 L 304 98" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#bg-arr-ok)"/>`;
 
     return (
-      `<svg viewBox="0 0 540 288" width="540" height="288" role="img" aria-label="BorrowLoanGraph stack and heap visualizer" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="BorrowLoanGraph stack and heap visualizer" font-family="Geist, system-ui, sans-serif">` +
       `<title>BorrowLoanGraph Memory State</title>` +
       `<defs>` +
       `<marker id="bg-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ok)"/></marker>` +
@@ -312,12 +313,12 @@
       `<text x="322" y="100" font-size="11" fill="var(--text)" font-family="Geist Mono, monospace">[1, 2, 3${!isBroken ? ", 4" : ""}]  cap=4</text>` +
       heap2Svg +
       conflictPath +
-      `<rect x="12" y="226" width="516" height="50" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>` +
-      `<text x="28" y="255" font-size="11" font-weight="700" fill="var(--text)">OMNI-RUST SCORE</text>` +
-      `<rect x="148" y="242" width="280" height="18" rx="9" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>` +
-      `<rect x="148" y="242" width="${costBarW}" height="18" rx="9" fill="${costColor}"/>` +
-      `<text x="440" y="256" font-size="11" font-weight="700" fill="${costColor}" font-family="Geist Mono, monospace">${esc(isBroken ? "ERR" : `${cost}/100`)}</text>` +
-      `<text x="28" y="269" font-size="9.5" fill="var(--muted)">${esc(costLabel)} · ${isVi ? "Ưu tiên sửa cấu trúc hơn .clone()" : "Structural repair beats .clone()"}</text>` +
+      `<rect x="12" y="226" width="516" height="60" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>` +
+      `<text x="28" y="251" font-size="11" font-weight="700" fill="var(--text)">OMNI-RUST SCORE</text>` +
+      `<rect x="148" y="238" width="280" height="18" rx="9" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>` +
+      `<rect x="148" y="238" width="${costBarW}" height="18" rx="9" fill="${costColor}"/>` +
+      `<text x="440" y="252" font-size="11" font-weight="700" fill="${costColor}" font-family="Geist Mono, monospace">${esc(isBroken ? "ERR" : `${cost}/100`)}</text>` +
+      `<text x="28" y="276" font-size="9.5" fill="var(--muted)">${esc(costLabel)} · ${isVi ? "Ưu tiên sửa cấu trúc hơn .clone()" : "Structural repair beats .clone()"}</text>` +
       `</svg>`
     );
   }
@@ -1066,8 +1067,8 @@
       const y = 44 + i * 42;
       const v0 = t0[m.key] ?? 0;
       const v1 = t1[m.key] ?? 0;
-      const w0 = Math.max(8, Math.round((v0 / m.max) * 490));
-      const w1 = Math.max(8, Math.round((v1 / m.max) * 490));
+      const w0 = Math.min(490, Math.max(8, Math.round((v0 / m.max) * 490)));
+      const w1 = Math.min(490, Math.max(8, Math.round((v1 / m.max) * 490)));
       rows += `<text x="20" y="${y + 18}" font-size="11.5" font-weight="600" fill="var(--text)">${esc(m.label)}</text>` +
         `<rect x="172" y="${y}" width="490" height="13" rx="4" fill="var(--surface-alt)"/>` +
         `<rect x="172" y="${y}" width="${w0}" height="13" rx="4" fill="var(--accent)"/>` +
@@ -1110,7 +1111,7 @@
       misses +
       `<text x="676" y="136" font-size="12" font-weight="700" fill="var(--danger)" font-family="Geist Mono, monospace">${spike.a.p50.toLocaleString()} ns</text>` +
       `<text x="676" y="151" font-size="10" fill="var(--muted)">p99 ${spike.a.p99.toLocaleString()} ns</text>` +
-      `<text x="184" y="188" font-size="10.5" fill="var(--muted)">${isVi ? "Vạch đỏ = cache miss / cấp phát heap rải rác trong alloc_aos_vec · Dải xanh liền mạch = quét SIMD 64B L1" : "Red notches = scattered heap allocs / L1 misses · Solid emerald bar = contiguous 64B L1 SIMD sweep"}</text>` +
+      `<text x="20" y="188" font-size="10.5" fill="var(--muted)">${isVi ? "Vạch đỏ = cache miss / cấp phát heap rải rác trong alloc_aos_vec · Dải xanh liền mạch = quét SIMD 64B L1" : "Red notches = scattered heap allocs / L1 misses · Solid emerald bar = contiguous 64B L1 SIMD sweep"}</text>` +
       `</svg>`
     );
   }
@@ -1220,19 +1221,23 @@
   function buildSealSvg(valid, diffPos, liveExit) {
     const color = valid ? "var(--ok)" : "var(--danger)";
     const heading = valid ? "VERIFIED · exit 0" : `TAMPERED · exit ${liveExit ?? 3}`;
-    const sub = valid
+    const line1 = valid
       ? "BLAKE3 + Ed25519 JCS proof intact"
-      : `Byte divergence at offset #${diffPos} -> FAIL CLOSED`;
+      : `Offset #${diffPos} altered`;
+    const line2 = valid
+      ? "Offline cryptographic seal valid"
+      : "BLAKE3 / Ed25519 -> FAIL CLOSED";
     return (
-      `<svg viewBox="0 0 360 132" width="360" height="132" role="img" aria-label="Cryptographic verification seal" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 440 136" width="440" height="136" role="img" aria-label="Cryptographic verification seal" font-family="Geist, system-ui, sans-serif">` +
       `<title>W3C VC Seal</title>` +
-      `<rect x="12" y="14" width="336" height="104" rx="12" fill="var(--surface-alt)" stroke="${color}" stroke-width="2.4" stroke-dasharray="${valid ? "none" : "8 4"}"/>` +
-      `<polygon points="56,36 80,46 80,72 56,88 32,72 32,46" fill="none" stroke="${color}" stroke-width="2.5"/>` +
+      `<rect x="12" y="12" width="416" height="112" rx="12" fill="var(--surface-alt)" stroke="${color}" stroke-width="2.4" stroke-dasharray="${valid ? "none" : "8 4"}"/>` +
+      `<polygon points="60,38 86,49 86,77 60,94 34,77 34,49" fill="none" stroke="${color}" stroke-width="2.5"/>` +
       (valid
-        ? `<polyline points="45,62 53,70 68,53" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`
-        : `<line x1="46" y1="52" x2="66" y2="72" stroke="${color}" stroke-width="3"/><line x1="66" y1="52" x2="46" y2="72" stroke="${color}" stroke-width="3"/>`) +
-      `<text x="102" y="60" font-size="16" font-weight="800" fill="${color}" font-family="Geist Mono, monospace">${esc(heading)}</text>` +
-      `<text x="102" y="83" font-size="11" fill="var(--muted)">${esc(sub)}</text>` +
+        ? `<polyline points="48,66 57,75 73,56" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`
+        : `<line x1="49" y1="55" x2="71" y2="77" stroke="${color}" stroke-width="3"/><line x1="71" y1="55" x2="49" y2="77" stroke="${color}" stroke-width="3"/>`) +
+      `<text x="110" y="56" font-size="16" font-weight="800" fill="${color}" font-family="Geist Mono, monospace">${esc(heading)}</text>` +
+      `<text x="110" y="78" font-size="11" fill="var(--muted)">${esc(line1)}</text>` +
+      `<text x="110" y="96" font-size="11" fill="var(--muted)">${esc(line2)}</text>` +
       `</svg>`
     );
   }
@@ -1240,29 +1245,29 @@
   function buildPortOracleSvg(isMutant) {
     const boxes = DATA.TRUST.portCases.map((c, i) => {
       const ok = isMutant ? c.mutantOk : true;
-      const x = 14 + i * 42;
-      return `<rect x="${x}" y="38" width="36" height="44" rx="5" fill="${ok ? "var(--ok)" : "var(--danger)"}" opacity="0.9"/>` +
-        `<text x="${x + 18}" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="Geist Mono, monospace">#${i}</text>` +
-        `<text x="${x + 18}" y="98" text-anchor="middle" font-size="9" fill="${ok ? "var(--muted)" : "var(--danger)"}" font-family="Geist Mono, monospace">${ok ? "OK" : "DIFF"}</text>`;
+      const x = 18 + i * 51;
+      return `<rect x="${x}" y="40" width="44" height="48" rx="6" fill="${ok ? "var(--ok)" : "var(--danger)"}" opacity="0.9"/>` +
+        `<text x="${x + 22}" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Geist Mono, monospace">#${i}</text>` +
+        `<text x="${x + 22}" y="106" text-anchor="middle" font-size="9.5" fill="${ok ? "var(--muted)" : "var(--danger)"}" font-family="Geist Mono, monospace">${ok ? "OK" : "DIFF"}</text>`;
     }).join("");
-    return `<svg viewBox="0 0 360 116" width="360" height="116" role="img" aria-label="8-branch differential parity oracle matrix" font-family="Geist, system-ui, sans-serif"><title>Differential Oracle</title>` +
-      `<text x="14" y="22" font-size="11" font-weight="700" fill="${isMutant ? "var(--danger)" : "var(--ok)"}">${isMutant ? "AI MUTANT: 6/8 (9742 vs 9201!)" : "CLEAN PORT: 8/8 EXACT PARITY"}</text>` +
+    return `<svg viewBox="0 0 440 124" width="440" height="124" role="img" aria-label="8-branch differential parity oracle matrix" font-family="Geist, system-ui, sans-serif"><title>Differential Oracle</title>` +
+      `<text x="18" y="24" font-size="11.5" font-weight="700" fill="${isMutant ? "var(--danger)" : "var(--ok)"}">${isMutant ? "AI MUTANT: 6/8 (9742 vs 9201!)" : "CLEAN PORT: 8/8 EXACT PARITY"}</text>` +
       `${boxes}</svg>`;
   }
 
   function buildCedarSvg(act) {
     const color = act.verdict === "PERMIT" ? "var(--ok)" : act.verdict === "DUAL APPROVAL" ? "var(--warn)" : "var(--danger)";
     return (
-      `<svg viewBox="0 0 360 132" width="360" height="132" role="img" aria-label="GAP Cedar policy wall decision" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 440 136" width="440" height="136" role="img" aria-label="GAP Cedar policy wall decision" font-family="Geist, system-ui, sans-serif">` +
       `<title>Cedar Policy Decision</title>` +
-      `<rect x="12" y="42" width="118" height="48" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>` +
-      `<text x="71" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)">AGENT CALL</text>` +
-      `<text x="71" y="79" text-anchor="middle" font-size="9.5" fill="var(--text)" font-family="Geist Mono, monospace">${esc(act.ring)}</text>` +
-      `<rect x="166" y="16" width="22" height="100" rx="4" fill="${color}" opacity="0.9"/>` +
-      `<line x1="130" y1="66" x2="${act.verdict === "PERMIT" ? "216" : "162"}" y2="66" stroke="${color}" stroke-width="3"/>` +
-      `<rect x="218" y="34" width="130" height="64" rx="8" fill="var(--surface-alt)" stroke="${color}" stroke-width="2"/>` +
-      `<text x="283" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="${color}">${esc(act.verdict)}</text>` +
-      `<text x="283" y="80" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Geist Mono, monospace">${esc(act.code)}</text>` +
+      `<rect x="14" y="42" width="144" height="52" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>` +
+      `<text x="86" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">AGENT CALL</text>` +
+      `<text x="86" y="82" text-anchor="middle" font-size="10.5" fill="var(--text)" font-family="Geist Mono, monospace">${esc(act.ring)}</text>` +
+      `<rect x="206" y="16" width="26" height="104" rx="5" fill="${color}" opacity="0.9"/>` +
+      `<line x1="158" y1="68" x2="${act.verdict === "PERMIT" ? "268" : "202"}" y2="68" stroke="${color}" stroke-width="3"/>` +
+      `<rect x="268" y="34" width="158" height="68" rx="8" fill="var(--surface-alt)" stroke="${color}" stroke-width="2"/>` +
+      `<text x="347" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="${color}">${esc(act.verdict)}</text>` +
+      `<text x="347" y="83" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Geist Mono, monospace">${esc(act.code)}</text>` +
       `</svg>`
     );
   }
@@ -1299,7 +1304,9 @@
       // Sub-panel B: Port Oracle
       `<div class="pg-card">` +
       `<div class="pg-card-head"><strong>${esc(isVi ? "B. Oracle C→Rust (rust-anything 5.1.1)" : "B. Differential Port Oracle (5.1.1)")}</strong>` +
-      liveRunBtnHtml("pg-run-port", "Live Selftest", "Selftest thật") + `</div>` +
+      (state.live.connected
+        ? `<button type="button" class="btn pg-live-btn" id="pg-run-port"${state.portBusy ? " disabled" : ""}><span class="pg-dot is-live" aria-hidden="true"></span>${esc(state.portBusy ? T.live_btn_running : (isVi ? "Quét Branch thật" : "Run Live Branch Oracle"))}</button>`
+        : "") + `</div>` +
       `<div class="diagram-scroll">${buildPortOracleSvg(state.portMode === "mutant")}</div>` +
       `<div class="chip-row">` +
       `<button type="button" class="chip ${state.portMode === "clean" ? "is-active" : ""}" data-pm="clean">${esc(isVi ? "Port sạch (8/8)" : "Clean Port (8/8)")}</button>` +
@@ -1359,14 +1366,20 @@
         renderTrustLab();
       })
     );
-    stage.querySelector("#pg-run-port")?.addEventListener("click", async (ev) => {
-      ev.currentTarget.disabled = true;
-      ev.currentTarget.textContent = T.live_btn_running;
-      const res = await runLiveOp({ op: "port_selftest" });
-      if (res.ok && res.data) {
-        state.portSelftestNote = `${T.live_badge_prefix} (${res.elapsed_ms} ms): caught ${res.data.caught_bugs}/${res.data.total_bugs} bugs (known_gaps=${res.data.known_gaps})`;
+    stage.querySelector("#pg-run-port")?.addEventListener("click", async () => {
+      if (state.portBusy) return;
+      state.portBusy = true;
+      renderTrustLab();
+      const res = await runLiveOp({ op: "port_branches" });
+      state.portBusy = false;
+      if (res.ok && res.data && Array.isArray(res.data.branches)) {
+        const branches = res.data.branches;
+        const boundaries = branches.reduce((acc, b) => acc + (Array.isArray(b.boundary_suggestions) ? b.boundary_suggestions.length : 0), 0);
+        state.portSelftestNote = isVi
+          ? `${T.live_badge_prefix} (${res.elapsed_ms} ms): trích xuất ${branches.length} nhánh luồng điều khiển Python + ${boundaries} vector biên từ web/serve.py`
+          : `${T.live_badge_prefix} (${res.elapsed_ms} ms): ${branches.length} static Python control-flow branches + ${boundaries} boundary vectors extracted from web/serve.py`;
       } else {
-        state.portSelftestNote = res.error || "failed";
+        state.portSelftestNote = `${isVi ? "Lỗi live" : "Live error"}: ${res.error || `exit=${res.exit_code ?? "?"}`}`;
       }
       renderTrustLab();
     });
