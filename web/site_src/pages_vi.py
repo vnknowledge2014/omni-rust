@@ -102,7 +102,7 @@ def _home_bento_and_router_vi() -> str:
   {data_table(
       ["Gate", "Giả thuyết", "Trạng thái", "Số liệu đo thực tế"],
       [
-          ["G0", "Toàn vẹn workspace", "PASS", "`clippy -D warnings`: 0 cảnh báo code & manifest · 90/91 full + 88/88 fast (`gap 2.1.1` đã sửa) · `forbid(unsafe)`: 13/13 root"],
+          ["G0", "Toàn vẹn workspace", "PASS", "`clippy -D warnings`: 0 cảnh báo code & manifest · 90/91 full + 88/88 fast (`gap 2.2.0` + `gap doctor` đã xác minh) · `forbid(unsafe)`: 13/13 root"],
           ["G1 / H1", "Cách ly toolchain", "PASS", "Bắt sống PATH shadowing · `1.98.1`/`stable` chuẩn rustup · 9 tool LLVM · `ddmin` `E0308`: 40 → 4 dòng"],
           ["G2 / H2", "Sửa borrow & LSP", "PASS", "12/12 lỗi borrow thật xếp sửa cấu trúc #1 · `rust-analyzer`: `let x: Vec<String>` + 248 completions · 0 orphan"],
           ["G3 / H3", "Design-as-Lints", "PASS", "`OR001`-`OR010`: 10/10 TP (TPR=1.0), 0/10 FP (FPR=0.0), dogfood 0 lỗi / 0 cảnh báo"],
@@ -124,7 +124,7 @@ def build_pages_vi() -> dict[str, dict]:
                 "Cài đặt `omni-rust`, `omni-rustup` và `omni-rustc` chạy song song cùng `rustup` chính chủ.",
                 "Triệt tiêu lỗi PATH shadowing (ví dụ Homebrew `rustc` che `~/.cargo/bin`).",
                 "Mở khóa tùy chọn `beta`, `nightly` + `miri` và `kani` mà không làm nghẽn L0/L1.",
-                "Kết nối Omni-Rust vào GAP v2.1, MCP tĩnh hoặc thư mục skill của agent.",
+                "Kết nối Omni-Rust vào GAP v2.2.0, MCP tĩnh hoặc thư mục skill của agent.",
             ],
             "sections": [
                 {
@@ -168,7 +168,7 @@ cargo install --locked cargo-mutants""",
                 },
                 {
                     "id": "wire-agents",
-                    "title": "Gắn vào GAP v2.1 hoặc MCP độc lập",
+                    "title": "Gắn vào GAP v2.2.0 hoặc MCP độc lập",
                     "html": (
                         "<p>Mount 4 nhánh NGC qua <code>gap.toml</code> để dùng Cedar policy và schema 651 token, hoặc khai báo trực tiếp <code>omni-rust serve-mcp</code> (~600 token cho 6 tool tổng hợp).</p>"
                         + code_block(
@@ -361,7 +361,7 @@ cargo install --locked cargo-mutants""",
             "sections": [
                 {
                     "id": "gap-ngc-mcp",
-                    "title": "GAP v2.1 NGC không gắn chặt & MCP tĩnh ~600 token",
+                    "title": "GAP v2.2.0 NGC không gắn chặt & MCP tĩnh ~600 token",
                     "html": data_table(
                         ["Giao diện", "Truyền tải / Bảo mật", "Endpoint"],
                         [
@@ -514,6 +514,7 @@ cp -R skills/omni-rust ~/.agents/skills/omni-rust""",
 
 # Kiểm tra GAP mount & 11 Cedar policy
 gap config check gap.toml
+gap doctor --config gap.toml
 gap policy check --schema ../GraphProtocol/policies/schema.cedarschema --policy policies/omni-rust.cedar""",
                         "bash",
                         "Sao chép",

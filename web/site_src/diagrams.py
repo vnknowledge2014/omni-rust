@@ -32,7 +32,7 @@ def svg_mental_model(lang: str) -> str:
         r_tag, r_h = "OMNI-RUST", "Siêu-toolchain 4 vòng cho AI Agent"
         r_a1, r_a2 = "Router 8 trục + OR001-OR010 + rustup", "CAL 3 vòng + rust-analyzer + MIR"
         r_mid = "Ưu tiên sửa cấu trúc (12/12 ca)"
-        r_b1, r_b2 = "DST 500 seed + llvm-mca đa CPU", "W3C VC v2.0 + GAP v2.1 + Cedar"
+        r_b1, r_b2 = "DST 500 seed + llvm-mca đa CPU", "W3C VC v2.0 + GAP v2.2 + Cedar"
     else:
         title = "Black-Box Text Loop vs Omni-Rust 4-Ring Ecosystem"
         desc = "Comparison between guessing from cargo check stderr versus structured Omni-Rust toolchain orchestration."
@@ -43,7 +43,7 @@ def svg_mental_model(lang: str) -> str:
         r_tag, r_h = "OMNI-RUST", "4-Ring Agent-Native Toolchain"
         r_a1, r_a2 = "8-Axis Router + OR001-OR010 + rustup", "CAL 3-Ring + rust-analyzer + MIR"
         r_mid = "Structural repairs first (12/12)"
-        r_b1, r_b2 = "500-seed DST + multi-arch llvm-mca", "W3C VC v2.0 + GAP v2.1 + Cedar"
+        r_b1, r_b2 = "500-seed DST + multi-arch llvm-mca", "W3C VC v2.0 + GAP v2.2 + Cedar"
 
     inner = f"""{_defs("om")}
     <rect x="16" y="16" width="400" height="272" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>

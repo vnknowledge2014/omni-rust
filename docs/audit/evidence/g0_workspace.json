@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "gate": "G0_WORKSPACE_INTEGRITY",
-  "generated_at": "2026-12-29T17:15:52Z",
+  "generated_at": "2026-12-30T03:31:27Z",
   "mode": "fast",
   "workspace_edition": "2024",
   "workspace_msrv": "1.88.0",
@@ -157,19 +157,19 @@
   "cargo_check": {
     "command": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo check --workspace --all-targets",
     "exit_code": 0,
-    "duration_ms": 537,
+    "duration_ms": 53974,
     "passed": true
   },
   "cargo_clippy": {
     "command": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo clippy --workspace --all-targets -- -D warnings",
     "exit_code": 0,
-    "duration_ms": 788,
+    "duration_ms": 12077,
     "passed": true
   },
   "nextest": {
     "command": "/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/cargo nextest run --workspace -E 'not (binary(e2e_port_receipt_audit) | binary(live_lsp_hole_audit) | binary(silicon_spike_audit))'",
     "exit_code": 0,
-    "duration_ms": 26880,
+    "duration_ms": 89991,
     "tests_run": 88,
     "passed_count": 88,
     "failed_count": 0,
@@ -240,6 +240,12 @@
     "exit_code": 0,
     "passed": true,
     "output": "ok: `/Users/mike/Documents/rust_bloody/gap.toml` valid (4 branches)"
+  },
+  "gap_doctor": {
+    "command": "/Users/mike/.cargo/bin/gap doctor --config gap.toml",
+    "exit_code": 0,
+    "passed": true,
+    "output": "[ok] config.parse: parsed /Users/mike/Documents/rust_bloody/gap.toml (profile=dev)\n[ok] config.files: all referenced branch files exist and are readable\n[ok] server.listen: valid socket address 127.0.0.1:8080\n[ok] auth.api_keys: 1 API key(s) configured\n[ok] branches.trust: no T2 (untrusted) branches configured\n[ok] branches.mcp_stdio: verified 1 stdio MCP executable(s)\n[ok] branches.cua: no browser/computer branches configured\n[ok] gateway.anti_recon: anti-harvesting posture aligned with deployment profile (`GQL-063`, `GQL-064`)\n[ok] security.sandbox: OS sandbox `macos-seatbelt` operational (macOS Seatbelt sandbox-exec probe succeeded)\n[ok] security.egress_guard: egress SSRF, scheme, redirect, and DNS-rebinding self-test matrix passed\n[ok] branches.omni_rust.exec_allowlist: verified `/Users/mike/Documents/rust_bloody/target/release/omni-rust` sha256=03aa28ab610b...\n[ok] s1.router: provider=disabled (BaselineRouter active; INV-17)\n[ok] ingest.enricher: provider=null (deterministic passthrough; zero outbound LLM calls, ING-030)\n[ok] embeddings.provider: provider=disabled (lexical BM25-only discovery; zero outbound embedding calls, INV-17)\n[ok] security.vault: no external secret references configured; inline secrets absent (INV-15)\n[ok] security.policy: built-in fail-closed Cedar policy set active (12 policies, version 9819989d95af...)\n[ok] runtime.lmax_profile: topology=work_stealing shards=16 wait_strategy=adaptive tcp_nodelay=true listen_backlog=1024 operation_cache=true (cap=4096) pre_parse_response_cache=true micro_batch=false (window_us=250, max_batch=64, ring=1024)\n[ok] engine.adaptive: simd_tier=avx2 cache_line_bytes=64 logical_cores=16 recommended_hot_shards=12 recommended_bg_threads=4 bloom_semi_join=true idempotency_shield=true quantized_vector_mode=auto redactor_automaton=true cedar_bitset_eval=true slot_pool_ring=true unsafe_policy=forbid semi_join_selectivity_threshold=0.2 bloom_fpr=0.01 max_bloom_bytes=262144 filter_self_test=ok\n[ok] branches.rust_lsp.lsp.server.rust: LSP server `/Users/mike/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rust-analyzer` verified sha256=dee292c53505...\n[ok] branches.code.code: retrieval_mode=vectorless (vectorless default=true) enabled_languages=rust external_grammar_plugins=0\n[ok] branches.docs.docs.libreoffice: libreoffice_bin unset; Tier-1 pure-Rust PDF/Office extraction active (Tier-2 returns GAP_UNSUPPORTED_FEATURE)\n[ok] branches.docs.docs: kind=docs retrieval_mode=vectorless denied_globs=0 denied_tags=0 allow_office_write=false libreoffice=tier1-only\n[ok] a2a.fleet_introspection: runtime_profile=lite effective_enabled=false require_mtls_or_ipc=true max_trust_tier=T1 max_entries=256\n[skip] models.s1: no models/manifest.toml at default path; S1 routing uses baseline\nsummary: 23 ok, 0 warn, 0 fail, 1 skip"
   },
   "self_receipt_verify": {
     "command": "/Users/mike/Documents/rust_bloody/target/release/omni-rust receipt verify docs/audit/evidence/self-receipt.vc.json --pubkey docs/audit/evidence/self-pubkey.pem",

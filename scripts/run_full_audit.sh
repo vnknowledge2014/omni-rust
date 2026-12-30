@@ -23,7 +23,8 @@ Usage: ./scripts/run_full_audit.sh [--fast|--full]
   --fast   Run G0 (check + clippy + fast workspace nextest skipping slow live
            external-subprocess binaries + forbid(unsafe_code) + non-test scan),
            validate existing G1-G7 evidence JSON invariants, run
-           `gap config check gap.toml`, and verify `self-receipt.vc.json`. (default)
+           `gap config check gap.toml`, `gap doctor --config gap.toml`, and
+           verify `self-receipt.vc.json`. (default)
   --full   Same as --fast, except runs unfiltered `cargo nextest run --workspace`
            across all 12 crates including live `rust-anything selftest`,
            `rust-analyzer`, and `llvm-mca` release Micro-Spike audits.
@@ -166,8 +167,8 @@ if [[ ! -x "$OMNI_RUST_BIN" ]]; then
     done
 fi
 if [[ ! -x "$OMNI_RUST_BIN" ]]; then
-    echo "[G7.0] building rb binary for receipt verification"
-    PATH="$BUILD_PATH" "$CARGO" build -p omni-rust-cli --bin rb
+    echo "[G7.0] building omni-rust binary for receipt verification"
+    PATH="$BUILD_PATH" "$CARGO" build -p omni-rust-cli --bin omni-rust
     OMNI_RUST_BIN="$CARGO_TARGET_DIR/debug/omni-rust"
 fi
 
@@ -178,6 +179,16 @@ GAP_EXIT=0
 "$GAP_BIN" config check "$ROOT_DIR/gap.toml" 2>&1 | tee "$GAP_LOG" || GAP_EXIT=$?
 if [[ "$GAP_EXIT" -ne 0 ]]; then
     echo "FAIL: gap config check exited $GAP_EXIT" >&2
+    OVERALL_PASS=0
+fi
+
+# 5b. G7: gap doctor --config gap.toml
+echo "[G7.1b] gap doctor --config gap.toml"
+GAP_DOCTOR_LOG="$TMP_DIR/gap_doctor.log"
+GAP_DOCTOR_EXIT=0
+"$GAP_BIN" doctor --config "$ROOT_DIR/gap.toml" 2>&1 | tee "$GAP_DOCTOR_LOG" || GAP_DOCTOR_EXIT=$?
+if [[ "$GAP_DOCTOR_EXIT" -ne 0 ]]; then
+    echo "FAIL: gap doctor exited $GAP_DOCTOR_EXIT" >&2
     OVERALL_PASS=0
 fi
 
@@ -203,7 +214,7 @@ echo "[G0.4 / G1-G7] static safety scan & evidence JSON verification"
 AUDIT_EXIT=0
 python3 - "$ROOT_DIR" "$MODE" "$GENERATED_AT" "$CARGO" "$CARGO_VERSION" "$RUSTC" "$RUSTC_VERSION" \
     "$CHECK_EXIT" "$CHECK_MS" "$CLIPPY_EXIT" "$CLIPPY_MS" "$NEXTEST_EXIT" "$NEXTEST_MS" "$NEXTEST_CMD" \
-    "$NEXTEST_LOG" "$GAP_BIN" "$GAP_EXIT" "$GAP_LOG" "$OMNI_RUST_BIN" "$RECEIPT_EXIT" "$RECEIPT_LOG" "$G0_OUT" <<'PY' || AUDIT_EXIT=$?
+    "$NEXTEST_LOG" "$GAP_BIN" "$GAP_EXIT" "$GAP_LOG" "$GAP_DOCTOR_EXIT" "$GAP_DOCTOR_LOG" "$OMNI_RUST_BIN" "$RECEIPT_EXIT" "$RECEIPT_LOG" "$G0_OUT" <<'PY' || AUDIT_EXIT=$?
 import json
 import pathlib
 import re
@@ -229,6 +240,8 @@ import tomllib
     gap_bin,
     gap_exit_s,
     gap_log_path,
+    gap_doctor_exit_s,
+    gap_doctor_log_path,
     omni_rust_bin,
     receipt_exit_s,
     receipt_log_path,
@@ -617,6 +630,7 @@ check_exit = int(check_exit_s)
 clippy_exit = int(clippy_exit_s)
 nextest_exit = int(nextest_exit_s)
 gap_exit = int(gap_exit_s)
+gap_doctor_exit = int(gap_doctor_exit_s)
 receipt_exit = int(receipt_exit_s)
 
 g0_passed = (
@@ -630,7 +644,7 @@ g0_passed = (
     and control_totals["panic"] == 0
 )
 evidence_all_passed = all(v["passed"] for v in evidence.values()) and self_pubkey_present
-all_passed = g0_passed and evidence_all_passed and gap_exit == 0 and receipt_exit == 0
+all_passed = g0_passed and evidence_all_passed and gap_exit == 0 and gap_doctor_exit == 0 and receipt_exit == 0
 
 report = {
     "schema_version": "1.0.0",
@@ -685,6 +699,12 @@ report = {
         "passed": gap_exit == 0,
         "output": pathlib.Path(gap_log_path).read_text(encoding="utf-8", errors="replace").strip(),
     },
+    "gap_doctor": {
+        "command": f"{gap_bin} doctor --config gap.toml",
+        "exit_code": gap_doctor_exit,
+        "passed": gap_doctor_exit == 0,
+        "output": pathlib.Path(gap_doctor_log_path).read_text(encoding="utf-8", errors="replace").strip(),
+    },
     "self_receipt_verify": {
         "command": f"{omni_rust_bin} receipt verify docs/audit/evidence/self-receipt.vc.json --pubkey docs/audit/evidence/self-pubkey.pem",
         "exit_code": receipt_exit,
@@ -714,6 +734,7 @@ for gate_key in ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "self_receipt"):
     print(f"{gate_key:12s}        {status}  ({ev['file']}: {ev['note']})")
 print(f"self_pubkey:        {'PASS' if self_pubkey_present else 'FAIL'}  (docs/audit/evidence/self-pubkey.pem)")
 print(f"gap config check:   {'PASS' if gap_exit == 0 else 'FAIL'}")
+print(f"gap doctor:         {'PASS' if gap_doctor_exit == 0 else 'FAIL'}")
 print(f"omni-rust receipt verify:  {'PASS' if receipt_exit == 0 else 'FAIL'}")
 print(f"wrote:              {g0_out_path}")
 print(f"OVERALL:            {'PASS' if all_passed else 'FAIL'}")

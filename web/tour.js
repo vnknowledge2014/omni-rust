@@ -11,7 +11,7 @@
       title_en: "1. Toolchain Doctor",
       title_vi: "1. Khám máy host (Doctor)",
       cmd: "omni-rustup doctor --json",
-      resp: '{\n  "path_shadowing_detected": true,\n  "installed_toolchains": ["stable (1.100.0)", "1.95.0", "1.98.1"],\n  "installed_targets_count": 12,\n  "llvm_tools": 9,\n  "gap": "gap 2.1.1"\n}',
+      resp: '{\n  "path_shadowing_detected": true,\n  "installed_toolchains": ["stable (1.100.0)", "1.95.0", "1.98.1"],\n  "installed_targets_count": 12,\n  "llvm_tools": 9,\n  "gap": "gap 2.2.0"\n}',
       trace: "1. Scan $PATH entries\n2. Detect /usr/local/bin/rustc (Homebrew 1.100.1) > ~/.cargo/bin/rustc\n3. Query rustup toolchains & sysroots\n4. Probe /usr/local/opt/llvm/bin/llvm-mca & companion SHA-256",
       check: "PASS (G1 / H1): Shadowing neutralized via explicit RUSTC/CARGO overrides.",
     },

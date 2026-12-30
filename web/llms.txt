@@ -1,15 +1,15 @@
 # Omni-Rust
 
-> Agent-native Rust & rustup ecosystem wrapping official rustup/rustc/rust-analyzer with a 4-ring zero-unsafe control plane, CAL 3-ring compiler integration, 8-axis paradigm/DSA router, OR001-OR010 Design-as-Lints, 500-seed DST, multi-arch llvm-mca Silicon Twin, W3C VC v2.0 receipts, and GAP v2.1 NGC/MCP integration.
+> Agent-native Rust & rustup ecosystem wrapping official rustup/rustc/rust-analyzer with a 4-ring zero-unsafe control plane, CAL 3-ring compiler integration, 8-axis paradigm/DSA router, OR001-OR010 Design-as-Lints, 500-seed DST, multi-arch llvm-mca Silicon Twin, W3C VC v2.0 receipts, and GAP v2.2.0 NGC/MCP integration.
 
 ## Documentation (EN)
-- [Omni-Rust — Agent-Native Rust & Rustup Ecosystem](https://vnknowledge2014.github.io/omni-rust/index.html): 4-ring agent-native Rust toolchain wrapper uniting CAL, Design-as-Lints, 500-seed DST, multi-arch llvm-mca, W3C VC v2.0 receipts, and GAP v2.1.
+- [Omni-Rust — Agent-Native Rust & Rustup Ecosystem](https://vnknowledge2014.github.io/omni-rust/index.html): 4-ring agent-native Rust toolchain wrapper uniting CAL, Design-as-Lints, 500-seed DST, multi-arch llvm-mca, W3C VC v2.0 receipts, and GAP v2.2.0.
 - [Install & Quickstart](https://vnknowledge2014.github.io/omni-rust/getting-started/install.html): Install omni-rust, omni-rustup, and omni-rustc, fix PATH shadowing, unlock optional Miri/Kani, and wire GAP or MCP.
 - [4-Ring Concentric Architecture](https://vnknowledge2014.github.io/omni-rust/getting-started/architecture.html): How 12 crates isolate pure schemas, capability ports, domain engines, adapters, and unsafe quarantine.
 - [CAL 3-Ring, Borrow Repair & Live LSP](https://vnknowledge2014.github.io/omni-rust/concepts/compiler-cal.html): Graceful Ring 3->2->1 degradation, structured BorrowLoanGraph repairs, warm rust-analyzer typed holes, speculative overlays, MIR, layout, and impact.
 - [Paradigms, Cache-Aware DSA & OR001-OR010](https://vnknowledge2014.github.io/omni-rust/concepts/paradigms-and-dsa.html): 8-axis constraint router, OOP/FP/DOD/Meta isomorphisms, 5 Golden Synergy Chains, 5 Lethal Anti-Synergies, and 100% TPR AST lints.
 - [Verification Ladder, DST & Silicon Twin](https://vnknowledge2014.github.io/omni-rust/concepts/verification-and-silicon.html): L0-L3 ladder, unbiased 500-seed DST, rust-anything/REA oracle, multi-arch llvm-mca (skylake/apple-m3), 83.01x micro-spike, and W3C VC v2.0 receipts.
-- [GAP v2.1, Static MCP & Upstream Policy](https://vnknowledge2014.github.io/omni-rust/concepts/gap-and-upstream.html): Zero-coupling NGC over stdio and 0700/0600 UDS, 11 Cedar policies, 6-tool ~600-token MCP, watchdog matrix, ddmin reducer, and Rust Aug 2026 AI policy.
+- [GAP v2.2.0, Static MCP & Upstream Policy](https://vnknowledge2014.github.io/omni-rust/concepts/gap-and-upstream.html): Zero-coupling NGC over stdio and 0700/0600 UDS, 11 Cedar policies, 6-tool ~600-token MCP, watchdog matrix, ddmin reducer, and Rust Aug 2026 AI policy.
 - [Interactive Visual Primers](https://vnknowledge2014.github.io/omni-rust/learn/primers.html): Step through 4 interactive SVG simulations: Borrow Repair, 500-Seed DST Replay, Multi-Arch llvm-mca Spike, and VC Tamper Detection.
 - [8-Lesson Interactive Tour](https://vnknowledge2014.github.io/omni-rust/learn/tour.html): Inspect real omni-rust CLI commands, measured JSON responses, execution traces, and pass/fail checks across 8 lessons.
 - [AI Agent Skill Hub](https://vnknowledge2014.github.io/omni-rust/agents/agent-skill.html): Download omni-rust.zip (agentskills.io), inspect SKILL.md, and attach Omni-Rust to Antigravity, Claude Code, Cursor, OpenCode, or GAP.
@@ -17,13 +17,13 @@
 - [CLI Reference & Reproducible Audit](https://vnknowledge2014.github.io/omni-rust/reference/cli-and-audit.html): Complete command reference for omni-rust, omni-rustup, omni-rustc, gap.toml, Cedar policies, and run_full_audit.sh.
 
 ## Tài liệu (VI)
-- [Omni-Rust — Hệ sinh thái Rust & Rustup cho AI Agent](https://vnknowledge2014.github.io/omni-rust/vi/index.html): Bộ siêu-toolchain Rust 4 vòng cho AI Agent: hợp nhất CAL, Design-as-Lints, DST 500 seed, llvm-mca đa kiến trúc, W3C VC v2.0 receipt và GAP v2.1.
+- [Omni-Rust — Hệ sinh thái Rust & Rustup cho AI Agent](https://vnknowledge2014.github.io/omni-rust/vi/index.html): Bộ siêu-toolchain Rust 4 vòng cho AI Agent: hợp nhất CAL, Design-as-Lints, DST 500 seed, llvm-mca đa kiến trúc, W3C VC v2.0 receipt và GAP v2.2.0.
 - [Cài đặt & Bắt đầu nhanh](https://vnknowledge2014.github.io/omni-rust/vi/getting-started/install.html): Cài omni-rust, omni-rustup, omni-rustc, khắc phục PATH shadowing, mở khóa tùy chọn Miri/Kani và nối GAP hoặc MCP.
 - [Kiến trúc 4 Vòng Đồng tâm](https://vnknowledge2014.github.io/omni-rust/vi/getting-started/architecture.html): Cách 12 crate tách biệt schema thuần, capability ports, động cơ miền, adapter và vùng cách ly unsafe.
 - [CAL 3 Vòng, Sửa Borrow & Live LSP](https://vnknowledge2014.github.io/omni-rust/vi/concepts/compiler-cal.html): Hạ cấp êm Ring 3->2->1, BorrowLoanGraph ưu tiên sửa cấu trúc không .clone(), typed hole rust-analyzer, speculative overlay, MIR, layout và impact.
 - [Paradigm, DSA Sát phần cứng & OR001-OR010](https://vnknowledge2014.github.io/omni-rust/vi/concepts/paradigms-and-dsa.html): Bộ định tuyến 8 trục, đẳng cấu OOP/FP/DOD/Meta, 5 Chuỗi Luận Lý Vàng, 5 Cặp Xung Khắc và lint AST đạt 100% TPR.
 - [Thang Kiểm chứng, DST & Silicon Twin](https://vnknowledge2014.github.io/omni-rust/vi/concepts/verification-and-silicon.html): Thang L0-L3, DST 500 seed không thiên lệch, oracle rust-anything/REA, llvm-mca đa kiến trúc, micro-spike 83.01x và receipt W3C VC v2.0.
-- [GAP v2.1, MCP Tĩnh & Chính sách Upstream](https://vnknowledge2014.github.io/omni-rust/vi/concepts/gap-and-upstream.html): NGC không gắn chặt qua stdio và UDS 0700/0600, 11 Cedar policy, MCP 6 tool ~600 token, watchdog, ddmin và chính sách AI Rust tháng 8/2026.
+- [GAP v2.2.0, MCP Tĩnh & Chính sách Upstream](https://vnknowledge2014.github.io/omni-rust/vi/concepts/gap-and-upstream.html): NGC không gắn chặt qua stdio và UDS 0700/0600, 11 Cedar policy, MCP 6 tool ~600 token, watchdog, ddmin và chính sách AI Rust tháng 8/2026.
 - [Mô phỏng Trực quan Tương tác](https://vnknowledge2014.github.io/omni-rust/vi/learn/primers.html): Khám phá 4 mô phỏng SVG tương tác: sửa borrow, tái lập DST 500 seed, so sánh llvm-mca đa kiến trúc và chặn giả mạo VC.
 - [Tour Tương tác 8 Bài](https://vnknowledge2014.github.io/omni-rust/vi/learn/tour.html): Xem trực tiếp lệnh omni-rust, JSON phản hồi thật, dấu vết thực thi và kiểm tra pass/fail qua 8 bài học.
 - [Trung tâm Skill AI Agent](https://vnknowledge2014.github.io/omni-rust/vi/agents/agent-skill.html): Tải omni-rust.zip (agentskills.io), xem SKILL.md và gắn Omni-Rust vào Antigravity, Claude Code, Cursor, OpenCode hoặc GAP.

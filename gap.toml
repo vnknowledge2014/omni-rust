@@ -1,4 +1,4 @@
-# Omni-Rust GAP v2.1.0 Mount Configuration
+# Omni-Rust GAP v2.2.0 Mount Configuration
 #
 # Mounts:
 #   1. omni_rust — Omni-Rust NGC JSON-RPC 2.0 peer over hash-pinned stdio (`omni-rust serve-ngc`)

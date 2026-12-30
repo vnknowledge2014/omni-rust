@@ -102,7 +102,7 @@ def _home_bento_and_router_en() -> str:
   {data_table(
       ["Gate", "Hypothesis", "Status", "Measured Result"],
       [
-          ["G0", "Workspace integrity", "PASS", "`clippy -D warnings`: 0 code & 0 manifest warns · 90/91 full + 88/88 fast (`gap 2.1.1` fix verified) · `forbid(unsafe)`: 13/13 roots"],
+          ["G0", "Workspace integrity", "PASS", "`clippy -D warnings`: 0 code & 0 manifest warns · 90/91 full + 88/88 fast (`gap 2.2.0` + `gap doctor` verified) · `forbid(unsafe)`: 13/13 roots"],
           ["G1 / H1", "Toolchain isolation", "PASS", "Live PATH shadowing caught · `1.98.1`/`stable` resolved via rustup · 9 LLVM tools · `ddmin` `E0308`: 40 → 4 lines"],
           ["G2 / H2", "Borrow repair & LSP", "PASS", "12/12 real borrow errors parsed & structural ranked #1 · `rust-analyzer`: `let x: Vec<String>` + 248 completions · 0 orphans"],
           ["G3 / H3", "Design-as-Lints", "PASS", "`OR001`-`OR010`: 10/10 TP (TPR=1.0), 0/10 FP (FPR=0.0), workspace dogfood 0 errors / 0 warns"],
@@ -124,7 +124,7 @@ def build_pages_en() -> dict[str, dict]:
                 "Install `omni-rust`, `omni-rustup`, and `omni-rustc` cleanly alongside `rustup`.",
                 "Neutralize PATH shadowing (for example Homebrew `rustc` overriding `~/.cargo/bin`).",
                 "Unlock optional `beta`, `nightly` + `miri`, and `kani` without blocking L0/L1 workflows.",
-                "Connect Omni-Rust to GAP v2.1, static MCP, or your coding agent skill directory.",
+                "Connect Omni-Rust to GAP v2.2.0, static MCP, or your coding agent skill directory.",
             ],
             "sections": [
                 {
@@ -168,7 +168,7 @@ cargo install --locked cargo-mutants""",
                 },
                 {
                     "id": "wire-agents",
-                    "title": "Connect to GAP v2.1 or Standalone MCP",
+                    "title": "Connect to GAP v2.2.0 or Standalone MCP",
                     "html": (
                         "<p>Mount the 4 NGC branches in <code>gap.toml</code> for Cedar enforcement and 651-token discovery, "
                         "or register <code>omni-rust serve-mcp</code> directly in any MCP client (~600 tokens for 6 composite tools).</p>"
@@ -361,7 +361,7 @@ cargo install --locked cargo-mutants""",
             "sections": [
                 {
                     "id": "gap-ngc-mcp",
-                    "title": "Zero-Coupling GAP v2.1 NGC & Compact Static MCP",
+                    "title": "Zero-Coupling GAP v2.2.0 NGC & Compact Static MCP",
                     "html": data_table(
                         ["Surface", "Transport / Security", "Exposed Endpoints"],
                         [
@@ -513,6 +513,7 @@ cp -R skills/omni-rust ~/.agents/skills/omni-rust""",
 
 # Validate GAP mount and 11 Cedar policies
 gap config check gap.toml
+gap doctor --config gap.toml
 gap policy check --schema ../GraphProtocol/policies/schema.cedarschema --policy policies/omni-rust.cedar""",
                         "bash",
                     ),

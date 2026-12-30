@@ -322,7 +322,7 @@ def write_site() -> int:
     llms_lines = [
         "# Omni-Rust",
         "",
-        "> Agent-native Rust & rustup ecosystem wrapping official rustup/rustc/rust-analyzer with a 4-ring zero-unsafe control plane, CAL 3-ring compiler integration, 8-axis paradigm/DSA router, OR001-OR010 Design-as-Lints, 500-seed DST, multi-arch llvm-mca Silicon Twin, W3C VC v2.0 receipts, and GAP v2.1 NGC/MCP integration.",
+        "> Agent-native Rust & rustup ecosystem wrapping official rustup/rustc/rust-analyzer with a 4-ring zero-unsafe control plane, CAL 3-ring compiler integration, 8-axis paradigm/DSA router, OR001-OR010 Design-as-Lints, 500-seed DST, multi-arch llvm-mca Silicon Twin, W3C VC v2.0 receipts, and GAP v2.2.0 NGC/MCP integration.",
         "",
         "## Documentation (EN)",
         *[f"- [{p[3]}]({SITE_BASE}{page_out_path(p[0], 'en')}): {p[6]}" for p in PAGES],
