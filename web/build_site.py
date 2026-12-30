@@ -57,8 +57,9 @@ FAVICON_URI = (
 )
 
 EXPECTED_PAGE_IDS = {
-    "home": {"router-calc", "router-presets", "router-output", "gates"},
+    "home": {"router-calc", "router-presets", "router-output", "gates", "visual-labs"},
     "architecture": {"ring-explorer", "ring-chips", "ring-crates-grid"},
+    "playground": {"pg-workbench", "pg-engine-bar", "pg-tablist", "pg-stage"},
     "primers": {"primer-stage-root"},
     "tour": {"tour-workspace"},
     "agent-skill": {"skill-download-hub", "skill-md-preview"},
@@ -120,15 +121,18 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
     top_links_html = []
     for t_sec, t_slug, t_label in TOP_LINKS[lang]:
         is_act = (slug == t_slug) or (
-            slug != "home" and t_sec == sec_id and t_slug not in ("primers", "tour")
-        )
+            slug != "home" and t_sec == sec_id and t_slug not in ("playground", "primers", "tour")
+        ) or (slug == "primers" and t_slug == "playground")
         cls = "top-link is-active" if is_act else "top-link"
         aria = ' aria-current="true"' if is_act else ""
         top_links_html.append(f'<a class="{cls}" href="{esc(link_to_page(slug, t_slug, lang))}"{aria}>{esc(t_label)}</a>')
 
     search_idx_asset = link_to_asset(slug, lang, f"search-index.{lang}.js")
     extra_scripts = ""
-    if slug == "primers":
+    if slug == "playground":
+        extra_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "playground-data.js"))}"></script>'
+        extra_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "playground.js"))}"></script>'
+    elif slug == "primers":
         extra_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "primers.js"))}"></script>'
     elif slug == "tour":
         extra_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "tour.js"))}"></script>'
@@ -137,6 +141,16 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
 
     if slug == "home":
         body_main = f'<main id="main" class="shell-home">{pdata["custom_html"]}</main>'
+    elif slug == "playground":
+        b_home = link_to_page(slug, "home", lang)
+        b_cur = link_to_page(slug, slug, lang)
+        breadcrumbs = (
+            f'<nav class="breadcrumb" aria-label="{esc(c["breadcrumb_aria"])}"><ol>'
+            f'<li><a href="{esc(b_home)}">{esc(c["home_label"])}</a></li>'
+            f'<li><a href="{esc(b_cur)}" aria-current="page">{esc(title)}</a></li>'
+            "</ol></nav>"
+        )
+        body_main = f'<main id="main" class="shell-playground">{breadcrumbs}{pdata["custom_html"]}</main>'
     else:
         b_home = link_to_page(slug, "home", lang)
         b_sec = link_to_page(slug, first_slug_in_section(sec_id), lang)
@@ -515,6 +529,8 @@ def validate_site() -> list[str]:
         "robots.txt",
         "sitemap.xml",
         "DESIGN.md",
+        "playground-data.js",
+        "playground.js",
         "primers.js",
         "tour.js",
         "wiki.js",

@@ -18,8 +18,8 @@ def _home_hero_vi() -> str:
     <h1 class="hero-h1">Rust &amp; Rustup cho AI Agent, Nền tảng Compiler thật.</h1>
     <p class="hero-lead">Omni-Rust bọc trực tiếp <code>rustup</code>, <code>rustc</code> và <code>rust-analyzer</code> chính chủ trong kiến trúc 4 vòng không <code>unsafe</code>: sửa borrow có cấu trúc, định tuyến paradigm 8 trục, DST 500 seed, mô phỏng silicon <code>llvm-mca</code> đa kiến trúc và receipt W3C VC v2.0.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="getting-started/install.html">Cài đặt &amp; Bắt đầu</a>
-      <a class="btn" href="learn/primers.html">Mô phỏng trực quan</a>
+      <a class="btn btn-primary" href="learn/playground.html">Mở Sân chơi Trực quan</a>
+      <a class="btn" href="getting-started/install.html">Cài đặt &amp; Bắt đầu</a>
       <a class="btn" href="agents/agent-skill.html">Tải Agent Skill</a>
     </div>
     <div class="kpi-strip">
@@ -96,6 +96,17 @@ def _home_bento_and_router_vi() -> str:
     </div>
     <div class="router-output" id="router-output" aria-live="polite"></div>
   </article>
+</section>
+<section class="doc-section" id="visual-labs">
+  <h2>Vào thẳng 6 Phòng Lab Trực quan</h2>
+  <div class="pg-home-grid">
+    <a class="pg-home-card" href="learn/playground.html#borrow"><span class="bento-eyebrow">Lab 01</span><strong>Đồ thị Borrow</strong><span>So sánh sửa cấu trúc NLL (cost 10) với <code>.clone()</code> lười biếng (95) trên stack &amp; heap.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#xray"><span class="bento-eyebrow">Lab 02</span><strong>X-Ray Code AI (OR001-OR010)</strong><span>Dán mã Rust để 10 đèn LED bắt sống lỗi kiến trúc và hậu quả runtime.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#layout"><span class="bento-eyebrow">Lab 03</span><strong>Thước đo 64B &amp; ddmin</strong><span>Sắp xếp trường struct xóa byte padding chết và nén lỗi 40 dòng xuống 4 dòng.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#dst"><span class="bento-eyebrow">Lab 04</span><strong>Tua ngược DST 500 Seed</strong><span>Tua từng nanosecond vụ sập WAL và replay seed #1 khớp BLAKE3 bit-exact.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#silicon"><span class="bento-eyebrow">Lab 05</span><strong>Silicon Twin &amp; Đua 83.01x</strong><span>Đối sánh <code>skylake</code> vs <code>apple-m3</code> <code>llvm-mca</code> và đua SoA không cấp phát vs AoS.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#trust"><span class="bento-eyebrow">Lab 06</span><strong>W3C VC, Oracle &amp; Cedar</strong><span>Sửa 1 byte làm vỡ chữ ký Ed25519 và thử nghiệm khóa submit upstream.</span></a>
+  </div>
 </section>
 <section class="doc-section" id="gates">
   <h2>Kết quả Kiểm chứng Khoa học (G0-G7)</h2>
@@ -381,6 +392,24 @@ cargo install --locked cargo-mutants""",
                     ),
                 },
             ],
+        },
+        "playground": {
+            "custom_html": (
+                '<div class="pg-workbench" id="pg-workbench">'
+                '<div class="sr-only" aria-hidden="true">'
+                '<span id="borrow"></span><span id="xray"></span><span id="layout"></span>'
+                '<span id="dst"></span><span id="silicon"></span><span id="trust"></span>'
+                '</div>'
+                '<header class="pg-hero">'
+                '<span class="hero-badge">Bàn Thực hành Trực quan · 6 Phòng Lab Sống · Tĩnh + Loopback</span>'
+                '<h1>Sân chơi Trực quan Omni-Rust</h1>'
+                '<p class="hero-lead mb-0">Đừng chỉ đọc thông số — hãy tận mắt thấy chúng. Chỉnh sửa đồ thị borrow, soi X-ray code AI sinh lỗi, xếp byte struct vào cache line 64B, tua ngược sự cố phân tán 500 seed, đua SoA vs AoS nhanh hơn 83.01x và thử phá hỏng chữ ký mật mã W3C chỉ bằng 1 byte.</p>'
+                '</header>'
+                '<div id="pg-engine-bar" class="pg-engine-bar" aria-live="polite"></div>'
+                '<div id="pg-tablist" class="tablist pg-tablist" role="tablist" aria-label="6 Phòng Lab Trực quan Omni-Rust"></div>'
+                '<section id="pg-stage" class="pg-stage" aria-live="polite"></section>'
+                '</div>'
+            ),
         },
         "primers": {
             "learn_bullets": [

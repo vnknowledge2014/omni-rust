@@ -90,6 +90,16 @@ PAGES: list[tuple[str, str, str, str, str, int, str, str]] = [
         "NGC không gắn chặt qua stdio và UDS 0700/0600, 11 Cedar policy, MCP 6 tool ~600 token, watchdog, ddmin và chính sách AI Rust tháng 8/2026.",
     ),
     (
+        "playground",
+        "learn/playground.html",
+        "learn",
+        "Visual Playground",
+        "Sân chơi Trực quan",
+        10,
+        "Interactive 6-lab visual workbench: BorrowLoanGraph, OR001-OR010 AI-Slop X-Ray, 64B Struct Byte-Ruler & ddmin, 500-Seed DST Time-Travel, multi-arch llvm-mca & 83.01x race, and W3C VC / Cedar arena.",
+        "Bàn thực hành 6 phòng lab trực quan: BorrowLoanGraph, X-Ray OR001-OR010, thước đo byte 64B & ddmin, tua ngược DST 500 seed, llvm-mca đa kiến trúc & đua 83.01x, và phòng lab W3C VC / Cedar.",
+    ),
+    (
         "primers",
         "learn/primers.html",
         "learn",
@@ -147,7 +157,7 @@ TOP_LINKS = {
     "en": [
         ("start", "install", "Install"),
         ("concepts", "compiler-cal", "Concepts"),
-        ("learn", "primers", "Primers"),
+        ("learn", "playground", "Playground"),
         ("learn", "tour", "Tour"),
         ("agents", "agent-skill", "Agent Skill"),
         ("wiki", "wiki", "Wiki"),
@@ -155,7 +165,7 @@ TOP_LINKS = {
     "vi": [
         ("start", "install", "Cài đặt"),
         ("concepts", "compiler-cal", "Khái niệm"),
-        ("learn", "primers", "Mô phỏng"),
+        ("learn", "playground", "Sân chơi"),
         ("learn", "tour", "Tour"),
         ("agents", "agent-skill", "Agent Skill"),
         ("wiki", "wiki", "Wiki"),

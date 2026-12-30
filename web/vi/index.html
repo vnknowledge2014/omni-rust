@@ -18,7 +18,7 @@
   <header class="topbar">
     <button type="button" id="drawer-open" class="icon-btn menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
     <a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="var(--accent-soft)"/><circle cx="14" cy="14" r="4.2" fill="var(--accent)"/><path d="M14 5.5v4M14 18.5v4M6.5 9.8l3.5 2M18 16.2l3.5 2M21.5 9.8l-3.5 2M10 16.2l-3.5 2" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg><span>Omni-Rust</span><span class="brand-tag">v0.1.0</span></a>
-    <nav class="top-links" aria-label="Primary"><a class="top-link" href="getting-started/install.html">Cài đặt</a><a class="top-link" href="concepts/compiler-cal.html">Khái niệm</a><a class="top-link" href="learn/primers.html">Mô phỏng</a><a class="top-link" href="learn/tour.html">Tour</a><a class="top-link" href="agents/agent-skill.html">Agent Skill</a><a class="top-link" href="wiki/index.html">Wiki</a></nav>
+    <nav class="top-links" aria-label="Primary"><a class="top-link" href="getting-started/install.html">Cài đặt</a><a class="top-link" href="concepts/compiler-cal.html">Khái niệm</a><a class="top-link" href="learn/playground.html">Sân chơi</a><a class="top-link" href="learn/tour.html">Tour</a><a class="top-link" href="agents/agent-skill.html">Agent Skill</a><a class="top-link" href="wiki/index.html">Wiki</a></nav>
     <div class="topbar-actions">
       <button type="button" id="search-open" class="icon-btn search-trigger" aria-label="Tìm tài liệu"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg><span class="search-trigger-label">Tìm</span><kbd class="kbd">/</kbd></button>
       <a class="icon-btn design-link" href="../DESIGN.md" aria-label="DESIGN.md"><span>DESIGN</span></a>
@@ -32,7 +32,7 @@
         <div class="Drawer-head"><strong>Omni-Rust</strong><button type="button" id="drawer-close" class="icon-btn" aria-label="Đóng menu điều hướng" autofocus><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
         <div class="Drawer-body"><div class="nav-group"><p class="nav-group-title" id="mob-start">Bắt đầu</p><ul aria-labelledby="mob-start"><li><a class="nav-link is-active" href="index.html" aria-current="page">Tổng quan</a></li><li><a class="nav-link" href="getting-started/install.html">Cài đặt &amp; Bắt đầu nhanh</a></li><li><a class="nav-link" href="getting-started/architecture.html">Kiến trúc 4 Vòng Đồng tâm</a></li></ul></div>
 <div class="nav-group"><p class="nav-group-title" id="mob-concepts">Kiến trúc lõi</p><ul aria-labelledby="mob-concepts"><li><a class="nav-link" href="concepts/compiler-cal.html">CAL 3 Vòng, Sửa Borrow &amp; Live LSP</a></li><li><a class="nav-link" href="concepts/paradigms-and-dsa.html">Paradigm, DSA Sát phần cứng &amp; OR001-OR010</a></li><li><a class="nav-link" href="concepts/verification-and-silicon.html">Thang Kiểm chứng, DST &amp; Silicon Twin</a></li><li><a class="nav-link" href="concepts/gap-and-upstream.html">GAP v2.2.0, MCP Tĩnh &amp; Chính sách Upstream</a></li></ul></div>
-<div class="nav-group"><p class="nav-group-title" id="mob-learn">Thực hành tương tác</p><ul aria-labelledby="mob-learn"><li><a class="nav-link" href="learn/primers.html">Mô phỏng Trực quan Tương tác</a></li><li><a class="nav-link" href="learn/tour.html">Tour Tương tác 8 Bài</a></li></ul></div>
+<div class="nav-group"><p class="nav-group-title" id="mob-learn">Thực hành tương tác</p><ul aria-labelledby="mob-learn"><li><a class="nav-link" href="learn/playground.html">Sân chơi Trực quan</a></li><li><a class="nav-link" href="learn/primers.html">Mô phỏng Trực quan Tương tác</a></li><li><a class="nav-link" href="learn/tour.html">Tour Tương tác 8 Bài</a></li></ul></div>
 <div class="nav-group"><p class="nav-group-title" id="mob-agents">Kho AI Agent</p><ul aria-labelledby="mob-agents"><li><a class="nav-link" href="agents/agent-skill.html">Trung tâm Skill AI Agent</a></li></ul></div>
 <div class="nav-group"><p class="nav-group-title" id="mob-wiki">Deep-Wiki &amp; Kiểm chứng</p><ul aria-labelledby="mob-wiki"><li><a class="nav-link" href="wiki/index.html">Deep-Wiki &amp; Đồ thị Tri thức</a></li><li><a class="nav-link" href="reference/cli-and-audit.html">Tham chiếu CLI &amp; Kiểm chứng Tái lập</a></li></ul></div></div>
       </nav>
@@ -52,8 +52,8 @@
     <h1 class="hero-h1">Rust &amp; Rustup cho AI Agent, Nền tảng Compiler thật.</h1>
     <p class="hero-lead">Omni-Rust bọc trực tiếp <code>rustup</code>, <code>rustc</code> và <code>rust-analyzer</code> chính chủ trong kiến trúc 4 vòng không <code>unsafe</code>: sửa borrow có cấu trúc, định tuyến paradigm 8 trục, DST 500 seed, mô phỏng silicon <code>llvm-mca</code> đa kiến trúc và receipt W3C VC v2.0.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="getting-started/install.html">Cài đặt &amp; Bắt đầu</a>
-      <a class="btn" href="learn/primers.html">Mô phỏng trực quan</a>
+      <a class="btn btn-primary" href="learn/playground.html">Mở Sân chơi Trực quan</a>
+      <a class="btn" href="getting-started/install.html">Cài đặt &amp; Bắt đầu</a>
       <a class="btn" href="agents/agent-skill.html">Tải Agent Skill</a>
     </div>
     <div class="kpi-strip">
@@ -165,6 +165,17 @@
     </div>
     <div class="router-output" id="router-output" aria-live="polite"></div>
   </article>
+</section>
+<section class="doc-section" id="visual-labs">
+  <h2>Vào thẳng 6 Phòng Lab Trực quan</h2>
+  <div class="pg-home-grid">
+    <a class="pg-home-card" href="learn/playground.html#borrow"><span class="bento-eyebrow">Lab 01</span><strong>Đồ thị Borrow</strong><span>So sánh sửa cấu trúc NLL (cost 10) với <code>.clone()</code> lười biếng (95) trên stack &amp; heap.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#xray"><span class="bento-eyebrow">Lab 02</span><strong>X-Ray Code AI (OR001-OR010)</strong><span>Dán mã Rust để 10 đèn LED bắt sống lỗi kiến trúc và hậu quả runtime.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#layout"><span class="bento-eyebrow">Lab 03</span><strong>Thước đo 64B &amp; ddmin</strong><span>Sắp xếp trường struct xóa byte padding chết và nén lỗi 40 dòng xuống 4 dòng.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#dst"><span class="bento-eyebrow">Lab 04</span><strong>Tua ngược DST 500 Seed</strong><span>Tua từng nanosecond vụ sập WAL và replay seed #1 khớp BLAKE3 bit-exact.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#silicon"><span class="bento-eyebrow">Lab 05</span><strong>Silicon Twin &amp; Đua 83.01x</strong><span>Đối sánh <code>skylake</code> vs <code>apple-m3</code> <code>llvm-mca</code> và đua SoA không cấp phát vs AoS.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#trust"><span class="bento-eyebrow">Lab 06</span><strong>W3C VC, Oracle &amp; Cedar</strong><span>Sửa 1 byte làm vỡ chữ ký Ed25519 và thử nghiệm khóa submit upstream.</span></a>
+  </div>
 </section>
 <section class="doc-section" id="gates">
   <h2>Kết quả Kiểm chứng Khoa học (G0-G7)</h2>

@@ -18,8 +18,8 @@ def _home_hero_en() -> str:
     <h1 class="hero-h1">Agent-Native Rust &amp; Rustup, Built on Real Compilers.</h1>
     <p class="hero-lead">Omni-Rust wraps official <code>rustup</code>, <code>rustc</code>, and <code>rust-analyzer</code> inside a 4-ring zero-unsafe control plane combining structured borrow repairs, 8-axis paradigm routing, 500-seed deterministic simulation, multi-arch <code>llvm-mca</code> silicon feedback, and signed W3C VC v2.0 receipts.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="getting-started/install.html">Install &amp; Quickstart</a>
-      <a class="btn" href="learn/primers.html">Explore Visual Primers</a>
+      <a class="btn btn-primary" href="learn/playground.html">Launch Visual Playground</a>
+      <a class="btn" href="getting-started/install.html">Install &amp; Quickstart</a>
       <a class="btn" href="agents/agent-skill.html">Download Agent Skill</a>
     </div>
     <div class="kpi-strip">
@@ -96,6 +96,17 @@ def _home_bento_and_router_en() -> str:
     </div>
     <div class="router-output" id="router-output" aria-live="polite"></div>
   </article>
+</section>
+<section class="doc-section" id="visual-labs">
+  <h2>Jump Into Any Visual Lab</h2>
+  <div class="pg-home-grid">
+    <a class="pg-home-card" href="learn/playground.html#borrow"><span class="bento-eyebrow">Lab 01</span><strong>Borrow Loan Graph</strong><span>Compare NLL structural repairs (cost 10) vs lazy <code>.clone()</code> (95) on stack &amp; heap.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#xray"><span class="bento-eyebrow">Lab 02</span><strong>AI-Slop X-Ray (OR001-OR010)</strong><span>Paste Rust code and watch 10 live rule LEDs expose production failure modes.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#layout"><span class="bento-eyebrow">Lab 03</span><strong>64B Byte-Ruler &amp; ddmin</strong><span>Reorder struct fields to kill dead padding bytes and shrink 40 lines to 4.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#dst"><span class="bento-eyebrow">Lab 04</span><strong>500-Seed DST Time-Travel</strong><span>Scrub nanosecond WAL crashes and replay seed #1 with bit-exact BLAKE3.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#silicon"><span class="bento-eyebrow">Lab 05</span><strong>Silicon Twin &amp; 83.01x Race</strong><span>Inspect <code>skylake</code> vs <code>apple-m3</code> <code>llvm-mca</code> and race zero-alloc SoA vs AoS.</span></a>
+    <a class="pg-home-card" href="learn/playground.html#trust"><span class="bento-eyebrow">Lab 06</span><strong>W3C VC, Oracle &amp; Cedar</strong><span>Flip 1 byte to shatter Ed25519 seals and test the locked upstream submit gate.</span></a>
+  </div>
 </section>
 <section class="doc-section" id="gates">
   <h2>Verified Scientific Audit Gates (G0-G7)</h2>
@@ -381,6 +392,24 @@ cargo install --locked cargo-mutants""",
                     ),
                 },
             ],
+        },
+        "playground": {
+            "custom_html": (
+                '<div class="pg-workbench" id="pg-workbench">'
+                '<div class="sr-only" aria-hidden="true">'
+                '<span id="borrow"></span><span id="xray"></span><span id="layout"></span>'
+                '<span id="dst"></span><span id="silicon"></span><span id="trust"></span>'
+                '</div>'
+                '<header class="pg-hero">'
+                '<span class="hero-badge">Interactive Visual Workbench · 6 Live Labs · Static + Loopback</span>'
+                '<h1>Omni-Rust Visual Playground</h1>'
+                '<p class="hero-lead mb-0">Don\'t read claims — see them. Manipulate borrow loan graphs, expose AI-slop lints, pack struct bytes into 64B cache lines, time-travel a 500-seed distributed crash, race SoA against AoS at 83.01x, and break a signed W3C receipt with a single byte.</p>'
+                '</header>'
+                '<div id="pg-engine-bar" class="pg-engine-bar" aria-live="polite"></div>'
+                '<div id="pg-tablist" class="tablist pg-tablist" role="tablist" aria-label="Omni-Rust Visual Labs"></div>'
+                '<section id="pg-stage" class="pg-stage" aria-live="polite"></section>'
+                '</div>'
+            ),
         },
         "primers": {
             "learn_bullets": [

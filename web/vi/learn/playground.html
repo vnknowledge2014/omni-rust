@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(s==="light"||s==="dark")?s:"light dark";}catch(e){}</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; base-uri &#x27;self&#x27;; object-src &#x27;none&#x27;">
+  <meta name="description" content="Bàn thực hành 6 phòng lab trực quan: BorrowLoanGraph, X-Ray OR001-OR010, thước đo byte 64B &amp; ddmin, tua ngược DST 500 seed, llvm-mca đa kiến trúc &amp; đua 83.01x, và phòng lab W3C VC / Cedar.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='17' fill='%23ffffff'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="en" href="https://vnknowledge2014.github.io/omni-rust/learn/playground.html">
+  <link rel="alternate" hreflang="vi" href="https://vnknowledge2014.github.io/omni-rust/vi/learn/playground.html">
+  <link rel="stylesheet" href="../../styles.css">
+  <title>Sân chơi Trực quan — Omni-Rust</title>
+</head>
+<body data-root-prefix="../../">
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+  <header class="topbar">
+    <button type="button" id="drawer-open" class="icon-btn menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
+    <a class="brand" href="../index.html"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="var(--accent-soft)"/><circle cx="14" cy="14" r="4.2" fill="var(--accent)"/><path d="M14 5.5v4M14 18.5v4M6.5 9.8l3.5 2M18 16.2l3.5 2M21.5 9.8l-3.5 2M10 16.2l-3.5 2" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg><span>Omni-Rust</span><span class="brand-tag">v0.1.0</span></a>
+    <nav class="top-links" aria-label="Primary"><a class="top-link" href="../getting-started/install.html">Cài đặt</a><a class="top-link" href="../concepts/compiler-cal.html">Khái niệm</a><a class="top-link is-active" href="playground.html" aria-current="true">Sân chơi</a><a class="top-link" href="tour.html">Tour</a><a class="top-link" href="../agents/agent-skill.html">Agent Skill</a><a class="top-link" href="../wiki/index.html">Wiki</a></nav>
+    <div class="topbar-actions">
+      <button type="button" id="search-open" class="icon-btn search-trigger" aria-label="Tìm tài liệu"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg><span class="search-trigger-label">Tìm</span><kbd class="kbd">/</kbd></button>
+      <a class="icon-btn design-link" href="../../DESIGN.md" aria-label="DESIGN.md"><span>DESIGN</span></a>
+      <a class="icon-btn" href="../../learn/playground.html" aria-label="Switch to English"><span>EN</span></a>
+      <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển giao diện tối"><span class="icon-sun"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg></span><span class="icon-moon"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 12.2A6.5 6.5 0 0 1 7.8 4a6.8 6.8 0 1 0 8.2 8.2Z"/></svg></span></button>
+    </div>
+  </header>
+  <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation drawer">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet">
+        <div class="Drawer-head"><strong>Omni-Rust</strong><button type="button" id="drawer-close" class="icon-btn" aria-label="Đóng menu điều hướng" autofocus><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+        <div class="Drawer-body"><div class="nav-group"><p class="nav-group-title" id="mob-start">Bắt đầu</p><ul aria-labelledby="mob-start"><li><a class="nav-link" href="../index.html">Tổng quan</a></li><li><a class="nav-link" href="../getting-started/install.html">Cài đặt &amp; Bắt đầu nhanh</a></li><li><a class="nav-link" href="../getting-started/architecture.html">Kiến trúc 4 Vòng Đồng tâm</a></li></ul></div>
+<div class="nav-group"><p class="nav-group-title" id="mob-concepts">Kiến trúc lõi</p><ul aria-labelledby="mob-concepts"><li><a class="nav-link" href="../concepts/compiler-cal.html">CAL 3 Vòng, Sửa Borrow &amp; Live LSP</a></li><li><a class="nav-link" href="../concepts/paradigms-and-dsa.html">Paradigm, DSA Sát phần cứng &amp; OR001-OR010</a></li><li><a class="nav-link" href="../concepts/verification-and-silicon.html">Thang Kiểm chứng, DST &amp; Silicon Twin</a></li><li><a class="nav-link" href="../concepts/gap-and-upstream.html">GAP v2.2.0, MCP Tĩnh &amp; Chính sách Upstream</a></li></ul></div>
+<div class="nav-group"><p class="nav-group-title" id="mob-learn">Thực hành tương tác</p><ul aria-labelledby="mob-learn"><li><a class="nav-link is-active" href="playground.html" aria-current="page">Sân chơi Trực quan</a></li><li><a class="nav-link" href="primers.html">Mô phỏng Trực quan Tương tác</a></li><li><a class="nav-link" href="tour.html">Tour Tương tác 8 Bài</a></li></ul></div>
+<div class="nav-group"><p class="nav-group-title" id="mob-agents">Kho AI Agent</p><ul aria-labelledby="mob-agents"><li><a class="nav-link" href="../agents/agent-skill.html">Trung tâm Skill AI Agent</a></li></ul></div>
+<div class="nav-group"><p class="nav-group-title" id="mob-wiki">Deep-Wiki &amp; Kiểm chứng</p><ul aria-labelledby="mob-wiki"><li><a class="nav-link" href="../wiki/index.html">Deep-Wiki &amp; Đồ thị Tri thức</a></li><li><a class="nav-link" href="../reference/cli-and-audit.html">Tham chiếu CLI &amp; Kiểm chứng Tái lập</a></li></ul></div></div>
+      </nav>
+    </div>
+  </dialog>
+  <dialog class="search-dialog" id="search-dialog" aria-label="Tìm tài liệu">
+    <div class="search-head">
+      <label for="search-input" class="sr-only">Tìm tài liệu</label>
+      <input id="search-input" class="search-input" type="search" placeholder="Tìm crate, lệnh, OR001-OR010, gate G0-G7...">
+      <button type="button" id="search-close" class="icon-btn" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </dialog>
+  <main id="main" class="shell-playground"><nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="../index.html">Trang chủ</a></li><li><a href="playground.html" aria-current="page">Sân chơi Trực quan</a></li></ol></nav><div class="pg-workbench" id="pg-workbench"><div class="sr-only" aria-hidden="true"><span id="borrow"></span><span id="xray"></span><span id="layout"></span><span id="dst"></span><span id="silicon"></span><span id="trust"></span></div><header class="pg-hero"><span class="hero-badge">Bàn Thực hành Trực quan · 6 Phòng Lab Sống · Tĩnh + Loopback</span><h1>Sân chơi Trực quan Omni-Rust</h1><p class="hero-lead mb-0">Đừng chỉ đọc thông số — hãy tận mắt thấy chúng. Chỉnh sửa đồ thị borrow, soi X-ray code AI sinh lỗi, xếp byte struct vào cache line 64B, tua ngược sự cố phân tán 500 seed, đua SoA vs AoS nhanh hơn 83.01x và thử phá hỏng chữ ký mật mã W3C chỉ bằng 1 byte.</p></header><div id="pg-engine-bar" class="pg-engine-bar" aria-live="polite"></div><div id="pg-tablist" class="tablist pg-tablist" role="tablist" aria-label="6 Phòng Lab Trực quan Omni-Rust"></div><section id="pg-stage" class="pg-stage" aria-live="polite"></section></div></main>
+  <footer class="site-footer">
+    <span>Omni-Rust v0.1.0 · Apache-2.0 · Control plane không unsafe (13/13 root) · Bọc trực tiếp rustup chính chủ</span>
+    <span><a href="https://github.com/vnknowledge2014/omni-rust" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../DESIGN.md">DESIGN.md</a></span>
+  </footer>
+  <script defer src="../../search-index.vi.js"></script>
+  <script defer src="../../app.js"></script>
+  <script defer src="../../playground-data.js"></script><script defer src="../../playground.js"></script>
+</body>
+</html>
