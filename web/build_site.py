@@ -216,7 +216,7 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
     <div class="Drawer-scroller">
       <nav class="Drawer-sheet">
         <div class="Drawer-head"><strong>Omni-Rust</strong><button type="button" id="drawer-close" class="icon-btn" aria-label="{esc(c["menu_close"])}" autofocus>{icon("close")}</button></div>
-        {render_nav_tree(slug, lang, "mob")}
+        <div class="Drawer-body">{render_nav_tree(slug, lang, "mob")}</div>
       </nav>
     </div>
   </dialog>

@@ -1013,14 +1013,19 @@
   }
   .Drawer-sheet {
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     block-size: 100svh;
     background: var(--surface);
     color: var(--text);
     border-inline-end: 1px solid var(--border);
-    overflow-y: auto;
+    overflow: hidden;
     scroll-snap-align: start;
     padding: 0.85rem;
+  }
+  .Drawer-body {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .Drawer-head {
     display: flex;
