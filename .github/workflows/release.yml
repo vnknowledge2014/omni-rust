@@ -33,6 +33,8 @@ jobs:
         with:
           tool: cargo-nextest
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: python3 -m py_compile web/build_site.py web/serve.py
+      - run: node --check web/app.js web/playground-data.js web/playground.js
       - run: python3 web/build_site.py --check
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
@@ -163,8 +165,9 @@ jobs:
           pattern: release-*
           path: artifacts
           merge-multiple: true
-      - name: Copy skill bundle & self-dogfood receipt
+      - name: Copy skill bundle, DESIGN.md & self-dogfood receipt
         run: |
+          cp DESIGN.md artifacts/
           cp web/skills/omni-rust.zip artifacts/
           cp docs/audit/evidence/self-receipt.vc.json artifacts/
           cp docs/audit/evidence/self-pubkey.pem artifacts/

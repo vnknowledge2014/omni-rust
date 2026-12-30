@@ -612,14 +612,14 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-alloc-gate"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "omni-rust-architect"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "omni-rust-core",
  "proc-macro2",
@@ -635,7 +635,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-borrow"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "omni-rust-core",
  "proptest",
@@ -646,7 +646,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -667,7 +667,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-compiler"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "omni-rust-borrow",
  "omni-rust-core",
@@ -683,7 +683,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "blake3",
@@ -698,7 +698,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-dst"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "omni-rust-ports",
@@ -712,7 +712,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-ports"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "tempfile",
  "thiserror",
@@ -720,7 +720,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-protocol"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "omni-rust-architect",
@@ -741,7 +741,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-silicon"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "omni-rust-core",
  "omni-rust-ports",
@@ -754,7 +754,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-up"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "chrono",
@@ -771,7 +771,7 @@ dependencies = [
 
 [[package]]
 name = "omni-rust-verify"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "omni-rust-architect",

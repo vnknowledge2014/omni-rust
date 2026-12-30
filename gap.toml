@@ -43,7 +43,7 @@ trust = "T1"
 transport = "stdio"
 endpoint = "stdio:///Users/mike/Documents/rust_bloody/target/release/omni-rust"
 args = ["serve-ngc"]
-sha256 = "03aa28ab610b2cd960e1bfe4c9f28f5753789003fab22c25bb5859d926e27f6e"
+sha256 = "cef3c8f45e71f92a0ab4f78cb928bd020211ab2dbb332597ecb78cbbcb52aa9c"
 idle_ttl_ms = 300000
 
 # 2. Exact compiler-backed semantic queries via `rust-analyzer` (non-symlink rustup binary).

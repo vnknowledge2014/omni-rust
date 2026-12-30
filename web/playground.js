@@ -1,4 +1,4 @@
-/* Omni-Rust Visual Playground — Interactive 6-Lab Workbench Engine
+/* Omni-Rust Visual Playground: Interactive 6-Lab Workbench Engine
  * Zero dependencies, zero raw emojis, CSP-safe (`connect-src 'self'`),
  * Modern Web Guidance accessible tabs + native range sliders + reduced-motion gating.
  * Works 100% statically on GitHub Pages AND upgrades seamlessly to live local binaries
@@ -105,7 +105,7 @@
         }
       }
     } catch {
-      // Static server (no /api/status) — stay gracefully in static engine mode
+      // Static server (no /api/status): stay gracefully in static engine mode
     }
     renderEngineBar();
     renderActiveTab();
@@ -244,7 +244,7 @@
   }
 
   // =========================================================================
-  // LAB 1 — BORROW LOAN GRAPH VISUALIZER
+  // LAB 1: BORROW LOAN GRAPH VISUALIZER
   // =========================================================================
   function buildBorrowSvg(sc, activeRepair) {
     const isBroken = !activeRepair;
@@ -264,13 +264,13 @@
       ? `<g>` +
         `<rect x="308" y="138" width="206" height="58" rx="8" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="2" stroke-dasharray="5 3"/>` +
         `<text x="322" y="162" font-size="11" font-weight="700" fill="var(--danger)">HEAP #2 (DUPLICATED!)</text>` +
-        `<text x="322" y="182" font-size="11" fill="var(--muted)" font-family="Geist Mono, monospace">[1, 2, 3]  +1 alloc</text>` +
+        `<text x="322" y="182" font-size="11" fill="var(--muted)">[1, 2, 3]  +1 alloc</text>` +
         `<path d="M 196 154 L 304 166" fill="none" stroke="var(--danger)" stroke-width="2" marker-end="url(#bg-arr-red)"/>` +
         `</g>`
       : `<g>` +
         `<rect x="308" y="138" width="206" height="58" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>` +
         `<text x="411" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ok)">${isVi ? "0 bản sao heap thêm" : "0 extra heap copies"}</text>` +
-        `<text x="411" y="182" text-anchor="middle" font-size="10.5" fill="var(--muted)">zero-allocation repair</text>` +
+        `<text x="411" y="182" text-anchor="middle" font-size="11" fill="var(--muted)">zero-allocation repair</text>` +
         `</g>`;
 
     const stack2Label = isBroken
@@ -284,14 +284,14 @@
     const conflictPath = isBroken
       ? `<path d="M 196 154 L 248 154 L 248 92 L 304 92" fill="none" stroke="var(--danger)" stroke-width="2.2" marker-end="url(#bg-arr-red)"/>` +
         `<rect x="218" y="110" width="60" height="22" rx="4" fill="var(--danger)"/>` +
-        `<text x="248" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${esc(sc.code)}</text>`
+        `<text x="248" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${esc(sc.code)}</text>`
       : isClone
         ? `<path d="M 196 90 L 304 90" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#bg-arr-acc)"/>`
         : `<path d="M 196 90 L 304 90" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#bg-arr-ok)"/>` +
           `<path d="M 196 154 L 248 154 L 248 98 L 304 98" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#bg-arr-ok)"/>`;
 
     return (
-      `<svg viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="BorrowLoanGraph stack and heap visualizer" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="BorrowLoanGraph stack and heap visualizer" font-family="Public Sans, system-ui, sans-serif">` +
       `<title>BorrowLoanGraph Memory State</title>` +
       `<defs>` +
       `<marker id="bg-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ok)"/></marker>` +
@@ -301,24 +301,24 @@
       `<rect x="12" y="14" width="212" height="196" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>` +
       `<text x="26" y="38" font-size="11" font-weight="700" fill="var(--muted)" letter-spacing="0.06em">STACK FRAME</text>` +
       `<rect x="28" y="56" width="168" height="58" rx="8" fill="var(--surface-alt)" stroke="${accentStroke}" stroke-width="1.8"/>` +
-      `<text x="40" y="79" font-size="12" font-weight="700" fill="var(--text)" font-family="Geist Mono, monospace">${esc(sc.binding)}</text>` +
-      `<text x="40" y="99" font-size="10.5" fill="var(--muted)" font-family="Geist Mono, monospace">ptr | len:3 | cap:4</text>` +
+      `<text x="40" y="79" font-size="12" font-weight="700" fill="var(--text)">${esc(sc.binding)}</text>` +
+      `<text x="40" y="99" font-size="11" fill="var(--muted)">ptr | len:3 | cap:4</text>` +
       `<rect x="28" y="128" width="168" height="56" rx="8" fill="var(--surface-alt)" stroke="${stack2Stroke}" stroke-width="1.8"/>` +
-      `<text x="40" y="151" font-size="11.5" font-weight="700" fill="${stack2Stroke}" font-family="Geist Mono, monospace">${esc(stack2Label)}</text>` +
-      `<text x="40" y="170" font-size="10" fill="var(--muted)">${isBroken ? (isVi ? "Xung đột lifetime" : "Lifetime overlap") : isClone ? (isVi ? "Sao chép dư thừa" : "Redundant clone") : (isVi ? "An toàn (NLL)" : "Disjoint (NLL)")}</text>` +
+      `<text x="40" y="151" font-size="11.5" font-weight="700" fill="${stack2Stroke}">${esc(stack2Label)}</text>` +
+      `<text x="40" y="170" font-size="11" fill="var(--muted)">${isBroken ? (isVi ? "Xung đột lifetime" : "Lifetime overlap") : isClone ? (isVi ? "Sao chép dư thừa" : "Redundant clone") : (isVi ? "An toàn (NLL)" : "Disjoint (NLL)")}</text>` +
       `<rect x="292" y="14" width="236" height="196" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>` +
       `<text x="308" y="38" font-size="11" font-weight="700" fill="var(--muted)" letter-spacing="0.06em">HEAP BUFFER</text>` +
       `<rect x="308" y="56" width="206" height="58" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.8"/>` +
       `<text x="322" y="80" font-size="11" font-weight="700" fill="var(--accent)">HEAP #1 (OWNED)</text>` +
-      `<text x="322" y="100" font-size="11" fill="var(--text)" font-family="Geist Mono, monospace">[1, 2, 3${!isBroken ? ", 4" : ""}]  cap=4</text>` +
+      `<text x="322" y="100" font-size="11" fill="var(--text)">[1, 2, 3${!isBroken ? ", 4" : ""}]  cap=4</text>` +
       heap2Svg +
       conflictPath +
       `<rect x="12" y="226" width="516" height="60" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>` +
       `<text x="28" y="251" font-size="11" font-weight="700" fill="var(--text)">OMNI-RUST SCORE</text>` +
       `<rect x="148" y="238" width="280" height="18" rx="9" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>` +
       `<rect x="148" y="238" width="${costBarW}" height="18" rx="9" fill="${costColor}"/>` +
-      `<text x="440" y="252" font-size="11" font-weight="700" fill="${costColor}" font-family="Geist Mono, monospace">${esc(isBroken ? "ERR" : `${cost}/100`)}</text>` +
-      `<text x="28" y="276" font-size="9.5" fill="var(--muted)">${esc(costLabel)} · ${isVi ? "Ưu tiên sửa cấu trúc hơn .clone()" : "Structural repair beats .clone()"}</text>` +
+      `<text x="440" y="252" font-size="11" font-weight="700" fill="${costColor}">${esc(isBroken ? "ERR" : `${cost}/100`)}</text>` +
+      `<text x="28" y="276" font-size="11" fill="var(--muted)">${esc(costLabel)} · ${isVi ? "Ưu tiên sửa cấu trúc hơn .clone()" : "Structural repair beats .clone()"}</text>` +
       `</svg>`
     );
   }
@@ -421,7 +421,7 @@
   }
 
   // =========================================================================
-  // LAB 2 — AI-SLOP X-RAY (OR001–OR010)
+  // LAB 2: AI-SLOP X-RAY (OR001-OR010)
   // =========================================================================
   function evaluateLintClient(code, crateName, addTokio) {
     const findings = {};
@@ -463,44 +463,44 @@
   function buildFailureVizSvg(rule) {
     const v = rule.viz;
     if (v === "tokio") {
-      return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="OR001 Tokio worker starvation diagram" font-family="Geist, system-ui, sans-serif"><title>Tokio Starvation</title>` +
+      return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="OR001 Tokio worker starvation diagram" font-family="Public Sans, system-ui, sans-serif"><title>Tokio Starvation</title>` +
         `<text x="16" y="24" font-size="11" font-weight="700" fill="var(--danger)">OR001: WORKER THREAD STALL</text>` +
         [0, 1, 2, 3].map((i) => {
           const y = 40 + i * 32;
           const blocked = i === 1;
-          return `<text x="16" y="${y + 15}" font-size="10.5" fill="var(--muted)" font-family="Geist Mono, monospace">W${i}</text>` +
+          return `<text x="16" y="${y + 15}" font-size="11" fill="var(--muted)">W${i}</text>` +
             `<rect x="44" y="${y}" width="396" height="22" rx="5" fill="var(--surface-alt)" stroke="${blocked ? "var(--danger)" : "var(--border)"}" stroke-width="1.2"/>` +
             (blocked
-              ? `<rect x="48" y="${y + 3}" width="340" height="16" rx="3" fill="var(--danger)"/><text x="218" y="${y + 15}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">std::fs::read BLOCKED (p99 spike!)</text>`
+              ? `<rect x="48" y="${y + 3}" width="340" height="16" rx="3" fill="var(--danger)"/><text x="218" y="${y + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">std::fs::read BLOCKED (p99 spike!)</text>`
               : `<rect x="48" y="${y + 3}" width="90" height="16" rx="3" fill="var(--ok)"/><rect x="150" y="${y + 3}" width="80" height="16" rx="3" fill="var(--ok)"/><rect x="242" y="${y + 3}" width="110" height="16" rx="3" fill="var(--ok)"/>`);
         }).join("") + `</svg>`;
     }
     if (v === "queue") {
-      return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="OR003 unbounded queue OOM diagram" font-family="Geist, system-ui, sans-serif"><title>Queue Overflow</title>` +
+      return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="OR003 unbounded queue OOM diagram" font-family="Public Sans, system-ui, sans-serif"><title>Queue Overflow</title>` +
         `<text x="16" y="24" font-size="11" font-weight="700" fill="var(--warn)">OR003: UNBOUNDED OOM QUEUE</text>` +
         `<rect x="16" y="54" width="90" height="64" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.8"/><text x="61" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">Producer</text>` +
         `<rect x="134" y="48" width="194" height="76" rx="8" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="5 3"/>` +
         [0,1,2,3,4,5,6,7,8].map((i) => `<rect x="${142 + i * 20}" y="60" width="16" height="52" rx="3" fill="${i > 5 ? "var(--danger)" : "var(--warn)"}"/>`).join("") +
-        `<text x="231" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--danger)">cap = ∞ (RAM Exhaustion!)</text>` +
+        `<text x="231" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">cap = ∞ (RAM Exhaustion!)</text>` +
         `<rect x="354" y="54" width="90" height="64" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/><text x="399" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Slow Rx</text></svg>`;
     }
     if (v === "unsafe" || v === "ring" || v === "coreio") {
-      return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="Architecture ring breach diagram" font-family="Geist, system-ui, sans-serif"><title>Ring Breach</title>` +
+      return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="Architecture ring breach diagram" font-family="Public Sans, system-ui, sans-serif"><title>Ring Breach</title>` +
         `<text x="16" y="24" font-size="11" font-weight="700" fill="var(--danger)">${esc(rule.id)}: BOUNDARY BREACH</text>` +
-        `<rect x="20" y="42" width="186" height="106" rx="10" fill="var(--surface-alt)" stroke="var(--ok)" stroke-width="2"/><text x="113" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">RING 0 (*-core)</text><text x="113" y="92" text-anchor="middle" font-size="10.5" fill="var(--muted)">forbid(unsafe_code)</text><text x="113" y="110" text-anchor="middle" font-size="10.5" fill="var(--muted)">no I/O · no tokio</text>` +
-        `<rect x="254" y="42" width="186" height="106" rx="10" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="2"/><text x="347" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">${v === "unsafe" ? "RAW UNSAFE" : "RING 3 RUNTIME"}</text><text x="347" y="96" text-anchor="middle" font-size="10.5" fill="var(--text)">${v === "unsafe" ? "UB / memory leak" : "tokio / std::fs"}</text>` +
-        `<line x1="254" y1="95" x2="188" y2="95" stroke="var(--danger)" stroke-width="3"/><text x="230" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="var(--danger)">LEAK</text></svg>`;
+        `<rect x="20" y="42" width="186" height="106" rx="10" fill="var(--surface-alt)" stroke="var(--ok)" stroke-width="2"/><text x="113" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">RING 0 (*-core)</text><text x="113" y="92" text-anchor="middle" font-size="11" fill="var(--muted)">forbid(unsafe_code)</text><text x="113" y="110" text-anchor="middle" font-size="11" fill="var(--muted)">no I/O · no tokio</text>` +
+        `<rect x="254" y="42" width="186" height="106" rx="10" fill="var(--surface-alt)" stroke="var(--danger)" stroke-width="2"/><text x="347" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">${v === "unsafe" ? "RAW UNSAFE" : "RING 3 RUNTIME"}</text><text x="347" y="96" text-anchor="middle" font-size="11" fill="var(--text)">${v === "unsafe" ? "UB / memory leak" : "tokio / std::fs"}</text>` +
+        `<line x1="254" y1="95" x2="188" y2="95" stroke="var(--danger)" stroke-width="3"/><text x="230" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">LEAK</text></svg>`;
     }
-    return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="Rule impact visual" font-family="Geist, system-ui, sans-serif"><title>${esc(rule.id)}</title>` +
+    return `<svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="Rule impact visual" font-family="Public Sans, system-ui, sans-serif"><title>${esc(rule.id)}</title>` +
       `<text x="16" y="24" font-size="11" font-weight="700" fill="${rule.sev === "ERR" ? "var(--danger)" : "var(--warn)"}">${esc(rule.id)}: ${esc(isVi ? rule.title_vi : rule.title_en)}</text>` +
       `<rect x="16" y="44" width="204" height="104" rx="10" fill="var(--surface-alt)" stroke="${rule.sev === "ERR" ? "var(--danger)" : "var(--warn)"}" stroke-width="2"/>` +
       `<text x="118" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="${rule.sev === "ERR" ? "var(--danger)" : "var(--warn)"}">${isVi ? "NGUY CƠ KHI CHẠY" : "RUNTIME RISK"}</text>` +
-      `<text x="118" y="102" text-anchor="middle" font-size="10.5" fill="var(--text)">${v === "panic" ? "thread panicked!" : v === "clone" ? "alloc storm (3x+)" : v === "padding" ? "14B dead gap/struct" : v === "cache" ? "L1 cache miss" : "MSRV break"}</text>` +
-      `<text x="118" y="122" text-anchor="middle" font-size="10" fill="var(--muted)">severity: ${esc(rule.sev)}</text>` +
+      `<text x="118" y="102" text-anchor="middle" font-size="11" fill="var(--text)">${v === "panic" ? "thread panicked!" : v === "clone" ? "alloc storm (3x+)" : v === "padding" ? "14B dead gap/struct" : v === "cache" ? "L1 cache miss" : "MSRV break"}</text>` +
+      `<text x="118" y="122" text-anchor="middle" font-size="11" fill="var(--muted)">severity: ${esc(rule.sev)}</text>` +
       `<rect x="240" y="44" width="204" height="104" rx="10" fill="var(--surface-alt)" stroke="var(--ok)" stroke-width="2"/>` +
       `<text x="342" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">${isVi ? "CÁCH SỬA CHUẨN" : "IDIOMATIC FIX"}</text>` +
-      `<text x="342" y="102" text-anchor="middle" font-size="10.5" fill="var(--text)">${v === "panic" ? "Result<T, E> + ?" : v === "clone" ? "&T / &[T] borrow" : v === "padding" ? "largest -> smallest" : v === "cache" ? "Vec / VecDeque" : "gate via omni-rustup"}</text>` +
-      `<text x="342" y="122" text-anchor="middle" font-size="10" fill="var(--ok)">0 errors · 0 warns</text></svg>`;
+      `<text x="342" y="102" text-anchor="middle" font-size="11" fill="var(--text)">${v === "panic" ? "Result<T, E> + ?" : v === "clone" ? "&T / &[T] borrow" : v === "padding" ? "largest -> smallest" : v === "cache" ? "Vec / VecDeque" : "gate via omni-rustup"}</text>` +
+      `<text x="342" y="122" text-anchor="middle" font-size="11" fill="var(--ok)">0 errors · 0 warns</text></svg>`;
   }
 
   function renderXrayLab() {
@@ -534,7 +534,7 @@
     stage.innerHTML =
       `<div class="pg-lab-head">` +
       `<div><h2>${esc(isVi ? "Phòng Lab 2: X-Ray Chống AI-Slop (OR001–OR010)" : "Lab 2: AI-Slop X-Ray (OR001–OR010)")}</h2>` +
-      `<p class="muted mb-0">${esc(isVi ? "Dán hoặc sửa trực tiếp mã Rust bên dưới. 10 đèn LED phát hiện lỗi kiến trúc ngay tức thì — bấm vào từng đèn để xem hậu quả runtime." : "Edit or paste Rust code below. All 10 rule LEDs light up live — click any tile to visualize its exact production failure mode.")}</p></div>` +
+      `<p class="muted mb-0">${esc(isVi ? "Dán hoặc sửa trực tiếp mã Rust bên dưới. 10 đèn LED phát hiện lỗi kiến trúc ngay tức thì. Bấm vào từng đèn để xem hậu quả runtime." : "Edit or paste Rust code below. All 10 rule LEDs light up live. Click any tile to visualize its exact production failure mode.")}</p></div>` +
       liveRunBtnHtml("pg-run-lint", "Verify with Live omni-rust lint", "Kiểm bằng omni-rust lint thật") +
       `</div>` +
       `<div class="pg-rule-grid">${ledsHtml}</div>` +
@@ -617,7 +617,7 @@
         const map = {};
         for (const f of res.data.findings) {
           if (!map[f.rule_id]) map[f.rule_id] = [];
-          map[f.rule_id].push(`${f.file}:${f.line} — ${f.message}`);
+          map[f.rule_id].push(`${f.file}:${f.line}: ${f.message}`);
         }
         state.lintLiveFindings = map;
         state.lintLiveMeta = { elapsed_ms: res.elapsed_ms };
@@ -629,7 +629,7 @@
   }
 
   // =========================================================================
-  // LAB 3 — STRUCT BYTE-RULER (OR010) + ddmin COMPRESSOR
+  // LAB 3: STRUCT BYTE-RULER (OR010) + ddmin COMPRESSOR
   // =========================================================================
   function typeInfo(tName) {
     const clean = tName.trim();
@@ -698,11 +698,11 @@
     let body = `<defs><pattern id="pad-hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--danger)" stroke-width="2"/></pattern></defs>`;
     for (let r = 0; r < rows; r++) {
       const y = 34 + r * 82;
-      body += `<text x="${startX}" y="${y - 10}" font-size="10.5" font-weight="700" fill="var(--muted)" font-family="Geist Mono, monospace">L1 CACHE LINE #${r + 1} (bytes ${r * 64}..${r * 64 + 63})</text>`;
+      body += `<text x="${startX}" y="${y - 10}" font-size="11" font-weight="700" fill="var(--muted)">L1 CACHE LINE #${r + 1} (bytes ${r * 64}..${r * 64 + 63})</text>`;
       body += `<rect x="${startX}" y="${y}" width="${64 * cellW}" height="46" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>`;
       for (let b = 0; b <= 64; b += 8) {
         const tx = startX + b * cellW;
-        body += `<line x1="${tx}" y1="${y + 46}" x2="${tx}" y2="${y + 52}" stroke="var(--border)"/><text x="${tx}" y="${y + 64}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Geist Mono, monospace">${r * 64 + b}</text>`;
+        body += `<line x1="${tx}" y1="${y + 46}" x2="${tx}" y2="${y + 52}" stroke="var(--border)"/><text x="${tx}" y="${y + 64}" text-anchor="middle" font-size="11" fill="var(--muted)">${r * 64 + b}</text>`;
       }
     }
 
@@ -725,15 +725,15 @@
           const fill = colorMap[s.color] || "var(--accent)";
           body += `<rect x="${rx}" y="${ry}" width="${rw}" height="42" rx="3" fill="${fill}" opacity="0.88"/>`;
           if (rw >= 30) {
-            body += `<text x="${rx + rw / 2}" y="${ry + 20}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Geist Mono, monospace">${esc(s.type)}</text>`;
-            body += `<text x="${rx + rw / 2}" y="${ry + 34}" text-anchor="middle" font-size="9" fill="#fff" font-family="Geist Mono, monospace">${esc(s.name)}</text>`;
+            body += `<text x="${rx + rw / 2}" y="${ry + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${esc(s.type)}</text>`;
+            body += `<text x="${rx + rw / 2}" y="${ry + 34}" text-anchor="middle" font-size="11" fill="#fff">${esc(s.name)}</text>`;
           }
           pos += take;
           rem -= take;
         }
       }
     }
-    return `<svg viewBox="0 0 768 ${h}" width="768" height="${h}" role="img" aria-label="Struct 64-byte L1 cache line layout ruler" font-family="Geist, system-ui, sans-serif"><title>64-Byte Cache Line Layout</title>${body}</svg>`;
+    return `<svg viewBox="0 0 768 ${h}" width="768" height="${h}" role="img" aria-label="Struct 64-byte L1 cache line layout ruler" font-family="Public Sans, system-ui, sans-serif"><title>64-Byte Cache Line Layout</title>${body}</svg>`;
   }
 
   function ddminLinesAtIter(iter) {
@@ -868,7 +868,7 @@
   }
 
   // =========================================================================
-  // LAB 4 — 500-SEED DST HEATMAP + TIME-TRAVEL REPLAY
+  // LAB 4: 500-SEED DST HEATMAP + TIME-TRAVEL REPLAY
   // =========================================================================
   function buildSeedHeatmapSvg(ds) {
     const cols = 25;
@@ -897,37 +897,37 @@
     const rColor = ev.replica.includes("DIVERGED") || ev.replica.includes("seq=4!") || ev.replica.includes("seq=10") ? "var(--danger)" : ev.replica.includes("EXACT") ? "var(--ok)" : "var(--border)";
 
     return (
-      `<svg viewBox="0 0 760 228" width="760" height="228" role="img" aria-label="Distributed WAL crash and replication topology" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 760 228" width="760" height="228" role="img" aria-label="Distributed WAL crash and replication topology" font-family="Public Sans, system-ui, sans-serif">` +
       `<title>DST Virtual Topology</title>` +
-      `<text x="20" y="24" font-size="11" font-weight="700" fill="var(--accent)" font-family="Geist Mono, monospace">t = ${ev.time_ns.toLocaleString()} ns · seq=${ev.seq} · ${esc(ev.kind)}</text>` +
+      `<text x="20" y="24" font-size="11" font-weight="700" fill="var(--accent)">t = ${ev.time_ns.toLocaleString()} ns · seq=${ev.seq} · ${esc(ev.kind)}</text>` +
       // Client
       `<rect x="20" y="54" width="150" height="114" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.8"/>` +
       `<text x="95" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">CLIENT</text>` +
-      `<text x="95" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="${isCrash ? "var(--danger)" : isOk ? "var(--ok)" : "var(--accent)"}" font-family="Geist Mono, monospace">${esc(ev.client)}</text>` +
-      `<text x="95" y="144" text-anchor="middle" font-size="10" fill="var(--muted)">SimClock</text>` +
+      `<text x="95" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="${isCrash ? "var(--danger)" : isOk ? "var(--ok)" : "var(--accent)"}">${esc(ev.client)}</text>` +
+      `<text x="95" y="144" text-anchor="middle" font-size="11" fill="var(--muted)">SimClock</text>` +
       // Primary
       `<rect x="234" y="42" width="196" height="138" rx="10" fill="var(--surface)" stroke="${pColor}" stroke-width="2.2"/>` +
       `<text x="332" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="${pColor}">PRIMARY NODE</text>` +
       `<rect x="250" y="78" width="164" height="38" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>` +
-      `<text x="260" y="94" font-size="9.5" font-weight="700" fill="var(--muted)">VOLATILE RAM</text>` +
-      `<text x="260" y="109" font-size="10.5" fill="var(--text)" font-family="Geist Mono, monospace">${esc(ev.primary_ram)}</text>` +
+      `<text x="260" y="94" font-size="11" font-weight="700" fill="var(--muted)">VOLATILE RAM</text>` +
+      `<text x="260" y="109" font-size="11" fill="var(--text)">${esc(ev.primary_ram)}</text>` +
       `<rect x="250" y="124" width="164" height="42" rx="6" fill="var(--surface-alt)" stroke="${ev.primary_disk.includes("NO fsync") || ev.primary_disk.includes("LOST") ? "var(--danger)" : "var(--ok)"}" stroke-width="1.4"/>` +
-      `<text x="260" y="141" font-size="9.5" font-weight="700" fill="var(--muted)">SIMFS WAL DISK</text>` +
-      `<text x="260" y="157" font-size="10.5" fill="var(--text)" font-family="Geist Mono, monospace">${esc(ev.primary_disk)}</text>` +
+      `<text x="260" y="141" font-size="11" font-weight="700" fill="var(--muted)">SIMFS WAL DISK</text>` +
+      `<text x="260" y="157" font-size="11" fill="var(--text)">${esc(ev.primary_disk)}</text>` +
       // Wire
       `<line x1="170" y1="111" x2="234" y2="111" stroke="var(--accent)" stroke-width="2.2"/>` +
       `<line x1="430" y1="111" x2="578" y2="111" stroke="${isWall || isDrop ? "var(--danger)" : "var(--ok)"}" stroke-width="2.4" stroke-dasharray="${isWall || isDrop ? "6 4" : "none"}"/>` +
       `<rect x="454" y="91" width="102" height="38" rx="6" fill="${isWall || isDrop ? "var(--danger)" : "var(--surface-alt)"}" stroke="${isWall || isDrop ? "var(--danger)" : "var(--border)"}" stroke-width="1.5"/>` +
-      `<text x="505" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isWall || isDrop ? "#fff" : "var(--muted)"}">SIMNET</text>` +
-      `<text x="505" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="${isWall || isDrop ? "#fff" : "var(--text)"}" font-family="Geist Mono, monospace">${esc(ev.wire)}</text>` +
+      `<text x="505" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="${isWall || isDrop ? "#fff" : "var(--muted)"}">SIMNET</text>` +
+      `<text x="505" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="${isWall || isDrop ? "#fff" : "var(--text)"}">${esc(ev.wire)}</text>` +
       // Replica
       `<rect x="578" y="54" width="162" height="114" rx="10" fill="var(--surface)" stroke="${rColor}" stroke-width="2"/>` +
       `<text x="659" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">REPLICA NODE</text>` +
-      `<text x="659" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="${rColor === "var(--border)" ? "var(--muted)" : rColor}" font-family="Geist Mono, monospace">${esc(ev.replica)}</text>` +
-      `<text x="659" y="144" text-anchor="middle" font-size="10" fill="var(--muted)">Anti-Entropy</text>` +
+      `<text x="659" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="${rColor === "var(--border)" ? "var(--muted)" : rColor}">${esc(ev.replica)}</text>` +
+      `<text x="659" y="144" text-anchor="middle" font-size="11" fill="var(--muted)">Anti-Entropy</text>` +
       // Event bar
       `<rect x="20" y="190" width="720" height="28" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1"/>` +
-      `<text x="34" y="208" font-size="10.5" fill="var(--text)" font-family="Geist Mono, monospace">${esc(ev.detail.slice(0, 96))}</text>` +
+      `<text x="34" y="208" font-size="11" fill="var(--text)">${esc(ev.detail.slice(0, 96))}</text>` +
       `</svg>`
     );
   }
@@ -1048,7 +1048,7 @@
   }
 
   // =========================================================================
-  // LAB 5 — SILICON TWIN (llvm-mca + 83.01x SoA vs AoS RACE)
+  // LAB 5: SILICON TWIN (llvm-mca + 83.01x SoA vs AoS RACE)
   // =========================================================================
   function buildMcaSvg(targets) {
     const metrics = [
@@ -1072,12 +1072,12 @@
       rows += `<text x="20" y="${y + 18}" font-size="11.5" font-weight="600" fill="var(--text)">${esc(m.label)}</text>` +
         `<rect x="172" y="${y}" width="490" height="13" rx="4" fill="var(--surface-alt)"/>` +
         `<rect x="172" y="${y}" width="${w0}" height="13" rx="4" fill="var(--accent)"/>` +
-        `<text x="${180 + w0}" y="${y + 11}" font-size="10.5" font-weight="700" fill="var(--accent)" font-family="Geist Mono, monospace">${esc(m.fmt(v0))}</text>` +
+        `<text x="${180 + w0}" y="${y + 11}" font-size="11" font-weight="700" fill="var(--accent)">${esc(m.fmt(v0))}</text>` +
         `<rect x="172" y="${y + 17}" width="490" height="13" rx="4" fill="var(--surface-alt)"/>` +
         `<rect x="172" y="${y + 17}" width="${w1}" height="13" rx="4" fill="var(--ok)"/>` +
-        `<text x="${180 + w1}" y="${y + 28}" font-size="10.5" font-weight="700" fill="var(--ok)" font-family="Geist Mono, monospace">${esc(m.fmt(v1))}</text>`;
+        `<text x="${180 + w1}" y="${y + 28}" font-size="11" font-weight="700" fill="var(--ok)">${esc(m.fmt(v1))}</text>`;
     });
-    return `<svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Dual-architecture llvm-mca pipeline comparison" font-family="Geist, system-ui, sans-serif"><title>Multi-Arch llvm-mca</title>${rows}</svg>`;
+    return `<svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Dual-architecture llvm-mca pipeline comparison" font-family="Public Sans, system-ui, sans-serif"><title>Multi-Arch llvm-mca</title>${rows}</svg>`;
   }
 
   function buildRaceSvg(spike, pct) {
@@ -1094,24 +1094,24 @@
     }).join("");
 
     return (
-      `<svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Zero-alloc SoA vs AoS Vec cache race" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Zero-alloc SoA vs AoS Vec cache race" font-family="Public Sans, system-ui, sans-serif">` +
       `<title>SoA vs AoS Race</title>` +
       // Lane B (SoA winner)
-      `<text x="20" y="54" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="Geist Mono, monospace">zero_alloc_soa_static</text>` +
-      `<text x="20" y="70" font-size="10" fill="var(--muted)">0 allocs · ${spike.b.typeSize}B/elem</text>` +
+      `<text x="20" y="54" font-size="11.5" font-weight="700" fill="var(--ok)">zero_alloc_soa_static</text>` +
+      `<text x="20" y="70" font-size="11" fill="var(--muted)">0 allocs · ${spike.b.typeSize}B/elem</text>` +
       `<rect x="184" y="38" width="480" height="40" rx="6" fill="var(--surface-alt)" stroke="var(--border)"/>` +
       `<rect x="184" y="42" width="${xB}" height="32" rx="5" fill="var(--ok)"/>` +
-      `<text x="676" y="58" font-size="12" font-weight="700" fill="var(--ok)" font-family="Geist Mono, monospace">${spike.b.p50} ns</text>` +
-      `<text x="676" y="73" font-size="10" font-weight="700" fill="var(--ok)">${spike.speedup.toFixed(2)}x FASTER</text>` +
+      `<text x="676" y="58" font-size="12" font-weight="700" fill="var(--ok)">${spike.b.p50} ns</text>` +
+      `<text x="676" y="73" font-size="11" font-weight="700" fill="var(--ok)">${spike.speedup.toFixed(2)}x FASTER</text>` +
       // Lane A (AoS loser)
-      `<text x="20" y="132" font-size="11.5" font-weight="700" fill="var(--danger)" font-family="Geist Mono, monospace">alloc_aos_vec</text>` +
-      `<text x="20" y="148" font-size="10" fill="var(--muted)">${allocTicker.toLocaleString()} allocs · ${spike.a.typeSize}B</text>` +
+      `<text x="20" y="132" font-size="11.5" font-weight="700" fill="var(--danger)">alloc_aos_vec</text>` +
+      `<text x="20" y="148" font-size="11" fill="var(--muted)">${allocTicker.toLocaleString()} allocs · ${spike.a.typeSize}B</text>` +
       `<rect x="184" y="116" width="480" height="40" rx="6" fill="var(--surface-alt)" stroke="var(--border)"/>` +
       `<rect x="184" y="120" width="${xA}" height="32" rx="5" fill="var(--accent)" opacity="0.72"/>` +
       misses +
-      `<text x="676" y="136" font-size="12" font-weight="700" fill="var(--danger)" font-family="Geist Mono, monospace">${spike.a.p50.toLocaleString()} ns</text>` +
-      `<text x="676" y="151" font-size="10" fill="var(--muted)">p99 ${spike.a.p99.toLocaleString()} ns</text>` +
-      `<text x="20" y="188" font-size="10.5" fill="var(--muted)">${isVi ? "Vạch đỏ = cache miss / cấp phát heap rải rác trong alloc_aos_vec · Dải xanh liền mạch = quét SIMD 64B L1" : "Red notches = scattered heap allocs / L1 misses · Solid emerald bar = contiguous 64B L1 SIMD sweep"}</text>` +
+      `<text x="676" y="136" font-size="12" font-weight="700" fill="var(--danger)">${spike.a.p50.toLocaleString()} ns</text>` +
+      `<text x="676" y="151" font-size="11" fill="var(--muted)">p99 ${spike.a.p99.toLocaleString()} ns</text>` +
+      `<text x="20" y="188" font-size="11" fill="var(--muted)">${isVi ? "Vạch đỏ = cache miss / cấp phát heap rải rác trong alloc_aos_vec · Dải xanh liền mạch = quét SIMD 64B L1" : "Red notches = scattered heap allocs / L1 misses · Solid emerald bar = contiguous 64B L1 SIMD sweep"}</text>` +
       `</svg>`
     );
   }
@@ -1208,7 +1208,7 @@
   }
 
   // =========================================================================
-  // LAB 6 — TRUST, PORT ORACLE & CEDAR POLICY ARENA
+  // LAB 6: TRUST, PORT ORACLE & CEDAR POLICY ARENA
   // =========================================================================
   const CANONICAL_VC_STR = JSON.stringify(DATA.TRUST.receipt, null, 2);
 
@@ -1228,14 +1228,14 @@
       ? "Offline cryptographic seal valid"
       : "BLAKE3 / Ed25519 -> FAIL CLOSED";
     return (
-      `<svg viewBox="0 0 440 136" width="440" height="136" role="img" aria-label="Cryptographic verification seal" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 440 136" width="440" height="136" role="img" aria-label="Cryptographic verification seal" font-family="Public Sans, system-ui, sans-serif">` +
       `<title>W3C VC Seal</title>` +
       `<rect x="12" y="12" width="416" height="112" rx="12" fill="var(--surface-alt)" stroke="${color}" stroke-width="2.4" stroke-dasharray="${valid ? "none" : "8 4"}"/>` +
       `<polygon points="60,38 86,49 86,77 60,94 34,77 34,49" fill="none" stroke="${color}" stroke-width="2.5"/>` +
       (valid
         ? `<polyline points="48,66 57,75 73,56" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`
         : `<line x1="49" y1="55" x2="71" y2="77" stroke="${color}" stroke-width="3"/><line x1="71" y1="55" x2="49" y2="77" stroke="${color}" stroke-width="3"/>`) +
-      `<text x="110" y="56" font-size="16" font-weight="800" fill="${color}" font-family="Geist Mono, monospace">${esc(heading)}</text>` +
+      `<text x="110" y="56" font-size="16" font-weight="800" fill="${color}">${esc(heading)}</text>` +
       `<text x="110" y="78" font-size="11" fill="var(--muted)">${esc(line1)}</text>` +
       `<text x="110" y="96" font-size="11" fill="var(--muted)">${esc(line2)}</text>` +
       `</svg>`
@@ -1247,10 +1247,10 @@
       const ok = isMutant ? c.mutantOk : true;
       const x = 18 + i * 51;
       return `<rect x="${x}" y="40" width="44" height="48" rx="6" fill="${ok ? "var(--ok)" : "var(--danger)"}" opacity="0.9"/>` +
-        `<text x="${x + 22}" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Geist Mono, monospace">#${i}</text>` +
-        `<text x="${x + 22}" y="106" text-anchor="middle" font-size="9.5" fill="${ok ? "var(--muted)" : "var(--danger)"}" font-family="Geist Mono, monospace">${ok ? "OK" : "DIFF"}</text>`;
+        `<text x="${x + 22}" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">#${i}</text>` +
+        `<text x="${x + 22}" y="106" text-anchor="middle" font-size="11" fill="${ok ? "var(--muted)" : "var(--danger)"}">${ok ? "OK" : "DIFF"}</text>`;
     }).join("");
-    return `<svg viewBox="0 0 440 124" width="440" height="124" role="img" aria-label="8-branch differential parity oracle matrix" font-family="Geist, system-ui, sans-serif"><title>Differential Oracle</title>` +
+    return `<svg viewBox="0 0 440 124" width="440" height="124" role="img" aria-label="8-branch differential parity oracle matrix" font-family="Public Sans, system-ui, sans-serif"><title>Differential Oracle</title>` +
       `<text x="18" y="24" font-size="11.5" font-weight="700" fill="${isMutant ? "var(--danger)" : "var(--ok)"}">${isMutant ? "AI MUTANT: 6/8 (9742 vs 9201!)" : "CLEAN PORT: 8/8 EXACT PARITY"}</text>` +
       `${boxes}</svg>`;
   }
@@ -1258,16 +1258,16 @@
   function buildCedarSvg(act) {
     const color = act.verdict === "PERMIT" ? "var(--ok)" : act.verdict === "DUAL APPROVAL" ? "var(--warn)" : "var(--danger)";
     return (
-      `<svg viewBox="0 0 440 136" width="440" height="136" role="img" aria-label="GAP Cedar policy wall decision" font-family="Geist, system-ui, sans-serif">` +
+      `<svg viewBox="0 0 440 136" width="440" height="136" role="img" aria-label="GAP Cedar policy wall decision" font-family="Public Sans, system-ui, sans-serif">` +
       `<title>Cedar Policy Decision</title>` +
       `<rect x="14" y="42" width="144" height="52" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>` +
-      `<text x="86" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">AGENT CALL</text>` +
-      `<text x="86" y="82" text-anchor="middle" font-size="10.5" fill="var(--text)" font-family="Geist Mono, monospace">${esc(act.ring)}</text>` +
+      `<text x="86" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">AGENT CALL</text>` +
+      `<text x="86" y="82" text-anchor="middle" font-size="11" fill="var(--text)">${esc(act.ring)}</text>` +
       `<rect x="206" y="16" width="26" height="104" rx="5" fill="${color}" opacity="0.9"/>` +
       `<line x1="158" y1="68" x2="${act.verdict === "PERMIT" ? "268" : "202"}" y2="68" stroke="${color}" stroke-width="3"/>` +
       `<rect x="268" y="34" width="158" height="68" rx="8" fill="var(--surface-alt)" stroke="${color}" stroke-width="2"/>` +
       `<text x="347" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="${color}">${esc(act.verdict)}</text>` +
-      `<text x="347" y="83" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Geist Mono, monospace">${esc(act.code)}</text>` +
+      `<text x="347" y="83" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(act.code)}</text>` +
       `</svg>`
     );
   }
@@ -1312,7 +1312,7 @@
       `<button type="button" class="chip ${state.portMode === "clean" ? "is-active" : ""}" data-pm="clean">${esc(isVi ? "Port sạch (8/8)" : "Clean Port (8/8)")}</button>` +
       `<button type="button" class="chip ${state.portMode === "mutant" ? "is-active" : ""}" data-pm="mutant">${esc(isVi ? "Mutant AI (6/8)" : "AI Mutant (6/8)")}</button>` +
       `</div>` +
-      `<p class="pg-explain mb-0">${esc(state.portMode === "mutant" ? (isVi ? "Case #0 & #4 lệch total_cents: bản gốc 9201 vs bản AI 9742 — bị oracle chặn đứng!" : "Cases #0 & #4 diverged on total_cents: ref 9201 vs AI mutant 9742 — caught by oracle!") : (isVi ? "Toàn bộ 8/8 nhánh khớp từng byte; 4/4 bug cài sẵn trong selftest đều bị bắt." : "All 8/8 branches match identically; 4/4 planted selftest bugs caught."))}</p>` +
+      `<p class="pg-explain mb-0">${esc(state.portMode === "mutant" ? (isVi ? "Case #0 & #4 lệch total_cents: bản gốc 9201 vs bản AI 9742, bị oracle chặn đứng!" : "Cases #0 & #4 diverged on total_cents: ref 9201 vs AI mutant 9742, caught by oracle!") : (isVi ? "Toàn bộ 8/8 nhánh khớp từng byte; 4/4 bug cài sẵn trong selftest đều bị bắt." : "All 8/8 branches match identically; 4/4 planted selftest bugs caught."))}</p>` +
       (state.portSelftestNote ? `<p class="pg-explain mt-sm mb-0">${esc(state.portSelftestNote)}</p>` : "") +
       `</div>` +
       // Sub-panel C: Cedar Wall & MCP Gauge

@@ -12,119 +12,215 @@ from .render import callout, code_block, data_table, esc, icon, toggletip
 
 
 def _home_hero_en() -> str:
-    return f"""<section class="hero-split">
-  <div>
-    <span class="hero-badge">v0.1.0 · Edition 2024 · MSRV 1.88.0 · Apache-2.0</span>
-    <h1 class="hero-h1">Agent-Native Rust &amp; Rustup, Built on Real Compilers.</h1>
-    <p class="hero-lead">Omni-Rust wraps official <code>rustup</code>, <code>rustc</code>, and <code>rust-analyzer</code> inside a 4-ring zero-unsafe control plane combining structured borrow repairs, 8-axis paradigm routing, 500-seed deterministic simulation, multi-arch <code>llvm-mca</code> silicon feedback, and signed W3C VC v2.0 receipts.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="learn/playground.html">Launch Visual Playground</a>
-      <a class="btn" href="getting-started/install.html">Install &amp; Quickstart</a>
-      <a class="btn" href="agents/agent-skill.html">Download Agent Skill</a>
-    </div>
-    <div class="kpi-strip">
-      <div class="kpi-item"><span class="kpi-val">12/12</span><span class="kpi-label">Structural borrow repairs ranked #1</span></div>
-      <div class="kpi-item"><span class="kpi-val">10/10</span><span class="kpi-label">OR001-OR010 TPR (0 FP)</span></div>
-      <div class="kpi-item"><span class="kpi-val">83.01x</span><span class="kpi-label">Zero-alloc SoA spike speedup</span></div>
-      <div class="kpi-item"><span class="kpi-val">~600 tok</span><span class="kpi-label">Static 6-tool MCP footprint</span></div>
-    </div>
+    return f"""<section class="ts-hero" aria-label="Omni-Rust">
+  <div class="ts-corner ts-tl">
+    <p class="ts-hero-desc">Agent-native Rust wrapped around real rustup, rustc, and rust-analyzer compilers.</p>
+    <a class="ts-btn-primary" href="learn/playground.html">Open playground</a>
   </div>
-  <div class="console-card" aria-label="Omni-Rust live workflow preview">
-    <div class="console-head">
-      <span class="console-dots"><span></span><span></span><span></span></span>
-      <span>omni-rust · G0-G7 verified</span>
-    </div>
-    <div class="console-body"><span class="console-dim">$ omni-rustup doctor --json</span>
-<span class="console-acc">shadowing:</span> true (Homebrew 1.100.1 &gt; rustup 1.100.0)
-<span class="console-ok">resolved:</span> ~/.rustup/toolchains/1.98.1 &amp; stable
-<span class="console-ok">llvm:</span>     /usr/local/opt/llvm/bin/llvm-mca (9 tools)
-
-<span class="console-dim">$ omni-rust lint . --json</span>
-<span class="console-ok">OR001-OR010:</span> 0 errors · 0 warnings · 0 infos
-
-<span class="console-dim">$ omni-rust silicon spike --json</span>
-<span class="console-acc">alloc_aos_vec:</span>         66,048 allocs · p50 18,263 ns
-<span class="console-ok">zero_alloc_soa_static:</span>      0 allocs · p50    220 ns (83.01x)
-
-<span class="console-dim">$ omni-rust receipt verify self-receipt.vc.json</span>
-<span class="console-ok">valid:</span> true · urn:omni-rust:receipt:9024799b6d8fac07</div>
+  <nav class="ts-corner ts-tr" aria-label="Primary">
+    <a href="getting-started/install.html">Install</a>
+    <a href="concepts/compiler-cal.html">Concepts</a>
+    <a href="learn/tour.html">Tour</a>
+    <a href="wiki/index.html">Wiki</a>
+    <a href="vi/index.html" aria-label="VI: Chuyển sang Tiếng Việt">VI</a>
+    <button type="button" id="theme-toggle" class="ts-icon-link theme-toggle" aria-label="Switch theme"><span class="icon-sun">{icon("sun")}</span><span class="icon-moon">{icon("moon")}</span></button>
+    <button type="button" id="drawer-open" class="ts-icon-link ts-menu-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">{icon("menu")}</button>
+  </nav>
+  <div class="ts-hero-center">
+    <h1 class="ts-wordmark ts-wordmark-scale">Omni-Rust</h1>
+  </div>
+  <div class="ts-corner ts-bl">
+    <span>Edition 2024 · MSRV 1.88.0 · Apache-2.0</span>
+  </div>
+  <div class="ts-corner ts-br">
+    <a href="agents/agent-skill.html">Agent skill</a>
+    <a href="getting-started/architecture.html">Architecture</a>
+    <button type="button" id="search-open" class="ts-text-btn" aria-label="Search docs">Search</button>
   </div>
 </section>"""
 
 
 def _home_bento_and_router_en() -> str:
-    return f"""<section class="bento-grid" aria-label="Core capabilities">
-  <article class="bento-card span-8">
-    <span class="bento-eyebrow">{icon("layers")} Why Wrap Rust Instead of Forking It</span>
-    <h2>Keep Crates.io, Multi-Arch LLVM, and LLM Pre-Training</h2>
-    <p>Experimental agent languages sacrifice ecosystem maturity and security audits. Omni-Rust keeps official <code>rustup</code> and <code>rustc</code> untouched underneath, exposing versioned canonical JSON schemas (<code>v1.0.0</code>) across three fallback rings (<code>Ring 3 → Ring 2 rustc_public → Ring 1 Stable</code>).</p>
-    {svg_mental_model("en")}
-  </article>
-  <article class="bento-card span-4">
-    <span class="bento-eyebrow">{icon("shield")} Policy-Locked Evidence</span>
-    <h2>Auditable by Construction</h2>
-    <p>13/13 control-plane crate roots enforce <code>#![forbid(unsafe_code)]</code>. Only <code>omni-rust-alloc-gate</code> isolates test-only <code>GlobalAlloc</code> counting.</p>
-    <p><strong>Rust Aug 2026 AI Policy:</strong> <code>AUTO_SUBMIT_FORBIDDEN = true</code> in code, CLI (exit <code>3</code>), NGC (<code>-32003</code>), and 11 compiled Cedar policies.</p>
-    <p><a class="bento-cta" href="concepts/gap-and-upstream.html">Inspect governance model &rarr;</a></p>
-    <hr class="bento-section-split">
-    <span class="bento-eyebrow">{icon("cpu")} Multi-Arch Silicon Twin</span>
-    <p>Models real rustup-emitted assembly on both host <code>x86_64 skylake</code> (IPC 2.17, SIMD 4/9) and cross-arch <code>aarch64 apple-m3</code> (IPC 1.31, SIMD 7/8) via LLVM 23.1.8 <code>llvm-mca</code>.</p>
-    <p class="mb-0"><a class="bento-cta" href="concepts/verification-and-silicon.html">View measured silicon data &rarr;</a></p>
-  </article>
-  <article class="bento-card span-12" id="router-calc">
-    <span class="bento-eyebrow">{icon("bolt")} Interactive 8-Axis Constraint Router {toggletip("tip-router", "What is the 8-axis router?", "Scores your module across extension, ownership, hotness, sharing, trust, execution, lifecycle, and repetition before code generation, blocking lethal anti-synergies.")}</span>
-    <h2>Pick Paradigms &amp; Rust-Native DSA Before Writing Code</h2>
-    <div class="router-preset-bar">
-      <div class="chip-row mb-0 mt-0" id="router-presets">
-        <button type="button" class="chip is-active" data-preset="performance">Performance</button>
-        <button type="button" class="chip" data-preset="security">Security</button>
-        <button type="button" class="chip" data-preset="distributed">Distributed</button>
-        <button type="button" class="chip" data-preset="legacy-migration">Legacy Migration</button>
-        <button type="button" class="chip" data-preset="mega-repo">Mega-Repo</button>
-      </div>
-      <span id="router-mode-badge" class="badge badge-acc">Preset: Performance</span>
+    return f"""<section class="ts-section ts-showcase" aria-labelledby="ts-show-h">
+  <h2 id="ts-show-h" class="ts-micro-h">Ask Omni-Rust directly</h2>
+  <div class="ts-type-wrap" data-ui>
+    <label for="ts-intent-input" class="sr-only">Type a Rust engineering problem</label>
+    <input id="ts-intent-input" class="ts-type-input" type="text" value="fix E0502 without clone" autocomplete="off" spellcheck="false">
+    <div id="ts-intent-output" class="ts-intent-output" aria-live="polite"></div>
+    <div class="ts-intent-examples">
+      <button type="button" class="ts-ex-btn" data-intent="fix E0502 without clone">fix E0502 without clone</button>
+      <button type="button" class="ts-ex-btn" data-intent="stop async fs blocking">stop async fs blocking</button>
+      <button type="button" class="ts-ex-btn" data-intent="pack 64B cache line">pack 64B cache line</button>
+      <button type="button" class="ts-ex-btn" data-intent="replay 500-seed crash">replay 500-seed crash</button>
     </div>
-    <div class="router-grid" id="router-controls">
-      <div class="router-field"><label for="ax-ext"><span class="router-axis-num">01</span> Extension</label><select class="router-select" id="ax-ext" name="ax-ext"><option value="fixed" selected>Fixed variants, many ops</option><option value="open">Open types, fixed ops</option></select></div>
-      <div class="router-field"><label for="ax-own"><span class="router-axis-num">02</span> Ownership Graph</label><select class="router-select" id="ax-own" name="ax-own"><option value="tree">Tree / DAG</option><option value="cyclic" selected>Cyclic / Shared graph</option></select></div>
-      <div class="router-field"><label for="ax-hot"><span class="router-axis-num">03</span> Hotness</label><select class="router-select" id="ax-hot" name="ax-hot"><option value="hot" selected>Hot path</option><option value="cold">Cold path</option></select></div>
-      <div class="router-field"><label for="ax-share"><span class="router-axis-num">04</span> Sharing</label><select class="router-select" id="ax-share" name="ax-share"><option value="pure" selected>Pure transform</option><option value="read">Read-mostly</option><option value="multi">Multi-writer</option></select></div>
-      <div class="router-field"><label for="ax-trust"><span class="router-axis-num">05</span> Trust Boundary</label><select class="router-select" id="ax-trust" name="ax-trust"><option value="untrusted">Untrusted external</option><option value="internal" selected>Validated internal</option></select></div>
-      <div class="router-field"><label for="ax-exec"><span class="router-axis-num">06</span> Execution Mode</label><select class="router-select" id="ax-exec" name="ax-exec"><option value="cpu" selected>CPU-bound</option><option value="io">I/O-bound</option><option value="rt">Hard real-time</option></select></div>
-      <div class="router-field"><label for="ax-life"><span class="router-axis-num">07</span> Lifecycle</label><select class="router-select" id="ax-life" name="ax-life"><option value="compile" selected>Compile-time order</option><option value="runtime">Runtime protocol events</option></select></div>
-      <div class="router-field"><label for="ax-rep"><span class="router-axis-num">08</span> Repetition</label><select class="router-select" id="ax-rep" name="ax-rep"><option value="behavior" selected>Behavior abstraction</option><option value="schema">Syntax / schema boilerplate</option></select></div>
-    </div>
-    <div class="router-output" id="router-output" aria-live="polite"></div>
-  </article>
-</section>
-<section class="doc-section" id="visual-labs">
-  <h2>Jump Into Any Visual Lab</h2>
-  <div class="pg-home-grid">
-    <a class="pg-home-card" href="learn/playground.html#borrow"><span class="bento-eyebrow">Lab 01</span><strong>Borrow Loan Graph</strong><span>Compare NLL structural repairs (cost 10) vs lazy <code>.clone()</code> (95) on stack &amp; heap.</span></a>
-    <a class="pg-home-card" href="learn/playground.html#xray"><span class="bento-eyebrow">Lab 02</span><strong>AI-Slop X-Ray (OR001-OR010)</strong><span>Paste Rust code and watch 10 live rule LEDs expose production failure modes.</span></a>
-    <a class="pg-home-card" href="learn/playground.html#layout"><span class="bento-eyebrow">Lab 03</span><strong>64B Byte-Ruler &amp; ddmin</strong><span>Reorder struct fields to kill dead padding bytes and shrink 40 lines to 4.</span></a>
-    <a class="pg-home-card" href="learn/playground.html#dst"><span class="bento-eyebrow">Lab 04</span><strong>500-Seed DST Time-Travel</strong><span>Scrub nanosecond WAL crashes and replay seed #1 with bit-exact BLAKE3.</span></a>
-    <a class="pg-home-card" href="learn/playground.html#silicon"><span class="bento-eyebrow">Lab 05</span><strong>Silicon Twin &amp; 83.01x Race</strong><span>Inspect <code>skylake</code> vs <code>apple-m3</code> <code>llvm-mca</code> and race zero-alloc SoA vs AoS.</span></a>
-    <a class="pg-home-card" href="learn/playground.html#trust"><span class="bento-eyebrow">Lab 06</span><strong>W3C VC, Oracle &amp; Cedar</strong><span>Flip 1 byte to shatter Ed25519 seals and test the locked upstream submit gate.</span></a>
   </div>
 </section>
-<section class="doc-section" id="gates">
-  <h2>Verified Scientific Audit Gates (G0-G7)</h2>
+
+<section class="ts-section ts-field-grey ts-stages" aria-labelledby="ts-stage-h">
+  <h2 id="ts-stage-h" class="ts-h2 ts-reveal">Measured verification speed</h2>
+  <div class="ts-stage-bar ts-reveal" data-ui>
+    <div class="ts-seg ts-seg-ink" style="flex-grow: 14">
+      <span class="ts-seg-time">14 ms</span>
+      <span class="ts-seg-note">First, AST lints and borrow ranking inspect structure before compile.</span>
+    </div>
+    <div class="ts-seg ts-seg-orange" style="flex-grow: 26">
+      <span class="ts-seg-time">26 ms</span>
+      <span class="ts-seg-note">Next, 500 deterministic seeds replay crashes, partitions, and torn writes.</span>
+    </div>
+    <div class="ts-seg ts-seg-mint" style="flex-grow: 48">
+      <span class="ts-seg-time">1.4 s</span>
+      <span class="ts-seg-note">Then, live llvm-mca models skylake and apple-m3 pipelines directly.</span>
+    </div>
+    <div class="ts-seg ts-seg-white" style="flex-grow: 13">
+      <span class="ts-seg-time">13 ms</span>
+      <span class="ts-seg-note">Finally, Ed25519 seals every check into an offline W3C receipt.</span>
+    </div>
+  </div>
+</section>
+
+<section class="ts-section ts-gallery" id="visual-labs" aria-labelledby="ts-labs-h">
+  <h2 id="ts-labs-h" class="ts-h2 ts-reveal">Six live compiler labs</h2>
+  <div class="ts-slab-grid">
+    <a class="ts-slab ts-slab-orange ts-reveal" href="learn/playground.html#borrow">
+      <div class="ts-slab-frame"><img src="assets/lab-borrow.png" width="1280" height="720" loading="lazy" alt="BorrowLoanGraph stack and heap visualizer comparing structural repair cost 10 against CloneFallback cost 95"></div>
+      <div class="ts-slab-meta"><strong>Borrow loan graph</strong><span>Structural repairs beat lazy cloning on stack and heap.</span></div>
+    </a>
+    <a class="ts-slab ts-slab-mint ts-reveal" href="learn/playground.html#xray">
+      <div class="ts-slab-frame"><img src="assets/lab-xray.png" width="1280" height="720" loading="lazy" alt="OR001 to OR010 AI-Slop X-Ray showing 9 live architecture findings"></div>
+      <div class="ts-slab-meta"><strong>OR001 to OR010 X-Ray</strong><span>Paste Rust code to expose blocking calls, leaks, and unsafe escapes.</span></div>
+    </a>
+    <a class="ts-slab ts-slab-grey ts-reveal" href="learn/playground.html#dst">
+      <div class="ts-slab-frame"><img src="assets/lab-dst.png" width="1280" height="720" loading="lazy" alt="500-seed deterministic simulation heatmap and crash replay topology"></div>
+      <div class="ts-slab-meta"><strong>500-seed DST replay</strong><span>Scrub nanosecond WAL crashes and confirm bit-exact BLAKE3 replay.</span></div>
+    </a>
+    <a class="ts-slab ts-slab-dark ts-reveal" href="learn/playground.html#silicon">
+      <div class="ts-slab-frame"><img src="assets/lab-silicon.png" width="1280" height="720" loading="lazy" alt="Dual-architecture skylake vs apple-m3 llvm-mca charts and 83.01x SoA race"></div>
+      <div class="ts-slab-meta"><strong>Silicon twin and 83.01x race</strong><span>Inspect real assembly throughput and eliminate 66,048 heap allocations.</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="ts-split-feature" aria-labelledby="ts-feat-h">
+  <div class="ts-split-light ts-reveal">
+    <h2 id="ts-feat-h" class="ts-zigzag">
+      <span class="ts-z-l">Keep rustup.</span>
+      <span class="ts-z-r">Prove safety.</span>
+    </h2>
+    <div class="ts-split-foot">
+      <p>Omni-Rust preserves crates.io, LLVM targets, and LLM pre-training while turning compiler truth into canonical JSON for agents and humans.</p>
+      <a class="ts-btn-ink" href="getting-started/architecture.html">Read architecture</a>
+    </div>
+  </div>
+  <div class="ts-split-dark">
+    <div class="ts-dark-row ts-reveal">
+      <h3>CAL compiler rings</h3>
+      <p>Graceful degradation keeps every workflow running across stable, public MIR, and private shims.</p>
+      <span>rust-analyzer, typed holes, zero orphans</span>
+    </div>
+    <div class="ts-dark-row ts-alt ts-reveal">
+      <h3>Design-as-Lints</h3>
+      <p>AST checks enforce layering, backpressure, purity, and padding before code ships.</p>
+      <span>10/10 TPR, 0/10 FPR, zero warns</span>
+    </div>
+    <div class="ts-dark-row ts-reveal">
+      <h3>Deterministic simulation</h3>
+      <p>Virtual clock, network partitions, and torn writes catch rare failures from one u64 seed.</p>
+      <span>477/500 caught, 497/500 reorder, 0/500 fixed</span>
+    </div>
+    <div class="ts-dark-row ts-alt ts-reveal">
+      <h3>Silicon twin</h3>
+      <p>Real assembly runs through llvm-mca for skylake and apple-m3 alongside an alloc-counting arena.</p>
+      <span>0 allocs, 220 ns p50, 83.01x faster</span>
+    </div>
+    <div class="ts-dark-row ts-reveal">
+      <h3>Policy and receipts</h3>
+      <p>Compact MCP tools, Cedar rules, and offline Ed25519 receipts block unsafe automated submissions.</p>
+      <span>6 MCP tools, ~600 tokens, exit 3 lock</span>
+    </div>
+  </div>
+</section>
+
+<section class="ts-section ts-proof-crates" aria-label="Twelve verified workspace crates">
+  <p class="ts-crate-sentence ts-reveal" id="ts-proof-crates">Built from twelve Rust crates: <span class="ts-crate-item is-lit">omni-rust-core</span>, <span class="ts-crate-item">omni-rust-ports</span>, <span class="ts-crate-item">omni-rust-architect</span>, <span class="ts-crate-item">omni-rust-borrow</span>, <span class="ts-crate-item">omni-rust-dst</span>, <span class="ts-crate-item">omni-rust-alloc-gate</span>, <span class="ts-crate-item">omni-rust-up</span>, <span class="ts-crate-item">omni-rust-compiler</span>, <span class="ts-crate-item">omni-rust-silicon</span>, <span class="ts-crate-item">omni-rust-verify</span>, <span class="ts-crate-item">omni-rust-protocol</span>, <span class="ts-crate-item">omni-rust-cli</span>.</p>
+</section>
+
+<section class="ts-section ts-router-band" id="router-calc" aria-labelledby="ts-router-h">
+  <div class="ts-router-inner ts-reveal">
+    <div class="ts-router-top">
+      <h2 id="ts-router-h" class="ts-h2">Eight-axis architecture router</h2>
+      <span id="router-mode-badge" class="badge badge-acc">Preset: Performance</span>
+    </div>
+    <div class="ts-router-fragment" data-ui>
+    <div class="chip-row mb-0 mt-0" id="router-presets">
+      <button type="button" class="chip is-active" data-preset="performance">Performance</button>
+      <button type="button" class="chip" data-preset="security">Security</button>
+      <button type="button" class="chip" data-preset="distributed">Distributed</button>
+      <button type="button" class="chip" data-preset="legacy-migration">Legacy Migration</button>
+      <button type="button" class="chip" data-preset="mega-repo">Mega-Repo</button>
+    </div>
+    <div class="router-grid" id="router-controls">
+      <div class="router-field"><label for="ax-ext">Extension</label><select class="router-select" id="ax-ext" name="ax-ext"><option value="fixed" selected>Fixed variants, many ops</option><option value="open">Open types, fixed ops</option></select></div>
+      <div class="router-field"><label for="ax-own">Ownership graph</label><select class="router-select" id="ax-own" name="ax-own"><option value="tree">Tree / DAG</option><option value="cyclic" selected>Cyclic / Shared graph</option></select></div>
+      <div class="router-field"><label for="ax-hot">Hotness</label><select class="router-select" id="ax-hot" name="ax-hot"><option value="hot" selected>Hot path</option><option value="cold">Cold path</option></select></div>
+      <div class="router-field"><label for="ax-share">Sharing</label><select class="router-select" id="ax-share" name="ax-share"><option value="pure" selected>Pure transform</option><option value="read">Read-mostly</option><option value="multi">Multi-writer</option></select></div>
+      <div class="router-field"><label for="ax-trust">Trust boundary</label><select class="router-select" id="ax-trust" name="ax-trust"><option value="untrusted">Untrusted external</option><option value="internal" selected>Validated internal</option></select></div>
+      <div class="router-field"><label for="ax-exec">Execution mode</label><select class="router-select" id="ax-exec" name="ax-exec"><option value="cpu" selected>CPU-bound</option><option value="io">I/O-bound</option><option value="rt">Hard real-time</option></select></div>
+      <div class="router-field"><label for="ax-life">Lifecycle</label><select class="router-select" id="ax-life" name="ax-life"><option value="compile" selected>Compile-time order</option><option value="runtime">Runtime protocol events</option></select></div>
+      <div class="router-field"><label for="ax-rep">Repetition</label><select class="router-select" id="ax-rep" name="ax-rep"><option value="behavior" selected>Behavior abstraction</option><option value="schema">Syntax / schema boilerplate</option></select></div>
+    </div>
+    <div class="router-output" id="router-output" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ts-section ts-gates-band" id="gates" aria-labelledby="ts-gates-h">
+  <h2 id="ts-gates-h" class="ts-h2 ts-reveal">Verified audit gates G0 to G7</h2>
+  <div class="ts-reveal">
   {data_table(
       ["Gate", "Hypothesis", "Status", "Measured Result"],
       [
-          ["G0", "Workspace integrity", "PASS", "`clippy -D warnings`: 0 code & 0 manifest warns · 90/91 full + 88/88 fast (`gap 2.2.0` + `gap doctor` verified) · `forbid(unsafe)`: 13/13 roots"],
-          ["G1 / H1", "Toolchain isolation", "PASS", "Live PATH shadowing caught · `1.98.1`/`stable` resolved via rustup · 9 LLVM tools · `ddmin` `E0308`: 40 → 4 lines"],
-          ["G2 / H2", "Borrow repair & LSP", "PASS", "12/12 real borrow errors parsed & structural ranked #1 · `rust-analyzer`: `let x: Vec<String>` + 248 completions · 0 orphans"],
+          ["G0", "Workspace integrity", "PASS", "`clippy -D warnings`: 0 code & 0 manifest warns, 90/91 full + 88/88 fast (`gap 2.2.0` + `gap doctor` verified), `forbid(unsafe)`: 13/13 roots"],
+          ["G1 / H1", "Toolchain isolation", "PASS", "Live PATH shadowing caught, `1.98.1`/`stable` resolved via rustup, 9 LLVM tools, `ddmin` `E0308`: 40 to 4 lines"],
+          ["G2 / H2", "Borrow repair & LSP", "PASS", "12/12 real borrow errors parsed & structural ranked #1, `rust-analyzer`: `let x: Vec<String>` + 248 completions, 0 orphans"],
           ["G3 / H3", "Design-as-Lints", "PASS", "`OR001`-`OR010`: 10/10 TP (TPR=1.0), 0/10 FP (FPR=0.0), workspace dogfood 0 errors / 0 warns"],
           ["G4 / H4", "DST determinism", "PASS", "Blind 500 seeds: `skip_fsync` 477/500, `unordered_net` 497/500, bit-exact `BLAKE3` replay, `fixed` 0/500"],
-          ["G5 / H5", "Silicon twin & spike", "PASS", "`skylake` + `apple-m3` `llvm-mca` live · Micro-spike 0 vs 66,048 allocs, 220ns vs 18,263ns (83.01x)"],
-          ["G6 / H6", "Port oracle & VC", "PASS", "`rust-anything 5.1.1` selftest 4/4 caught · parity 8/8 clean vs 6/8 mutant · 1-byte VC tamper rejected"],
-          ["G7", "GAP NGC, MCP & receipt", "PASS", "NGC 4 branches (`0700`/`0600` UDS, submit denied `-32003`) · MCP 6 tools (2402 B / ~600 tok) · 11 Cedar policies"],
+          ["G5 / H5", "Silicon twin & spike", "PASS", "`skylake` + `apple-m3` `llvm-mca` live. Micro-spike 0 vs 66,048 allocs, 220ns vs 18,263ns (83.01x)"],
+          ["G6 / H6", "Port oracle & VC", "PASS", "`rust-anything 5.1.1` selftest 4/4 caught, parity 8/8 clean vs 6/8 mutant, 1-byte VC tamper rejected"],
+          ["G7", "GAP NGC, MCP & receipt", "PASS", "NGC 4 branches (`0700`/`0600` UDS, submit denied `-32003`), MCP 6 tools (2402 B / ~600 tok), 11 Cedar policies"],
       ],
       label="Verified Scientific Audit Gates G0-G7",
   )}
-</section>"""
+  </div>
+</section>
+
+<a class="ts-cta-band" href="learn/playground.html">
+  <div class="ts-cta-top">
+    <span class="ts-cta-copy">Run all six compiler labs statically in your browser or connect local binaries.</span>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"><path d="M12 36 36 12M16 12h20v20"/></svg>
+  </div>
+  <span class="ts-cta-word">Explore</span>
+</a>
+
+<footer class="ts-footer">
+  <div class="ts-footer-top">
+    <div>
+      <p class="ts-footer-invite">Build with real<br>compiler truth.</p>
+      <a class="ts-btn-mint" href="https://github.com/vnknowledge2014/omni-rust/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Download v0.2.0</a>
+    </div>
+    <nav class="ts-footer-links" aria-label="Footer links">
+      <a href="getting-started/install.html">Install</a>
+      <a href="learn/playground.html">Playground</a>
+      <a href="agents/agent-skill.html">Agent skill</a>
+      <a href="wiki/index.html">Deep-Wiki</a>
+      <a href="https://github.com/vnknowledge2014/omni-rust" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <div class="ts-footer-legal">
+    <span>Omni-Rust v0.2.0 · Apache-2.0 · 13/13 zero-unsafe control-plane roots</span>
+    <span><a href="llms.txt">llms.txt</a> · <a href="DESIGN.md">DESIGN.md</a> · <a href="vi/index.html" aria-label="Tiếng Việt">Tiếng Việt</a></span>
+  </div>
+  <div class="ts-footer-wordmark ts-wordmark-scale" aria-hidden="true">Omni-Rust</div>
+</footer>"""
 
 
 def build_pages_en() -> dict[str, dict]:
@@ -401,9 +497,8 @@ cargo install --locked cargo-mutants""",
                 '<span id="dst"></span><span id="silicon"></span><span id="trust"></span>'
                 '</div>'
                 '<header class="pg-hero">'
-                '<span class="hero-badge">Interactive Visual Workbench · 6 Live Labs · Static + Loopback</span>'
                 '<h1>Omni-Rust Visual Playground</h1>'
-                '<p class="hero-lead mb-0">Don\'t read claims — see them. Manipulate borrow loan graphs, expose AI-slop lints, pack struct bytes into 64B cache lines, time-travel a 500-seed distributed crash, race SoA against AoS at 83.01x, and break a signed W3C receipt with a single byte.</p>'
+                '<p class="pg-lead mb-0">Inspect borrow graphs, live AST lints, 64B struct layout, 500-seed DST crashes, multi-arch llvm-mca, and W3C receipts.</p>'
                 '</header>'
                 '<div id="pg-engine-bar" class="pg-engine-bar" aria-live="polite"></div>'
                 '<div id="pg-tablist" class="tablist pg-tablist" role="tablist" aria-label="Omni-Rust Visual Labs"></div>'

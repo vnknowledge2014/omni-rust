@@ -2,6 +2,27 @@
 
 All notable changes to **Omni-Rust** (`omni-rust`, `omni-rustup`, `omni-rustc`) are documented in this file.
 
+## [0.2.0] — 2026-12-30
+
+### Added
+- **6-Lab Interactive Visual Playground (`web/learn/playground.html`, `web/vi/learn/playground.html`):**
+  - Lab 1 **Borrow Loan Graph:** Aquascope-style `[R W O]` permissions, stack/heap SVG state diagrams, and idiom-cost ranking (`ScopeNarrowing` cost 10 vs `CloneFallback` cost 95) backed by live `omni-rustc borrow`.
+  - Lab 2 **AI-Slop X-Ray (`OR001`–`OR010`):** Live 10-LED rule grid and editor surfacing blocking calls, layering leaks, and unsafe escapes backed by live `omni-rust lint`.
+  - Lab 3 **Struct Byte-Ruler (`OR010`) & `ddmin` Compressor:** Interactive field reordering, live padding byte ruler, and 40-to-4-line `E0308` delta-debugging scrubber.
+  - Lab 4 **500-Seed DST Heatmap & Time-Travel Replay:** Nanosecond WAL crash scrubber, network partition topology, and bit-exact `BLAKE3` replay check backed by live `omni-rust dst`.
+  - Lab 5 **Silicon Twin & `83.01×` SoA Race:** Dual-arch `skylake` vs `apple-m3` `llvm-mca` comparator and live `0` vs `66,048` allocation arena race backed by live `omni-rust silicon spike`.
+  - Lab 6 **Trust, Differential Port Oracle & Cedar Wall:** 1-byte W3C VC v2.0 tamper lab, `rust-anything 5.1.1` mutant/clean oracle with instant live `port_branches` (`omni-rust port branches`, `~10–13 ms`), and `GAP v2.2.0` Cedar `HARD FORBID` (`-32003`) & `~600`-token MCP gauge.
+- **Taste-Skill v2.1.5 × Primer-Craft v3.1.0 Portal Redesign (`web/`, `DESIGN.md`):**
+  - Compact 9-section `DESIGN.md` (`2,225 chars`, `~557` tokens, `0` errors, `0` warnings via `primer check-design`).
+  - Editorial `type-only-statement` bilingual landing page (`Epilogue`, flat Grey/Mint/Orange colour fields, live editable intent prompt, proportional verification-stage bar, 4 real `1280×720` Playground screenshot slabs, 50/50 split statement, cycling 12-crate sentence, 8-axis `data-ui` router, responsive `G0`–`G7` gates table, `#a7ff9c` Explore band, cropped-wordmark footer).
+  - Dense dark `Data terminal` Playground shell (`Public Sans`, whisper `#26262a` borders, zero resting shadows/gradients/glass cards, system `ui-monospace` strictly for literal code).
+  - Hardened loopback-only `web/serve.py` local bridge (`127.0.0.1` bind, `Host`/`Origin` verification, per-session `X-Omni-Csrf`, JSON `Content-Type`, `32 KiB` body cap, `shell=False` allowlist).
+
+### Changed
+- Upgraded `.github/workflows/{ci,pages,release}.yml` with `node --check` JS validation, `python3 -m py_compile` Python checks, and `DESIGN.md` included in release artifacts (`16` release assets).
+- Eliminated `JetBrains Mono` external font fetch (`2` font families total, non-blocking Google Fonts preload) and tightened mobile topbar/table responsiveness.
+- Fixed Lab 6 Card A seal SVG right margin overflow and replaced hanging `Live Selftest` with instant `Run Live Branch Oracle`.
+
 ## [0.1.0] — 2026-12-30
 
 ### Added

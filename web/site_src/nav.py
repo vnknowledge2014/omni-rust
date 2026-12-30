@@ -23,8 +23,8 @@ PAGES: list[tuple[str, str, str, str, str, int, str, str]] = [
         "home",
         "index.html",
         "start",
-        "Omni-Rust — Agent-Native Rust & Rustup Ecosystem",
-        "Omni-Rust — Hệ sinh thái Rust & Rustup cho AI Agent",
+        "Omni-Rust",
+        "Omni-Rust",
         5,
         "4-ring agent-native Rust toolchain wrapper uniting CAL, Design-as-Lints, 500-seed DST, multi-arch llvm-mca, W3C VC v2.0 receipts, and GAP v2.2.0.",
         "Bộ siêu-toolchain Rust 4 vòng cho AI Agent: hợp nhất CAL, Design-as-Lints, DST 500 seed, llvm-mca đa kiến trúc, W3C VC v2.0 receipt và GAP v2.2.0.",
@@ -195,7 +195,7 @@ CHROME = {
         "read_suffix": "min read",
         "copy_label": "Copy",
         "copied_label": "Copied",
-        "footer_note": "Omni-Rust v0.1.0 · Apache-2.0 · Zero-unsafe control plane (13/13 roots) · Built for real rustup toolchains",
+        "footer_note": "Omni-Rust v0.2.0 · Apache-2.0 · Zero-unsafe control plane (13/13 roots) · Official rustup toolchains",
     },
     "vi": {
         "brand": "Omni-Rust",
@@ -219,7 +219,7 @@ CHROME = {
         "read_suffix": "phút đọc",
         "copy_label": "Sao chép",
         "copied_label": "Đã chép",
-        "footer_note": "Omni-Rust v0.1.0 · Apache-2.0 · Control plane không unsafe (13/13 root) · Bọc trực tiếp rustup chính chủ",
+        "footer_note": "Omni-Rust v0.2.0 · Apache-2.0 · Control plane không unsafe (13/13 root) · Bọc trực tiếp rustup chính chủ",
     },
 }
 

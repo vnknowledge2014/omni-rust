@@ -41,23 +41,35 @@ from site_src.render import esc, icon, inline_md  # noqa: E402
 CSP_CONTENT = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline'; "
-    "style-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "img-src 'self' data:; "
-    "font-src 'self'; "
+    "font-src 'self' https://fonts.gstatic.com; "
     "connect-src 'self'; "
     "base-uri 'self'; "
     "object-src 'none'"
 )
 
+GOOGLE_FONTS_URL = (
+    "https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;900"
+    "&family=Public+Sans:wght@400;500;600;700&display=swap"
+)
+GOOGLE_FONTS_LINK = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+    f'<link rel="preload" as="style" href="{GOOGLE_FONTS_URL}">'
+    f'<link href="{GOOGLE_FONTS_URL}" rel="stylesheet" media="print" onload="this.media=\'all\'">'
+    f'<noscript><link href="{GOOGLE_FONTS_URL}" rel="stylesheet"></noscript>'
+)
+
 FAVICON_URI = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-    "%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E"
+    "%3Crect width='32' height='32' fill='%23ff6831'/%3E"
     "%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' "
-    "font-weight='800' font-size='17' fill='%23ffffff'%3EO%3C/text%3E%3C/svg%3E"
+    "font-weight='800' font-size='17' fill='%23000000'%3EO%3C/text%3E%3C/svg%3E"
 )
 
 EXPECTED_PAGE_IDS = {
-    "home": {"router-calc", "router-presets", "router-output", "gates", "visual-labs"},
+    "home": {"ts-intent-input", "ts-intent-output", "router-calc", "router-presets", "router-output", "gates", "visual-labs"},
     "architecture": {"ring-explorer", "ring-chips", "ring-crates-grid"},
     "playground": {"pg-workbench", "pg-engine-bar", "pg-tablist", "pg-stage"},
     "primers": {"primer-stage-root"},
@@ -140,7 +152,10 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
         extra_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "wiki.js"))}"></script>'
 
     if slug == "home":
-        body_main = f'<main id="main" class="shell-home">{pdata["custom_html"]}</main>'
+        body_main = f'<main id="main" class="shell-landing">{pdata["custom_html"]}</main>'
+        topbar_html = ""
+        footer_html = ""
+        body_cls = ' class="page-home"'
     elif slug == "playground":
         b_home = link_to_page(slug, "home", lang)
         b_cur = link_to_page(slug, slug, lang)
@@ -151,6 +166,22 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
             "</ol></nav>"
         )
         body_main = f'<main id="main" class="shell-playground">{breadcrumbs}{pdata["custom_html"]}</main>'
+        body_cls = ' class="page-playground"'
+        topbar_html = f"""  <header class="topbar">
+    <button type="button" id="drawer-open" class="icon-btn menu-btn" aria-label="{esc(c["menu_open"])}" aria-expanded="false" aria-controls="mobile-drawer">{icon("menu")}</button>
+    <a class="brand" href="{esc(link_to_page(slug, 'home', lang))}">{icon("crest")}<span>{esc(c["brand"])}</span></a>
+    <nav class="top-links" aria-label="Primary">{"".join(top_links_html)}</nav>
+    <div class="topbar-actions">
+      <button type="button" id="search-open" class="icon-btn search-trigger" aria-label="{esc(c["search_short"])}: {esc(c["search_label"])}">{icon("search")}<span class="search-trigger-label">{esc(c["search_short"])}</span></button>
+      <a class="icon-btn design-link" href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}" aria-label="DESIGN specification"><span>DESIGN</span></a>
+      <a class="icon-btn" href="{esc(mirror_href)}" aria-label="{esc(c["lang_switch"])}: {esc(c["lang_aria"])}"><span>{esc(c["lang_switch"])}</span></a>
+      <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="{esc(c["theme_to_dark"])}"><span class="icon-sun">{icon("sun")}</span><span class="icon-moon">{icon("moon")}</span></button>
+    </div>
+  </header>"""
+        footer_html = f"""  <footer class="site-footer">
+    <span>{esc(c["footer_note"])}</span>
+    <span><a href="{esc(REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{esc(link_to_asset(slug, lang, 'llms.txt'))}">llms.txt</a> · <a href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}">DESIGN.md</a></span>
+  </footer>"""
     else:
         b_home = link_to_page(slug, "home", lang)
         b_sec = link_to_page(slug, first_slug_in_section(sec_id), lang)
@@ -198,8 +229,24 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
             f'<aside class="toc-rail" aria-label="{esc(c["toc_title"])}">{toc_html}</aside>'
             "</div>"
         )
+        body_cls = ' class="page-docs"'
+        topbar_html = f"""  <header class="topbar">
+    <button type="button" id="drawer-open" class="icon-btn menu-btn" aria-label="{esc(c["menu_open"])}" aria-expanded="false" aria-controls="mobile-drawer">{icon("menu")}</button>
+    <a class="brand" href="{esc(link_to_page(slug, 'home', lang))}">{icon("crest")}<span>{esc(c["brand"])}</span></a>
+    <nav class="top-links" aria-label="Primary">{"".join(top_links_html)}</nav>
+    <div class="topbar-actions">
+      <button type="button" id="search-open" class="icon-btn search-trigger" aria-label="{esc(c["search_short"])}: {esc(c["search_label"])}">{icon("search")}<span class="search-trigger-label">{esc(c["search_short"])}</span></button>
+      <a class="icon-btn design-link" href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}" aria-label="DESIGN specification"><span>DESIGN</span></a>
+      <a class="icon-btn" href="{esc(mirror_href)}" aria-label="{esc(c["lang_switch"])}: {esc(c["lang_aria"])}"><span>{esc(c["lang_switch"])}</span></a>
+      <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="{esc(c["theme_to_dark"])}"><span class="icon-sun">{icon("sun")}</span><span class="icon-moon">{icon("moon")}</span></button>
+    </div>
+  </header>"""
+        footer_html = f"""  <footer class="site-footer">
+    <span>{esc(c["footer_note"])}</span>
+    <span><a href="{esc(REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{esc(link_to_asset(slug, lang, 'llms.txt'))}">llms.txt</a> · <a href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}">DESIGN.md</a></span>
+  </footer>"""
 
-    page_title = title if slug == "home" else f"{title} — Omni-Rust"
+    page_title = title if slug == "home" else f"{title} | Omni-Rust"
     return f"""<!doctype html>
 <html lang="{esc(lang)}">
 <head>
@@ -212,22 +259,13 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
   <link rel="icon" href="{FAVICON_URI}">
   <link rel="alternate" hreflang="en" href="{esc(en_alt)}">
   <link rel="alternate" hreflang="vi" href="{esc(vi_alt)}">
+  {GOOGLE_FONTS_LINK}
   <link rel="stylesheet" href="{esc(link_to_asset(slug, lang, 'styles.css'))}">
   <title>{esc(page_title)}</title>
 </head>
-<body data-root-prefix="{esc(root_prefix)}">
+<body data-root-prefix="{esc(root_prefix)}"{body_cls}>
   <a class="skip-link" href="#main">{esc(c["skip"])}</a>
-  <header class="topbar">
-    <button type="button" id="drawer-open" class="icon-btn menu-btn" aria-label="{esc(c["menu_open"])}" aria-expanded="false" aria-controls="mobile-drawer">{icon("menu")}</button>
-    <a class="brand" href="{esc(link_to_page(slug, 'home', lang))}">{icon("crest")}<span>{esc(c["brand"])}</span><span class="brand-tag">v0.1.0</span></a>
-    <nav class="top-links" aria-label="Primary">{"".join(top_links_html)}</nav>
-    <div class="topbar-actions">
-      <button type="button" id="search-open" class="icon-btn search-trigger" aria-label="{esc(c["search_label"])}">{icon("search")}<span class="search-trigger-label">{esc(c["search_short"])}</span><kbd class="kbd">/</kbd></button>
-      <a class="icon-btn design-link" href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}" aria-label="DESIGN.md"><span>DESIGN</span></a>
-      <a class="icon-btn" href="{esc(mirror_href)}" aria-label="{esc(c["lang_aria"])}"><span>{esc(c["lang_switch"])}</span></a>
-      <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="{esc(c["theme_to_dark"])}"><span class="icon-sun">{icon("sun")}</span><span class="icon-moon">{icon("moon")}</span></button>
-    </div>
-  </header>
+{topbar_html}
   <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation drawer">
     <div class="Drawer-scroller">
       <nav class="Drawer-sheet">
@@ -245,10 +283,7 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
     <div id="search-results" class="search-results"></div>
   </dialog>
   {body_main}
-  <footer class="site-footer">
-    <span>{esc(c["footer_note"])}</span>
-    <span><a href="{esc(REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{esc(link_to_asset(slug, lang, 'llms.txt'))}">llms.txt</a> · <a href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}">DESIGN.md</a></span>
-  </footer>
+{footer_html}
   <script defer src="{esc(search_idx_asset)}"></script>
   <script defer src="{esc(link_to_asset(slug, lang, 'app.js'))}"></script>
   {extra_scripts}
@@ -529,6 +564,10 @@ def validate_site() -> list[str]:
         "robots.txt",
         "sitemap.xml",
         "DESIGN.md",
+        "assets/lab-borrow.png",
+        "assets/lab-xray.png",
+        "assets/lab-dst.png",
+        "assets/lab-silicon.png",
         "playground-data.js",
         "playground.js",
         "primers.js",

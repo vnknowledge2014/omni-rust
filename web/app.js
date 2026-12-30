@@ -1,4 +1,4 @@
-/* Omni-Rust Portal — Zero-Dependency CSP-Safe Client Interactivity
+/* Omni-Rust Portal: Zero-Dependency CSP-Safe Client Interactivity
  * Implements Modern Web Guidance patterns:
  *  - Two-state system/override dark-mode toggle (<meta name="color-scheme">)
  *  - Modal <dialog> scroll-snap mobile drawer with IntersectionObserver + fallbacks
@@ -358,10 +358,10 @@
       if (v.rep === "schema") primary.push("#[derive] / build.rs");
       else primary.push("Generics + Traits");
       if (v.own === "cyclic" && v.hot === "hot") {
-        warns.push(lang === "vi" ? "Chặn xung khắc #1: Không dùng Rc<RefCell>/Arc<Mutex> trong hot path — dùng Arena/SoA." : "Anti-Synergy #1 blocked: avoid Rc<RefCell>/Arc<Mutex> on hot paths; use Arena/SoA.");
+        warns.push(lang === "vi" ? "Chặn xung khắc #1: Không dùng Rc<RefCell>/Arc<Mutex> trong hot path. Dùng Arena/SoA." : "Anti-pattern #1 blocked: avoid Rc<RefCell>/Arc<Mutex> on hot paths; use Arena/SoA.");
       }
       if (v.exec === "io" && v.hot === "hot") {
-        warns.push(lang === "vi" ? "Chặn xung khắc #2: Tách CPU nặng khỏi Tokio executor bằng spawn_blocking hoặc rayon." : "Anti-Synergy #2 guarded: isolate heavy CPU from Tokio via spawn_blocking or rayon.");
+        warns.push(lang === "vi" ? "Chặn xung khắc #2: Tách CPU nặng khỏi Tokio executor bằng spawn_blocking hoặc rayon." : "Anti-pattern #2 guarded: isolate heavy CPU from Tokio via spawn_blocking or rayon.");
       }
       const tier = v.trust === "untrusted" && (v.exec === "io" || v.exec === "rt")
         ? "L2-L3 (DST + Miri/Kani)"
@@ -402,7 +402,7 @@
     const crates = [
       { ring: "0", name: "omni-rust-core", role_en: "Canonical v1 schemas, HardwareProfile, 19-entry version catalog, W3C VC v2.0 Ed25519+BLAKE3 receipts.", role_vi: "Schema v1 chuẩn, HardwareProfile, catalog 19 tính năng Rust, receipt W3C VC v2.0." },
       { ring: "1", name: "omni-rust-ports", role_en: "Clock/Fs/Process/Rng capability traits and scrubbed direct-argv OS adapters.", role_vi: "Capability traits Clock/Fs/Process/Rng và OS adapter gọi argv trực tiếp." },
-      { ring: "2", name: "omni-rust-architect", role_en: "8-axis router, 5 synergy chains, 10 playbooks, and OR001-OR010 syn AST linter.", role_vi: "Router 8 trục, 5 chuỗi vàng, 10 playbook và lint AST OR001-OR010." },
+      { ring: "2", name: "omni-rust-architect", role_en: "8-axis router, 5 proven chains, 10 playbooks, and OR001-OR010 syn AST linter.", role_vi: "Router 8 trục, 5 chuỗi vàng, 10 playbook và lint AST OR001-OR010." },
       { ring: "2", name: "omni-rust-borrow", role_en: "rustc JSON borrow loan-graph parser, structural repair ranker, and MIR summary parser.", role_vi: "Phân tích đồ thị borrow JSON, xếp hạng sửa cấu trúc và parser MIR." },
       { ring: "2", name: "omni-rust-dst", role_en: "Seeded SimClock, SimNet, SimFs crash/torn-write simulation & reference WAL store.", role_vi: "Mô phỏng tất định SimClock/SimNet/SimFs crash & WAL chuẩn." },
       { ring: "Q", name: "omni-rust-alloc-gate", role_en: "Isolated test-only CountingAllocator GlobalAlloc (only crate permitted unsafe).", role_vi: "Vùng cách ly duy nhất chứa unsafe: CountingAllocator đo cấp phát heap." },
@@ -430,5 +430,121 @@
       });
     });
     drawRings("all");
+  }
+
+  // 8. Taste-Skill Landing: Headline you can type, cycling crate proof, & scroll reveal
+  const intentInput = document.getElementById("ts-intent-input");
+  const intentOut = document.getElementById("ts-intent-output");
+  if (intentInput && intentOut) {
+    const intents = [
+      {
+        match: /e0502|e0382|e0499|borrow|clone/i,
+        tag_en: "BorrowLoanGraph · 14 ms",
+        tag_vi: "BorrowLoanGraph · 14 ms",
+        ans_en: "ScopeNarrowing ranked #1 (cost 10, zero heap copy). CloneFallback penalized at cost 95.",
+        ans_vi: "ScopeNarrowing xếp #1 (cost 10, 0 sao chép heap). CloneFallback bị phạt ở cost 95.",
+        cmd: "omni-rustc borrow diag.json --json",
+        href: "learn/playground.html#borrow",
+      },
+      {
+        match: /async|block|fs|or001|tokio|lint/i,
+        tag_en: "OR001-OR010 X-Ray · 14 ms",
+        tag_vi: "X-Ray OR001-OR010 · 14 ms",
+        ans_en: "OR001 blocks std::fs inside async fn. Replace with tokio::fs or spawn_blocking before merge.",
+        ans_vi: "OR001 chặn std::fs trong async fn. Đổi sang tokio::fs hoặc spawn_blocking trước khi merge.",
+        cmd: "omni-rust lint . --json",
+        href: "learn/playground.html#xray",
+      },
+      {
+        match: /cache|pad|struct|64|layout|or010|ddmin/i,
+        tag_en: "64B Byte-Ruler · OR010",
+        tag_vi: "Thước byte 64B · OR010",
+        ans_en: "BadLayout drops from 32 B (14 B dead padding) to 24 B when fields sort largest-to-smallest.",
+        ans_vi: "BadLayout giảm từ 32 B (14 B padding chết) xuống 24 B khi xếp trường từ lớn xuống nhỏ.",
+        cmd: "omni-rustc layout src/lib.rs --json",
+        href: "learn/playground.html#layout",
+      },
+      {
+        match: /dst|crash|seed|wal|replay|fsync|500/i,
+        tag_en: "500-Seed DST · 26 ms",
+        tag_vi: "DST 500 seed · 26 ms",
+        ans_en: "Caught skip_fsync in 477/500 seeds (first seed 1) with bit-exact BLAKE3 replay.",
+        ans_vi: "Bắt lỗi skip_fsync ở 477/500 seed (seed đầu 1) với replay BLAKE3 khớp bit-exact.",
+        cmd: "omni-rust dst --seeds 500 --buggy --json",
+        href: "learn/playground.html#dst",
+      },
+      {
+        match: /simd|mca|silicon|soa|aos|speed|83/i,
+        tag_en: "Silicon Twin · 1.4 s",
+        tag_vi: "Silicon Twin · 1.4 s",
+        ans_en: "zero_alloc_soa_static ran at 220 ns p50 (0 allocs) vs 18,263 ns (66,048 allocs), 83.01x faster.",
+        ans_vi: "zero_alloc_soa_static đạt 220 ns p50 (0 alloc) so với 18,263 ns (66,048 alloc), nhanh hơn 83.01x.",
+        cmd: "omni-rust silicon spike --json",
+        href: "learn/playground.html#silicon",
+      },
+      {
+        match: /vc|receipt|tamper|cedar|submit|policy|gap|mcp/i,
+        tag_en: "W3C VC & Cedar · 13 ms",
+        tag_vi: "W3C VC & Cedar · 13 ms",
+        ans_en: "1-byte edit breaks Ed25519 + BLAKE3 offline (exit 3). Automated upstream submit stays forbidden.",
+        ans_vi: "Sửa 1 byte làm vỡ Ed25519 + BLAKE3 offline (exit 3). Tự động submit upstream bị khóa cứng.",
+        cmd: "omni-rust receipt verify self-receipt.vc.json",
+        href: "learn/playground.html#trust",
+      },
+    ];
+    function updateIntent(val) {
+      const hit = intents.find((it) => it.match.test(val)) || intents[0];
+      intentOut.innerHTML =
+        `<div class="ts-io-head"><strong>${esc(lang === "vi" ? hit.tag_vi : hit.tag_en)}</strong>` +
+        `<a href="${esc(hit.href)}">${lang === "vi" ? "Mở lab" : "Open lab"}</a></div>` +
+        `<p>${esc(lang === "vi" ? hit.ans_vi : hit.ans_en)}</p>` +
+        `<pre class="ts-io-cmd"><code>$ ${esc(hit.cmd)}</code></pre>`;
+    }
+    intentInput.addEventListener("input", () => updateIntent(intentInput.value));
+    document.querySelectorAll(".ts-ex-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        intentInput.value = btn.dataset.intent || "";
+        updateIntent(intentInput.value);
+      });
+    });
+    updateIntent(intentInput.value);
+  }
+
+  const crateSentence = document.getElementById("ts-proof-crates");
+  if (crateSentence && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const items = Array.from(crateSentence.querySelectorAll(".ts-crate-item"));
+    let idx = 0;
+    setInterval(() => {
+      items[idx]?.classList.remove("is-lit");
+      idx = (idx + 1) % items.length;
+      items[idx]?.classList.add("is-lit");
+    }, 2000);
+  }
+
+  // Choreographed entrance layer (transform & opacity only, prefers-reduced-motion safe)
+  const reveals = Array.from(document.querySelectorAll(".ts-reveal"));
+  if (reveals.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    reveals.forEach((el, i) => {
+      el.style.setProperty("--ts-delay", `${(i % 4) * 65}ms`);
+    });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-in");
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+      reveals.forEach((el) => {
+        el.classList.add("ts-will-reveal");
+        io.observe(el);
+      });
+    } else {
+      reveals.forEach((el) => el.classList.add("is-in"));
+    }
   }
 })();

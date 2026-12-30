@@ -3,7 +3,7 @@
 > Agent-native Rust & rustup ecosystem wrapping official rustup/rustc/rust-analyzer with a 4-ring zero-unsafe control plane, CAL 3-ring compiler integration, 8-axis paradigm/DSA router, OR001-OR010 Design-as-Lints, 500-seed DST, multi-arch llvm-mca Silicon Twin, W3C VC v2.0 receipts, and GAP v2.2.0 NGC/MCP integration.
 
 ## Documentation (EN)
-- [Omni-Rust — Agent-Native Rust & Rustup Ecosystem](https://vnknowledge2014.github.io/omni-rust/index.html): 4-ring agent-native Rust toolchain wrapper uniting CAL, Design-as-Lints, 500-seed DST, multi-arch llvm-mca, W3C VC v2.0 receipts, and GAP v2.2.0.
+- [Omni-Rust](https://vnknowledge2014.github.io/omni-rust/index.html): 4-ring agent-native Rust toolchain wrapper uniting CAL, Design-as-Lints, 500-seed DST, multi-arch llvm-mca, W3C VC v2.0 receipts, and GAP v2.2.0.
 - [Install & Quickstart](https://vnknowledge2014.github.io/omni-rust/getting-started/install.html): Install omni-rust, omni-rustup, and omni-rustc, fix PATH shadowing, unlock optional Miri/Kani, and wire GAP or MCP.
 - [4-Ring Concentric Architecture](https://vnknowledge2014.github.io/omni-rust/getting-started/architecture.html): How 12 crates isolate pure schemas, capability ports, domain engines, adapters, and unsafe quarantine.
 - [CAL 3-Ring, Borrow Repair & Live LSP](https://vnknowledge2014.github.io/omni-rust/concepts/compiler-cal.html): Graceful Ring 3->2->1 degradation, structured BorrowLoanGraph repairs, warm rust-analyzer typed holes, speculative overlays, MIR, layout, and impact.
@@ -18,7 +18,7 @@
 - [CLI Reference & Reproducible Audit](https://vnknowledge2014.github.io/omni-rust/reference/cli-and-audit.html): Complete command reference for omni-rust, omni-rustup, omni-rustc, gap.toml, Cedar policies, and run_full_audit.sh.
 
 ## Tài liệu (VI)
-- [Omni-Rust — Hệ sinh thái Rust & Rustup cho AI Agent](https://vnknowledge2014.github.io/omni-rust/vi/index.html): Bộ siêu-toolchain Rust 4 vòng cho AI Agent: hợp nhất CAL, Design-as-Lints, DST 500 seed, llvm-mca đa kiến trúc, W3C VC v2.0 receipt và GAP v2.2.0.
+- [Omni-Rust](https://vnknowledge2014.github.io/omni-rust/vi/index.html): Bộ siêu-toolchain Rust 4 vòng cho AI Agent: hợp nhất CAL, Design-as-Lints, DST 500 seed, llvm-mca đa kiến trúc, W3C VC v2.0 receipt và GAP v2.2.0.
 - [Cài đặt & Bắt đầu nhanh](https://vnknowledge2014.github.io/omni-rust/vi/getting-started/install.html): Cài omni-rust, omni-rustup, omni-rustc, khắc phục PATH shadowing, mở khóa tùy chọn Miri/Kani và nối GAP hoặc MCP.
 - [Kiến trúc 4 Vòng Đồng tâm](https://vnknowledge2014.github.io/omni-rust/vi/getting-started/architecture.html): Cách 12 crate tách biệt schema thuần, capability ports, động cơ miền, adapter và vùng cách ly unsafe.
 - [CAL 3 Vòng, Sửa Borrow & Live LSP](https://vnknowledge2014.github.io/omni-rust/vi/concepts/compiler-cal.html): Hạ cấp êm Ring 3->2->1, BorrowLoanGraph ưu tiên sửa cấu trúc không .clone(), typed hole rust-analyzer, speculative overlay, MIR, layout và impact.
