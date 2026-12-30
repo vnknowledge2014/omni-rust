@@ -56,30 +56,42 @@
   let activePrimer = 0;
   let activeNode = 0;
 
-  function render() {
+  function render(focusNodeIdx = null) {
     const p = primers[activePrimer];
     const n = p.nodes[activeNode];
+    const copyLbl = lang === "vi" ? "Sao chép" : "Copy";
+    const prevLbl = lang === "vi" ? "Bước trước" : "Prev";
+    const nextLbl = lang === "vi" ? "Bước tiếp" : "Next";
     const buttons = primers
       .map((item, idx) => `<button type="button" class="step-btn ${idx === activePrimer ? "is-active" : ""}" data-primer="${idx}">${esc(lang === "vi" ? item.title_vi : item.title_en)}</button>`)
       .join("");
+    const defs =
+      `<defs><marker id="pr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">` +
+      `<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/></marker></defs>`;
     const svgNodes = p.nodes
       .map((nd, idx) => {
         const x = 18 + idx * 208;
         const selected = idx === activeNode ? " is-selected" : "";
-        return `<g class="primer-node${selected}" data-node="${idx}" tabindex="0" role="button" aria-label="${esc(nd.label)}">` +
+        return `<g class="primer-node${selected}" data-node="${idx}" tabindex="0" role="button" aria-pressed="${idx === activeNode}" aria-label="${esc(nd.label)}">` +
           `<rect x="${x}" y="28" width="184" height="84" rx="8" fill="${idx === activeNode ? "var(--accent-soft)" : "var(--surface-alt)"}" stroke="${idx === activeNode ? "var(--accent)" : "var(--border)"}" stroke-width="${idx === activeNode ? 2.5 : 1.5}"/>` +
           `<text x="${x + 92}" y="64" text-anchor="middle" fill="${idx === activeNode ? "var(--accent)" : "var(--text)"}" font-size="13" font-weight="700">${esc(nd.label)}</text>` +
           `<text x="${x + 92}" y="88" text-anchor="middle" fill="var(--muted)" font-size="11">${esc(nd.sub)}</text></g>`;
       })
       .join("");
     const arrows = [0, 1, 2]
-      .map((i) => `<line x1="${202 + i * 208}" y1="70" x2="${226 + i * 208}" y2="70" stroke="var(--accent)" stroke-width="2"/>`)
+      .map((i) => `<line x1="${202 + i * 208}" y1="70" x2="${224 + i * 208}" y2="70" stroke="var(--accent)" stroke-width="2" marker-end="url(#pr-arr)"/>`)
       .join("");
 
     root.innerHTML =
       `<div class="chip-row">${buttons}</div>` +
-      `<div class="diagram-scroll"><svg viewBox="0 0 848 140" width="848" height="140" role="img" aria-label="${esc(lang === "vi" ? p.title_vi : p.title_en)}" font-family="Geist, system-ui, sans-serif"><title>${esc(p.title_en)}</title>${arrows}${svgNodes}</svg></div>` +
-      `<div class="code-wrap mb-0"><div class="code-head"><span>${esc(lang === "vi" ? "Inspector bằng chứng thật" : "Real Evidence Payload Inspector")} · ${esc(n.label)}</span></div><pre><code>${esc(n.payload)}</code></pre></div>`;
+      `<div class="primer-controls">` +
+      `<span class="badge badge-acc">${activeNode + 1} / ${p.nodes.length} · ${esc(n.label)}</span>` +
+      `<div class="primer-step-nav">` +
+      `<button type="button" class="btn" data-step="-1"${activeNode === 0 ? " disabled" : ""}>${esc(prevLbl)}</button>` +
+      `<button type="button" class="btn" data-step="1"${activeNode === p.nodes.length - 1 ? " disabled" : ""}>${esc(nextLbl)}</button>` +
+      `</div></div>` +
+      `<div class="diagram-scroll"><svg viewBox="0 0 848 140" width="848" height="140" role="img" aria-label="${esc(lang === "vi" ? p.title_vi : p.title_en)}" font-family="Geist, system-ui, sans-serif"><title>${esc(p.title_en)}</title>${defs}${arrows}${svgNodes}</svg></div>` +
+      `<div class="code-wrap mb-0"><div class="code-head"><span>${esc(lang === "vi" ? "Inspector bằng chứng thật" : "Real Evidence Payload Inspector")} · ${esc(n.label)}</span><button type="button" class="copy-btn" data-copy>${esc(copyLbl)}</button></div><pre><code>${esc(n.payload)}</code></pre></div>`;
 
     root.querySelectorAll("[data-primer]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -88,19 +100,40 @@
         render();
       })
     );
+    root.querySelectorAll("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const next = Math.max(0, Math.min(p.nodes.length - 1, activeNode + Number(b.dataset.step)));
+        if (next !== activeNode) {
+          activeNode = next;
+          render();
+        }
+      })
+    );
     root.querySelectorAll("[data-node]").forEach((g) => {
-      const pick = () => {
-        activeNode = Number(g.dataset.node);
+      const idx = Number(g.dataset.node);
+      g.addEventListener("click", () => {
+        activeNode = idx;
         render();
-      };
-      g.addEventListener("click", pick);
+      });
       g.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
-          pick();
+          activeNode = idx;
+          render(activeNode);
+        } else if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          activeNode = (idx + 1) % p.nodes.length;
+          render(activeNode);
+        } else if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          activeNode = (idx - 1 + p.nodes.length) % p.nodes.length;
+          render(activeNode);
         }
       });
     });
+    if (focusNodeIdx !== null) {
+      root.querySelector(`[data-node="${focusNodeIdx}"]`)?.focus();
+    }
   }
   render();
 })();

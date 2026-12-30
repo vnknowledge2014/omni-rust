@@ -34,8 +34,7 @@ def _home_hero_vi() -> str:
       <span class="console-dots"><span></span><span></span><span></span></span>
       <span>omni-rust · G0-G7 đã kiểm chứng</span>
     </div>
-    <div class="console-body">
-<span class="console-dim">$ omni-rustup doctor --json</span>
+    <div class="console-body"><span class="console-dim">$ omni-rustup doctor --json</span>
 <span class="console-acc">shadowing:</span> true (Homebrew 1.100.1 &gt; rustup 1.100.0)
 <span class="console-ok">resolved:</span> ~/.rustup/toolchains/1.98.1 &amp; stable
 <span class="console-ok">llvm:</span>     /usr/local/opt/llvm/bin/llvm-mca (9 tools)
@@ -48,8 +47,7 @@ def _home_hero_vi() -> str:
 <span class="console-ok">zero_alloc_soa_static:</span>      0 allocs · p50    220 ns (83.01x)
 
 <span class="console-dim">$ omni-rust receipt verify self-receipt.vc.json</span>
-<span class="console-ok">valid:</span> true · urn:omni-rust:receipt:9024799b6d8fac07
-    </div>
+<span class="console-ok">valid:</span> true · urn:omni-rust:receipt:9024799b6d8fac07</div>
   </div>
 </section>"""
 
@@ -59,7 +57,7 @@ def _home_bento_and_router_vi() -> str:
   <article class="bento-card span-8">
     <span class="bento-eyebrow">{icon("layers")} Tại sao bọc Rust thay vì fork?</span>
     <h2>Giữ nguyên crates.io, LLVM đa kiến trúc và tri thức LLM</h2>
-    <p>Các ngôn ngữ thử nghiệm mới cho agent phải đánh đổi hệ sinh thái và độ tin cậy bảo mật. Omni-Rust giữ nguyên <code>rustup</code> và <code>rustc</code> chính chủ bên dưới, cấp JSON chuẩn có phiên bản (<code>v1.0.0</code>) qua 3 vòng hạ cấp êm (<code>Ring 3 -&gt; Ring 2 rustc_public -&gt; Ring 1 Stable</code>).</p>
+    <p>Các ngôn ngữ thử nghiệm mới cho agent phải đánh đổi hệ sinh thái và độ tin cậy bảo mật. Omni-Rust giữ nguyên <code>rustup</code> và <code>rustc</code> chính chủ bên dưới, cấp JSON chuẩn có phiên bản (<code>v1.0.0</code>) qua 3 vòng hạ cấp êm (<code>Ring 3 → Ring 2 rustc_public → Ring 1 Stable</code>).</p>
     {svg_mental_model("vi")}
   </article>
   <article class="bento-card span-4">
@@ -67,31 +65,34 @@ def _home_bento_and_router_vi() -> str:
     <h2>Kiểm toán được bằng máy</h2>
     <p>13/13 crate root ở control plane bắt buộc <code>#![forbid(unsafe_code)]</code>. Chỉ <code>omni-rust-alloc-gate</code> cô lập bộ đếm <code>GlobalAlloc</code> cho test.</p>
     <p><strong>Chính sách AI Rust tháng 8/2026:</strong> <code>AUTO_SUBMIT_FORBIDDEN = true</code> ở code, CLI (exit <code>3</code>), NGC (<code>-32003</code>) và 11 Cedar policy.</p>
-    <p><a href="concepts/gap-and-upstream.html">Xem cơ chế quản trị</a></p>
-    <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0;">
+    <p><a class="bento-cta" href="concepts/gap-and-upstream.html">Xem cơ chế quản trị &rarr;</a></p>
+    <hr class="bento-section-split">
     <span class="bento-eyebrow">{icon("cpu")} Silicon Twin đa kiến trúc</span>
-    <p>Đo trực tiếp assembly từ <code>rustup</code> trên cả <code>x86_64 skylake</code> (<code>IPC 2.17</code>, SIMD <code>4/9</code>) lẫn cross-arch <code>aarch64 apple-m3</code> (<code>IPC 1.31</code>, SIMD <code>7/8</code>) bằng LLVM 23.1.8 <code>llvm-mca</code>.</p>
-    <p class="mb-0"><a href="concepts/verification-and-silicon.html">Xem số đo phần cứng</a></p>
+    <p>Đo trực tiếp assembly từ <code>rustup</code> trên cả <code>x86_64 skylake</code> (IPC 2.17, SIMD 4/9) lẫn cross-arch <code>aarch64 apple-m3</code> (IPC 1.31, SIMD 7/8) bằng LLVM 23.1.8 <code>llvm-mca</code>.</p>
+    <p class="mb-0"><a class="bento-cta" href="concepts/verification-and-silicon.html">Xem số đo phần cứng &rarr;</a></p>
   </article>
   <article class="bento-card span-12" id="router-calc">
     <span class="bento-eyebrow">{icon("bolt")} Bộ định tuyến 8 trục tương tác {toggletip("tip-router-vi", "Router 8 trục là gì?", "Đánh giá module theo 8 trục kỹ thuật trước khi viết code để chọn đúng tổ hợp FP/OOP/DOD/Meta và chặn các cặp xung khắc nguy hiểm.")}</span>
     <h2>Chọn Paradigm &amp; DSA Sát phần cứng trước khi viết dòng code đầu tiên</h2>
-    <div class="chip-row" id="router-presets">
-      <button type="button" class="chip is-active" data-preset="performance">Hiệu năng</button>
-      <button type="button" class="chip" data-preset="security">Bảo mật</button>
-      <button type="button" class="chip" data-preset="distributed">Phân tán</button>
-      <button type="button" class="chip" data-preset="legacy-migration">Di trú Legacy</button>
-      <button type="button" class="chip" data-preset="mega-repo">Mega-Repo</button>
+    <div class="router-preset-bar">
+      <div class="chip-row mb-0 mt-0" id="router-presets">
+        <button type="button" class="chip is-active" data-preset="performance">Hiệu năng</button>
+        <button type="button" class="chip" data-preset="security">Bảo mật</button>
+        <button type="button" class="chip" data-preset="distributed">Phân tán</button>
+        <button type="button" class="chip" data-preset="legacy-migration">Di trú Legacy</button>
+        <button type="button" class="chip" data-preset="mega-repo">Mega-Repo</button>
+      </div>
+      <span id="router-mode-badge" class="badge badge-acc">Mẫu: Hiệu năng</span>
     </div>
     <div class="router-grid" id="router-controls">
-      <div class="router-field"><label for="ax-ext">1. Chiều mở rộng</label><select id="ax-ext"><option value="fixed">Tập biến thể cố định, nhiều phép toán</option><option value="open">Kiểu mở, phép toán cố định</option></select></div>
-      <div class="router-field"><label for="ax-own">2. Đồ thị sở hữu</label><select id="ax-own"><option value="tree">Cây / DAG</option><option value="cyclic">Đồ thị vòng tròn / chia sẻ</option></select></div>
-      <div class="router-field"><label for="ax-hot">3. Nhiệt độ đường chạy</label><select id="ax-hot"><option value="hot">Hot path</option><option value="cold">Cold path</option></select></div>
-      <div class="router-field"><label for="ax-share">4. Kiểu chia sẻ</label><select id="ax-share"><option value="pure">Biến đổi thuần</option><option value="read">Đọc nhiều ghi ít</option><option value="multi">Nhiều luồng ghi</option></select></div>
-      <div class="router-field"><label for="ax-trust">5. Biên tin cậy</label><select id="ax-trust"><option value="untrusted">Dữ liệu ngoài chưa xác thực</option><option value="internal">Lõi nội bộ đã xác thực</option></select></div>
-      <div class="router-field"><label for="ax-exec">6. Chế độ thực thi</label><select id="ax-exec"><option value="cpu">CPU-bound</option><option value="io">I/O-bound</option><option value="rt">Hard real-time</option></select></div>
-      <div class="router-field"><label for="ax-life">7. Vòng đời</label><select id="ax-life"><option value="compile">Thứ tự biết lúc compile</option><option value="runtime">Sự kiện giao thức runtime</option></select></div>
-      <div class="router-field"><label for="ax-rep">8. Chi phí lặp</label><select id="ax-rep"><option value="behavior">Trừu tượng hành vi</option><option value="schema">Lặp cú pháp / schema</option></select></div>
+      <div class="router-field"><label for="ax-ext"><span class="router-axis-num">01</span> Chiều mở rộng</label><select class="router-select" id="ax-ext" name="ax-ext"><option value="fixed" selected>Tập biến thể cố định, nhiều phép toán</option><option value="open">Kiểu mở, phép toán cố định</option></select></div>
+      <div class="router-field"><label for="ax-own"><span class="router-axis-num">02</span> Đồ thị sở hữu</label><select class="router-select" id="ax-own" name="ax-own"><option value="tree">Cây / DAG</option><option value="cyclic" selected>Đồ thị vòng tròn / chia sẻ</option></select></div>
+      <div class="router-field"><label for="ax-hot"><span class="router-axis-num">03</span> Nhiệt độ đường chạy</label><select class="router-select" id="ax-hot" name="ax-hot"><option value="hot" selected>Hot path</option><option value="cold">Cold path</option></select></div>
+      <div class="router-field"><label for="ax-share"><span class="router-axis-num">04</span> Kiểu chia sẻ</label><select class="router-select" id="ax-share" name="ax-share"><option value="pure" selected>Biến đổi thuần</option><option value="read">Đọc nhiều ghi ít</option><option value="multi">Nhiều luồng ghi</option></select></div>
+      <div class="router-field"><label for="ax-trust"><span class="router-axis-num">05</span> Biên tin cậy</label><select class="router-select" id="ax-trust" name="ax-trust"><option value="untrusted">Dữ liệu ngoài chưa xác thực</option><option value="internal" selected>Lõi nội bộ đã xác thực</option></select></div>
+      <div class="router-field"><label for="ax-exec"><span class="router-axis-num">06</span> Chế độ thực thi</label><select class="router-select" id="ax-exec" name="ax-exec"><option value="cpu" selected>CPU-bound</option><option value="io">I/O-bound</option><option value="rt">Hard real-time</option></select></div>
+      <div class="router-field"><label for="ax-life"><span class="router-axis-num">07</span> Vòng đời</label><select class="router-select" id="ax-life" name="ax-life"><option value="compile" selected>Thứ tự biết lúc compile</option><option value="runtime">Sự kiện giao thức runtime</option></select></div>
+      <div class="router-field"><label for="ax-rep"><span class="router-axis-num">08</span> Chi phí lặp</label><select class="router-select" id="ax-rep" name="ax-rep"><option value="behavior" selected>Trừu tượng hành vi</option><option value="schema">Lặp cú pháp / schema</option></select></div>
     </div>
     <div class="router-output" id="router-output" aria-live="polite"></div>
   </article>
@@ -101,15 +102,16 @@ def _home_bento_and_router_vi() -> str:
   {data_table(
       ["Gate", "Giả thuyết", "Trạng thái", "Số liệu đo thực tế"],
       [
-          ["G0", "Toàn vẹn workspace", "PASS", "`clippy -D warnings`: 0 cảnh báo code & manifest · `90/91` full + `88/88` fast (`gap 2.` đã sửa) · `forbid(unsafe)`: 13/13 root"],
-          ["G1 / H1", "Cách ly toolchain", "PASS", "Bắt sống PATH shadowing · `1.98.1`/`stable` chuẩn rustup · 9 tool LLVM · `ddmin` `E0308`: `40 -> 4` dòng"],
+          ["G0", "Toàn vẹn workspace", "PASS", "`clippy -D warnings`: 0 cảnh báo code & manifest · 90/91 full + 88/88 fast (`gap 2.1.1` đã sửa) · `forbid(unsafe)`: 13/13 root"],
+          ["G1 / H1", "Cách ly toolchain", "PASS", "Bắt sống PATH shadowing · `1.98.1`/`stable` chuẩn rustup · 9 tool LLVM · `ddmin` `E0308`: 40 → 4 dòng"],
           ["G2 / H2", "Sửa borrow & LSP", "PASS", "12/12 lỗi borrow thật xếp sửa cấu trúc #1 · `rust-analyzer`: `let x: Vec<String>` + 248 completions · 0 orphan"],
-          ["G3 / H3", "Design-as-Lints", "PASS", "`OR001`-`OR010`: 10/10 TP (`TPR=1.0`), 0/10 FP (`FPR=0.0`), dogfood 0 lỗi / 0 cảnh báo"],
+          ["G3 / H3", "Design-as-Lints", "PASS", "`OR001`-`OR010`: 10/10 TP (TPR=1.0), 0/10 FP (FPR=0.0), dogfood 0 lỗi / 0 cảnh báo"],
           ["G4 / H4", "DST tất định", "PASS", "500 seed không thiên lệch: `skip_fsync` 477/500, `unordered_net` 497/500, replay bit-exact `BLAKE3`, `fixed` 0/500"],
-          ["G5 / H5", "Silicon twin & spike", "PASS", "`skylake` + `apple-m3` `llvm-mca` · Micro-spike `0` vs `66,048` allocs, `220ns` vs `18,263ns` (`83.01x`)"],
+          ["G5 / H5", "Silicon twin & spike", "PASS", "`skylake` + `apple-m3` `llvm-mca` · Micro-spike 0 vs 66,048 allocs, 220ns vs 18,263ns (83.01x)"],
           ["G6 / H6", "Oracle port & VC", "PASS", "`rust-anything 5.1.1` selftest 4/4 bắt lỗi · parity 8/8 vs mutant 6/8 · sửa 1 byte VC bị từ chối"],
-          ["G7", "GAP NGC, MCP & receipt", "PASS", "NGC 4 branch (UDS `0700`/`0600`, submit bị chặn `-32003`) · MCP 6 tool (`2402 B` / `~600 tok`) · 11 Cedar policy"],
+          ["G7", "GAP NGC, MCP & receipt", "PASS", "NGC 4 branch (UDS `0700`/`0600`, submit bị chặn `-32003`) · MCP 6 tool (2402 B / ~600 tok) · 11 Cedar policy"],
       ],
+      label="Kết quả Kiểm chứng Khoa học G0-G7",
   )}
 </section>"""
 
@@ -373,7 +375,7 @@ cargo install --locked cargo-mutants""",
                     "id": "upstream-policy",
                     "title": "Watchdog đồng tiến hóa & Chính sách AI Rust 8/2026",
                     "html": (
-                        "<p><code>omni-rustup</code> chạy kiểm tra tương thích đa toolchain (<code>matrix</code>) và gợi ý migration theo phiên bản (<code>watch --from 1.80.0 --to 1.88.0</code> -> 6 công thức) mà không ghi đè tri thức MSRV cũ. "
+                        "<p><code>omni-rustup</code> chạy kiểm tra tương thích đa toolchain (<code>matrix</code>) và gợi ý migration theo phiên bản (<code>watch --from 1.80.0 --to 1.88.0</code> → 6 công thức) mà không ghi đè tri thức MSRV cũ. "
                         "Khi gặp lỗi compiler/ICE, bộ thu gọn <code>ddmin</code> rút file <code>E0308</code> từ 40 dòng xuống còn <strong>4 dòng</strong> sau 76 vòng lặp vào <code>.omni-rust/upstream-inbox/</code>.</p>"
                         + callout("Khóa cứng con người duyệt", "Tự động mở PR/issue lên upstream bị cấm tuyệt đối (`AUTO_SUBMIT_FORBIDDEN = true`, CLI exit `3`, NGC `-32003`, MCP `isError: true`, Cedar forbid) đúng chính sách AI của rust-lang/rust (tháng 8/2026).", "warn")
                     ),
@@ -396,7 +398,7 @@ cargo install --locked cargo-mutants""",
         "tour": {
             "learn_bullets": [
                 "Thực hành 8 bài học từ `omni-rustup doctor` tới xác minh receipt offline.",
-                "So sánh `Response JSON`, `Execution Trace` và `Check Result` qua các tab WAI-ARIA.",
+                "So sánh `JSON Phản hồi`, `Dấu vết thực thi` và `Kết quả kiểm tra` qua các tab WAI-ARIA.",
             ],
             "sections": [
                 {
@@ -439,7 +441,7 @@ cp -R skills/omni-rust ~/.agents/skills/omni-rust""",
                 {
                     "id": "skill-preview",
                     "title": "Xem trước SKILL.md",
-                    "html": '<div id="skill-md-preview" class="code-wrap"><div class="code-head"><span>skills/omni-rust/SKILL.md</span></div><pre><code>__SKILL_MD_PREVIEW__</code></pre></div>',
+                    "html": '<div id="skill-md-preview" class="code-wrap"><div class="code-head"><span>skills/omni-rust/SKILL.md</span><button type="button" class="copy-btn" data-copy>Sao chép</button></div><pre class="code-pre-capped"><code>__SKILL_MD_PREVIEW__</code></pre></div>',
                 },
             ],
         },
@@ -465,8 +467,18 @@ cp -R skills/omni-rust ~/.agents/skills/omni-rust""",
       <g class="wiki-node" data-wiki-topic="gate" tabindex="0" role="button" aria-label="Lọc gate kiểm chứng" style="cursor:pointer"><rect x="680" y="34" width="120" height="52" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/><text x="740" y="65" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Gates (8)</text></g>
     </svg>
   </div>
-  <label for="wiki-filter-input" class="sr-only">Lọc mục wiki</label>
-  <input id="wiki-filter-input" class="filter-input" type="search" placeholder="Lọc crate, OR001-OR010, MSRV 1.80, G5, llvm-mca...">
+  <div class="chip-row" id="wiki-topic-chips" aria-label="Lọc danh mục wiki">
+    <button type="button" class="chip is-active" data-wiki-topic="all">Tất cả (49)</button>
+    <button type="button" class="chip" data-wiki-topic="crate">Crates (12)</button>
+    <button type="button" class="chip" data-wiki-topic="lint">Lints (10)</button>
+    <button type="button" class="chip" data-wiki-topic="version">Catalog (19)</button>
+    <button type="button" class="chip" data-wiki-topic="gate">Gates (8)</button>
+  </div>
+  <div class="wiki-toolbar">
+    <label for="wiki-filter-input" class="sr-only">Lọc mục wiki</label>
+    <input id="wiki-filter-input" class="filter-input" type="search" placeholder="Lọc crate, OR001-OR010, MSRV 1.80, G5, llvm-mca...">
+    <span id="wiki-count" class="badge" aria-live="polite">49 / 49</span>
+  </div>
   <div id="wiki-concept-grid" class="wiki-grid"></div>
 </div>""",
                 },

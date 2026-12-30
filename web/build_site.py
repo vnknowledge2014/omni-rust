@@ -96,7 +96,8 @@ def render_nav_tree(current_slug: str, lang: str, prefix: str) -> str:
             act = p[0] == current_slug
             cls = "nav-link is-active" if act else "nav-link"
             aria = ' aria-current="page"' if act else ""
-            items.append(f'<li><a class="{cls}" href="{esc(href)}"{aria}>{esc(p[t_idx])}</a></li>')
+            item_label = CHROME[lang]["nav_home"] if p[0] == "home" else p[t_idx]
+            items.append(f'<li><a class="{cls}" href="{esc(href)}"{aria}>{esc(item_label)}</a></li>')
         groups.append(
             f'<div class="nav-group"><p class="nav-group-title" id="{esc(prefix)}-{esc(sec_id)}">{esc(label)}</p>'
             f'<ul aria-labelledby="{esc(prefix)}-{esc(sec_id)}">{"".join(items)}</ul></div>'
@@ -184,6 +185,7 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
             "</div>"
         )
 
+    page_title = title if slug == "home" else f"{title} — Omni-Rust"
     return f"""<!doctype html>
 <html lang="{esc(lang)}">
 <head>
@@ -197,7 +199,7 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
   <link rel="alternate" hreflang="en" href="{esc(en_alt)}">
   <link rel="alternate" hreflang="vi" href="{esc(vi_alt)}">
   <link rel="stylesheet" href="{esc(link_to_asset(slug, lang, 'styles.css'))}">
-  <title>{esc(title)} — Omni-Rust</title>
+  <title>{esc(page_title)}</title>
 </head>
 <body data-root-prefix="{esc(root_prefix)}">
   <a class="skip-link" href="#main">{esc(c["skip"])}</a>
@@ -206,8 +208,8 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
     <a class="brand" href="{esc(link_to_page(slug, 'home', lang))}">{icon("crest")}<span>{esc(c["brand"])}</span><span class="brand-tag">v0.1.0</span></a>
     <nav class="top-links" aria-label="Primary">{"".join(top_links_html)}</nav>
     <div class="topbar-actions">
-      <button type="button" id="search-open" class="icon-btn" aria-label="{esc(c["search_label"])}">{icon("search")}<span class="sr-only">{esc(c["search_label"])}</span></button>
-      <a class="icon-btn" href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}" aria-label="DESIGN.md"><span>DESIGN</span></a>
+      <button type="button" id="search-open" class="icon-btn search-trigger" aria-label="{esc(c["search_label"])}">{icon("search")}<span class="search-trigger-label">{esc(c["search_short"])}</span><kbd class="kbd">/</kbd></button>
+      <a class="icon-btn design-link" href="{esc(link_to_asset(slug, lang, 'DESIGN.md'))}" aria-label="DESIGN.md"><span>DESIGN</span></a>
       <a class="icon-btn" href="{esc(mirror_href)}" aria-label="{esc(c["lang_aria"])}"><span>{esc(c["lang_switch"])}</span></a>
       <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="{esc(c["theme_to_dark"])}"><span class="icon-sun">{icon("sun")}</span><span class="icon-moon">{icon("moon")}</span></button>
     </div>

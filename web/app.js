@@ -172,28 +172,48 @@
     }
   }
 
-  // 4. Copy buttons
+  // 4. Copy buttons (supports [data-copy] code blocks and [data-copy-text] inline strings)
   document.addEventListener("click", (ev) => {
-    const btn = ev.target instanceof Element ? ev.target.closest("[data-copy]") : null;
+    const btn = ev.target instanceof Element ? ev.target.closest("[data-copy], [data-copy-text]") : null;
     if (!btn) return;
-    const pre = btn.closest(".code-wrap")?.querySelector("pre code");
-    if (!pre) return;
-    navigator.clipboard?.writeText(pre.textContent ?? "").then(() => {
-      const orig = btn.textContent;
+    let text = "";
+    if (btn.hasAttribute("data-copy-text")) {
+      text = btn.getAttribute("data-copy-text") ?? "";
+    } else {
+      const pre = btn.closest(".code-wrap")?.querySelector("pre code");
+      if (!pre) return;
+      text = pre.textContent ?? "";
+    }
+    navigator.clipboard?.writeText(text).then(() => {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent ?? "";
       btn.textContent = lang === "vi" ? "Đã chép" : "Copied";
-      setTimeout(() => {
-        btn.textContent = orig;
+      btn.classList.add("is-copied");
+      clearTimeout(Number(btn.dataset.copyTimer || 0));
+      const tid = setTimeout(() => {
+        btn.textContent = btn.dataset.origLabel;
+        btn.classList.remove("is-copied");
       }, 1400);
+      btn.dataset.copyTimer = String(tid);
     }).catch(() => {});
   });
 
-  // 5. Search dialog (/ or Ctrl+K)
+  // 5. Search dialog (/ or Ctrl+K) with keyboard navigation
   const searchDialog = document.getElementById("search-dialog");
   const searchOpen = document.getElementById("search-open");
   const searchClose = document.getElementById("search-close");
   const searchInput = document.getElementById("search-input");
   const searchResults = document.getElementById("search-results");
   const rootPrefix = document.body.dataset.rootPrefix ?? "";
+  let searchIdx = -1;
+
+  function syncSearchSelection() {
+    if (!searchResults) return;
+    const links = Array.from(searchResults.querySelectorAll(".search-item"));
+    links.forEach((a, i) => a.classList.toggle("is-selected", i === searchIdx));
+    if (searchIdx >= 0 && links[searchIdx]) {
+      links[searchIdx].scrollIntoView({ block: "nearest" });
+    }
+  }
 
   function renderSearch(q) {
     if (!searchResults) return;
@@ -203,15 +223,17 @@
       .filter((it) => !term || `${it.title} ${it.summary} ${it.text}`.toLowerCase().includes(term))
       .slice(0, 12);
     if (!hits.length) {
-      searchResults.innerHTML = `<p class="muted" style="padding:0.75rem">${esc(
+      searchIdx = -1;
+      searchResults.innerHTML = `<p class="search-empty">${esc(
         lang === "vi" ? "Không tìm thấy mục phù hợp." : "No matching topics found."
       )}</p>`;
       return;
     }
+    searchIdx = 0;
     searchResults.innerHTML = hits
       .map(
-        (h) =>
-          `<a class="search-item" href="${esc(rootPrefix + h.url)}"><strong>${esc(h.title)}</strong><span>${esc(h.summary)}</span></a>`
+        (h, i) =>
+          `<a class="search-item${i === 0 ? " is-selected" : ""}" href="${esc(rootPrefix + h.url)}"><strong>${esc(h.title)}</strong><span>${esc(h.summary)}</span></a>`
       )
       .join("");
   }
@@ -224,6 +246,26 @@
   searchOpen?.addEventListener("click", openSearch);
   searchClose?.addEventListener("click", () => searchDialog?.close());
   searchInput?.addEventListener("input", () => renderSearch(searchInput.value));
+  searchInput?.addEventListener("keydown", (ev) => {
+    if (!searchResults) return;
+    const links = Array.from(searchResults.querySelectorAll(".search-item"));
+    if (!links.length) return;
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      searchIdx = (searchIdx + 1) % links.length;
+      syncSearchSelection();
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      searchIdx = (searchIdx - 1 + links.length) % links.length;
+      syncSearchSelection();
+    } else if (ev.key === "Enter" && searchIdx >= 0 && links[searchIdx]) {
+      ev.preventDefault();
+      links[searchIdx].click();
+    } else if (ev.key === "Escape") {
+      ev.preventDefault();
+      searchDialog?.close();
+    }
+  });
   searchDialog?.addEventListener("click", (ev) => {
     if (ev.target === searchDialog) searchDialog.close();
   });
@@ -247,10 +289,57 @@
       "legacy-migration": { ext: "open", own: "cyclic", hot: "hot", share: "read", trust: "untrusted", exec: "io", life: "runtime", rep: "schema" },
       "mega-repo": { ext: "open", own: "tree", hot: "cold", share: "read", trust: "internal", exec: "io", life: "compile", rep: "schema" },
     };
+    const presetLabels = {
+      en: {
+        performance: "Performance",
+        security: "Security",
+        distributed: "Distributed",
+        "legacy-migration": "Legacy Migration",
+        "mega-repo": "Mega-Repo",
+      },
+      vi: {
+        performance: "Hiệu năng",
+        security: "Bảo mật",
+        distributed: "Phân tán",
+        "legacy-migration": "Di trú Legacy",
+        "mega-repo": "Mega-Repo",
+      },
+    };
     const fields = ["ext", "own", "hot", "share", "trust", "exec", "life", "rep"];
     const out = document.getElementById("router-output");
+    const modeBadge = document.getElementById("router-mode-badge");
+    const presetBtns = Array.from(routerRoot.querySelectorAll("[data-preset]"));
+
+    function matchPreset(v) {
+      for (const [id, p] of Object.entries(presets)) {
+        if (fields.every((k) => v[k] === p[k])) return id;
+      }
+      return null;
+    }
+
+    function applyPresetValues(id) {
+      const p = presets[id];
+      if (!p) return;
+      fields.forEach((k) => {
+        const el = document.getElementById(`ax-${k}`);
+        if (el) el.value = p[k];
+      });
+    }
+
     function evaluateRouter() {
       const v = Object.fromEntries(fields.map((k) => [k, document.getElementById(`ax-${k}`)?.value]));
+      const matched = matchPreset(v);
+      presetBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.preset === matched));
+      if (modeBadge) {
+        if (matched) {
+          modeBadge.textContent = lang === "vi" ? `Mẫu: ${presetLabels.vi[matched]}` : `Preset: ${presetLabels.en[matched]}`;
+          modeBadge.className = "badge badge-acc";
+        } else {
+          modeBadge.textContent = lang === "vi" ? "Tùy chỉnh" : "Custom";
+          modeBadge.className = "badge badge-warn";
+        }
+      }
+
       const primary = [];
       const dsa = [];
       const warns = [];
@@ -259,14 +348,14 @@
         dsa.push("Flat Vec + typed index / slotmap");
       }
       if (v.ext === "fixed") primary.push("FP / ADT (enum + match)");
-      else primary.push("Trait Objects (dyn Trait / plugins)");
+      else primary.push("Trait Objects (dyn Trait)");
       if (v.life === "compile") primary.push("Typestate");
       else primary.push("Sans-IO State Machine");
       if (v.trust === "untrusted") dsa.push("Parse-Don't-Validate + SipHash + #![forbid(unsafe_code)]");
-      else dsa.push("FxHashMap / AHashMap (internal validated keys)");
+      else dsa.push("FxHashMap / AHashMap");
       if (v.share === "read") dsa.push("RCU (arc-swap)");
       if (v.share === "multi") dsa.push("Bounded Actor / sharded map");
-      if (v.rep === "schema") primary.push("#[derive] / build.rs codegen");
+      if (v.rep === "schema") primary.push("#[derive] / build.rs");
       else primary.push("Generics + Traits");
       if (v.own === "cyclic" && v.hot === "hot") {
         warns.push(lang === "vi" ? "Chặn xung khắc #1: Không dùng Rc<RefCell>/Arc<Mutex> trong hot path — dùng Arena/SoA." : "Anti-Synergy #1 blocked: avoid Rc<RefCell>/Arc<Mutex> on hot paths; use Arena/SoA.");
@@ -274,25 +363,32 @@
       if (v.exec === "io" && v.hot === "hot") {
         warns.push(lang === "vi" ? "Chặn xung khắc #2: Tách CPU nặng khỏi Tokio executor bằng spawn_blocking hoặc rayon." : "Anti-Synergy #2 guarded: isolate heavy CPU from Tokio via spawn_blocking or rayon.");
       }
-      const tier = v.trust === "untrusted" && (v.exec === "io" || v.exec === "rt") ? "L2-L3 (DST + Miri/Kani)" : v.hot === "hot" ? "L1-L2 (Alloc Gate + llvm-mca)" : "L0-L1 (OR001-OR010 + nextest)";
+      const tier = v.trust === "untrusted" && (v.exec === "io" || v.exec === "rt")
+        ? "L2-L3 (DST + Miri/Kani)"
+        : v.hot === "hot"
+          ? "L1-L2 (Alloc Gate + llvm-mca)"
+          : "L0-L1 (OR001-OR010 + nextest)";
+
+      const cliCmd = matched
+        ? `omni-rust arch --preset ${matched} --msrv 1.88.0 --edition 2024 --json`
+        : `omni-rust arch --ext ${v.ext} --own ${v.own} --hot ${v.hot} --share ${v.share} --trust ${v.trust} --exec ${v.exec} --life ${v.life} --rep ${v.rep} --msrv 1.88.0 --edition 2024 --json`;
+      const copyLbl = lang === "vi" ? "Sao chép" : "Copy";
+
       if (out) {
         out.innerHTML =
-          `<div><strong>${lang === "vi" ? "Paradigm chính:" : "Primary paradigms:"}</strong> ${primary.map((p) => `<span class="badge badge-acc">${esc(p)}</span>`).join(" ")}</div>` +
-          `<div style="margin-top:0.55rem"><strong>${lang === "vi" ? "DSA & biên đề xuất:" : "DSA & boundary:"}</strong> ${dsa.map((d) => `<code>${esc(d)}</code>`).join(" · ")}</div>` +
-          `<div style="margin-top:0.55rem"><strong>${lang === "vi" ? "Bậc kiểm chứng:" : "Recommended tier:"}</strong> <span class="badge badge-ok">${esc(tier)}</span></div>` +
-          (warns.length ? `<div style="margin-top:0.55rem;color:var(--warn)"><strong>${esc(warns.join(" "))}</strong></div>` : "");
+          `<div class="router-summary-grid">` +
+          `<div class="router-out-cell"><span class="router-out-label">${lang === "vi" ? "Paradigm chính" : "Primary paradigms"}</span><div class="badge-list">${primary.map((p) => `<span class="badge badge-acc">${esc(p)}</span>`).join("")}</div></div>` +
+          `<div class="router-out-cell"><span class="router-out-label">${lang === "vi" ? "DSA & biên bảo vệ" : "DSA & boundary"}</span><div class="badge-list">${dsa.map((d) => `<span class="dsa-pill">${esc(d)}</span>`).join("")}</div></div>` +
+          `<div class="router-out-cell"><span class="router-out-label">${lang === "vi" ? "Bậc kiểm chứng" : "Recommended tier"}</span><div class="badge-list"><span class="badge badge-ok">${esc(tier)}</span></div></div>` +
+          `</div>` +
+          (warns.length ? `<div class="router-warn">${warns.map((w) => esc(w)).join("<br>")}</div>` : "") +
+          `<div class="router-cli-bar"><code class="router-cli-cmd">$ ${esc(cliCmd)}</code><button type="button" class="copy-btn" data-copy-text="${esc(cliCmd)}">${esc(copyLbl)}</button></div>`;
       }
     }
-    routerRoot.querySelectorAll("[data-preset]").forEach((btn) => {
+
+    presetBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        routerRoot.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        const p = presets[btn.dataset.preset];
-        if (!p) return;
-        fields.forEach((k) => {
-          const el = document.getElementById(`ax-${k}`);
-          if (el) el.value = p[k];
-        });
+        applyPresetValues(btn.dataset.preset);
         evaluateRouter();
       });
     });

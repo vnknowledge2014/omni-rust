@@ -3,8 +3,11 @@
   "use strict";
   const grid = document.getElementById("wiki-concept-grid");
   const filterInput = document.getElementById("wiki-filter-input");
+  const countBadge = document.getElementById("wiki-count");
   const nodes = document.querySelectorAll("#wiki-graph-svg [data-wiki-topic]");
+  const chips = document.querySelectorAll("#wiki-topic-chips [data-wiki-topic]");
   if (!grid) return;
+  const lang = document.documentElement.lang === "vi" ? "vi" : "en";
   const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
   const entries = [
@@ -63,31 +66,51 @@
     { t: "gate", k: "G7 · GAP NGC & MCP", d: "4 NGC branches (0700/0600 UDS), 6 MCP tools (~600 tok), 11 Cedar policies" },
   ];
 
+  const topicLabels = lang === "vi"
+    ? { crate: "Crate", lint: "Lint", version: "Catalog", gate: "Gate" }
+    : { crate: "Crate", lint: "Lint", version: "Catalog", gate: "Gate" };
+
   let activeTopic = "all";
+  function syncActiveTopic(topic) {
+    activeTopic = topic;
+    nodes.forEach((m) => {
+      const r = m.querySelector("rect");
+      const t = m.querySelector("text");
+      if (!r) return;
+      const on = (m.dataset.wikiTopic ?? "all") === activeTopic;
+      r.setAttribute("fill", on ? "var(--accent-soft)" : "var(--surface-alt)");
+      r.setAttribute("stroke", on ? "var(--accent)" : "var(--border)");
+      r.setAttribute("stroke-width", on ? "2" : "1.5");
+      if (t) t.setAttribute("fill", on ? "var(--accent)" : "var(--text)");
+    });
+    chips.forEach((c) => c.classList.toggle("is-active", (c.dataset.wikiTopic ?? "all") === activeTopic));
+  }
+
   function render() {
     const q = (filterInput?.value ?? "").trim().toLowerCase();
     const list = entries.filter(
       (e) => (activeTopic === "all" || e.t === activeTopic) && (!q || `${e.k} ${e.d} ${e.t}`.toLowerCase().includes(q))
     );
+    if (countBadge) {
+      countBadge.textContent = lang === "vi" ? `${list.length} / ${entries.length}` : `${list.length} / ${entries.length}`;
+    }
+    if (!list.length) {
+      grid.innerHTML = `<p class="search-empty" style="grid-column:1/-1">${esc(
+        lang === "vi" ? "Không có mục nào khớp bộ lọc hiện tại." : "No entries match your current filter."
+      )}</p>`;
+      return;
+    }
     grid.innerHTML = list
       .map(
         (e) =>
-          `<article class="wiki-card"><h3><code>${esc(e.k)}</code> <span class="badge">${esc(e.t)}</span></h3><p>${esc(e.d)}</p></article>`
+          `<article class="wiki-card"><h3><code>${esc(e.k)}</code> <span class="badge">${esc(topicLabels[e.t] ?? e.t)}</span></h3><p>${esc(e.d)}</p></article>`
       )
       .join("");
   }
 
   nodes.forEach((n) => {
     const activate = () => {
-      activeTopic = n.dataset.wikiTopic ?? "all";
-      nodes.forEach((m) => {
-        const r = m.querySelector("rect");
-        if (!r) return;
-        const on = m === n;
-        r.setAttribute("fill", on ? "var(--accent-soft)" : "var(--surface-alt)");
-        r.setAttribute("stroke", on ? "var(--accent)" : "var(--border)");
-        r.setAttribute("stroke-width", on ? "2" : "1.5");
-      });
+      syncActiveTopic(n.dataset.wikiTopic ?? "all");
       render();
     };
     n.addEventListener("click", activate);
@@ -96,6 +119,12 @@
         ev.preventDefault();
         activate();
       }
+    });
+  });
+  chips.forEach((c) => {
+    c.addEventListener("click", () => {
+      syncActiveTopic(c.dataset.wikiTopic ?? "all");
+      render();
     });
   });
   filterInput?.addEventListener("input", render);

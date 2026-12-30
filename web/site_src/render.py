@@ -93,13 +93,21 @@ def callout(title: str, body: str, kind: str = "info") -> str:
     return f'<aside class="{cls}"><span class="callout-title">{esc(title)}</span><p class="mb-0 mt-0">{inline_md(body)}</p></aside>'
 
 
-def data_table(headers: list[str], rows: list[list[str]]) -> str:
-    th = "".join(f"<th>{inline_md(h)}</th>" for h in headers)
+def data_table(headers: list[str], rows: list[list[str]], label: str = "Data table") -> str:
+    th = "".join(f'<th scope="col">{inline_md(h)}</th>' for h in headers)
     body_rows = []
     for row in rows:
-        tds = "".join(f"<td>{inline_md(cell)}</td>" for cell in row)
-        body_rows.append(f"<tr>{tds}</tr>")
-    return f'<div class="table-scroll"><table><thead><tr>{th}</tr></thead><tbody>{"".join(body_rows)}</tbody></table></div>'
+        tds = []
+        for cell in row:
+            if cell.strip() == "PASS":
+                tds.append('<td><span class="badge badge-ok">PASS</span></td>')
+            else:
+                tds.append(f"<td>{inline_md(cell)}</td>")
+        body_rows.append(f"<tr>{''.join(tds)}</tr>")
+    return (
+        f'<div class="table-scroll" tabindex="0" role="region" aria-label="{esc(label)}">'
+        f'<table><thead><tr>{th}</tr></thead><tbody>{"".join(body_rows)}</tbody></table></div>'
+    )
 
 
 def toggletip(tip_id: str, label: str, body: str) -> str:

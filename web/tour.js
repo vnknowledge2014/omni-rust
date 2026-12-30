@@ -75,24 +75,36 @@
 
   let curLesson = 0;
   let curTab = "json";
+  const tabOrder = ["json", "trace", "check"];
+  const tabLabels = lang === "vi"
+    ? { json: "JSON Phản hồi", trace: "Dấu vết thực thi", check: "Kết quả kiểm tra" }
+    : { json: "Response JSON", trace: "Execution Trace", check: "Check Result" };
 
-  function render() {
+  function render(focusTab = null) {
     const l = lessons[curLesson];
+    const copyLbl = lang === "vi" ? "Sao chép" : "Copy";
+    const prevLbl = lang === "vi" ? "Bài trước" : "Prev";
+    const nextLbl = lang === "vi" ? "Bài tiếp" : "Next";
+    const lessonLbl = lang === "vi" ? `Bài ${curLesson + 1} / ${lessons.length}` : `Lesson ${curLesson + 1} / ${lessons.length}`;
     const listHtml = lessons
       .map((item, idx) => `<li><button type="button" class="tour-lesson-btn ${idx === curLesson ? "is-active" : ""}" data-lesson="${idx}">${esc(lang === "vi" ? item.title_vi : item.title_en)}</button></li>`)
       .join("");
     const tabContent = curTab === "json" ? l.resp : curTab === "trace" ? l.trace : l.check;
     root.innerHTML =
-      `<ul class="tour-list" aria-label="Lessons">${listHtml}</ul>` +
+      `<ul class="tour-list" aria-label="${lang === "vi" ? "Danh sách bài học" : "Lessons"}">${listHtml}</ul>` +
       `<div class="widget-panel mt-0 mb-0">` +
-      `<div class="tour-pane-head"><strong>${esc(lang === "vi" ? l.title_vi : l.title_en)}</strong></div>` +
-      `<div class="code-wrap"><div class="code-head"><span>command</span></div><pre><code>$ ${esc(l.cmd)}</code></pre></div>` +
-      `<div class="tablist" role="tablist">` +
-      `<button type="button" role="tab" class="tab-btn" aria-selected="${curTab === "json"}" data-tab="json">Response JSON</button>` +
-      `<button type="button" role="tab" class="tab-btn" aria-selected="${curTab === "trace"}" data-tab="trace">Execution Trace</button>` +
-      `<button type="button" role="tab" class="tab-btn" aria-selected="${curTab === "check"}" data-tab="check">Check Result</button>` +
+      `<div class="tour-pane-head">` +
+      `<div><span class="badge badge-acc">${esc(lessonLbl)}</span> <strong style="margin-inline-start:0.4rem">${esc(lang === "vi" ? l.title_vi : l.title_en)}</strong></div>` +
+      `<div class="primer-step-nav">` +
+      `<button type="button" class="btn" data-lesson-step="-1"${curLesson === 0 ? " disabled" : ""}>${esc(prevLbl)}</button>` +
+      `<button type="button" class="btn" data-lesson-step="1"${curLesson === lessons.length - 1 ? " disabled" : ""}>${esc(nextLbl)}</button>` +
+      `</div></div>` +
+      `<div class="code-wrap"><div class="code-head"><span>command</span><button type="button" class="copy-btn" data-copy>${esc(copyLbl)}</button></div><pre><code>${esc(l.cmd)}</code></pre></div>` +
+      `<div class="tablist" role="tablist" aria-label="${lang === "vi" ? "Kết quả bài học" : "Lesson output"}">` +
+      tabOrder.map((t) => `<button type="button" role="tab" class="tab-btn" id="tour-tab-${t}" tabindex="${curTab === t ? "0" : "-1"}" aria-selected="${curTab === t}" data-tab="${t}">${esc(tabLabels[t])}</button>`).join("") +
       `</div>` +
-      `<div class="tabpanel" role="tabpanel"><pre><code>${esc(tabContent)}</code></pre></div></div>`;
+      `<div class="tabpanel" role="tabpanel" aria-labelledby="tour-tab-${curTab}" tabindex="0">` +
+      `<div class="code-wrap"><div class="code-head"><span>${esc(tabLabels[curTab])}</span><button type="button" class="copy-btn" data-copy>${esc(copyLbl)}</button></div><pre><code>${esc(tabContent)}</code></pre></div></div></div>`;
 
     root.querySelectorAll("[data-lesson]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -100,12 +112,37 @@
         render();
       })
     );
-    root.querySelectorAll("[data-tab]").forEach((b) =>
+    root.querySelectorAll("[data-lesson-step]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const next = Math.max(0, Math.min(lessons.length - 1, curLesson + Number(b.dataset.lessonStep)));
+        if (next !== curLesson) {
+          curLesson = next;
+          render();
+        }
+      })
+    );
+    root.querySelectorAll("[data-tab]").forEach((b) => {
       b.addEventListener("click", () => {
         curTab = b.dataset.tab;
         render();
-      })
-    );
+      });
+      b.addEventListener("keydown", (ev) => {
+        const i = tabOrder.indexOf(b.dataset.tab);
+        let nextIdx = -1;
+        if (ev.key === "ArrowRight") nextIdx = (i + 1) % tabOrder.length;
+        else if (ev.key === "ArrowLeft") nextIdx = (i - 1 + tabOrder.length) % tabOrder.length;
+        else if (ev.key === "Home") nextIdx = 0;
+        else if (ev.key === "End") nextIdx = tabOrder.length - 1;
+        if (nextIdx >= 0) {
+          ev.preventDefault();
+          curTab = tabOrder[nextIdx];
+          render(curTab);
+        }
+      });
+    });
+    if (focusTab) {
+      root.querySelector(`#tour-tab-${focusTab}`)?.focus();
+    }
   }
   render();
 })();

@@ -34,8 +34,7 @@ def _home_hero_en() -> str:
       <span class="console-dots"><span></span><span></span><span></span></span>
       <span>omni-rust · G0-G7 verified</span>
     </div>
-    <div class="console-body">
-<span class="console-dim">$ omni-rustup doctor --json</span>
+    <div class="console-body"><span class="console-dim">$ omni-rustup doctor --json</span>
 <span class="console-acc">shadowing:</span> true (Homebrew 1.100.1 &gt; rustup 1.100.0)
 <span class="console-ok">resolved:</span> ~/.rustup/toolchains/1.98.1 &amp; stable
 <span class="console-ok">llvm:</span>     /usr/local/opt/llvm/bin/llvm-mca (9 tools)
@@ -48,8 +47,7 @@ def _home_hero_en() -> str:
 <span class="console-ok">zero_alloc_soa_static:</span>      0 allocs · p50    220 ns (83.01x)
 
 <span class="console-dim">$ omni-rust receipt verify self-receipt.vc.json</span>
-<span class="console-ok">valid:</span> true · urn:omni-rust:receipt:9024799b6d8fac07
-    </div>
+<span class="console-ok">valid:</span> true · urn:omni-rust:receipt:9024799b6d8fac07</div>
   </div>
 </section>"""
 
@@ -59,7 +57,7 @@ def _home_bento_and_router_en() -> str:
   <article class="bento-card span-8">
     <span class="bento-eyebrow">{icon("layers")} Why Wrap Rust Instead of Forking It</span>
     <h2>Keep Crates.io, Multi-Arch LLVM, and LLM Pre-Training</h2>
-    <p>Experimental agent languages sacrifice ecosystem maturity and security audits. Omni-Rust keeps official <code>rustup</code> and <code>rustc</code> untouched underneath, exposing versioned canonical JSON schemas (<code>v1.0.0</code>) across three fallback rings (<code>Ring 3 -&gt; Ring 2 rustc_public -&gt; Ring 1 Stable</code>).</p>
+    <p>Experimental agent languages sacrifice ecosystem maturity and security audits. Omni-Rust keeps official <code>rustup</code> and <code>rustc</code> untouched underneath, exposing versioned canonical JSON schemas (<code>v1.0.0</code>) across three fallback rings (<code>Ring 3 → Ring 2 rustc_public → Ring 1 Stable</code>).</p>
     {svg_mental_model("en")}
   </article>
   <article class="bento-card span-4">
@@ -67,31 +65,34 @@ def _home_bento_and_router_en() -> str:
     <h2>Auditable by Construction</h2>
     <p>13/13 control-plane crate roots enforce <code>#![forbid(unsafe_code)]</code>. Only <code>omni-rust-alloc-gate</code> isolates test-only <code>GlobalAlloc</code> counting.</p>
     <p><strong>Rust Aug 2026 AI Policy:</strong> <code>AUTO_SUBMIT_FORBIDDEN = true</code> in code, CLI (exit <code>3</code>), NGC (<code>-32003</code>), and 11 compiled Cedar policies.</p>
-    <p><a href="concepts/gap-and-upstream.html">Inspect governance model</a></p>
-    <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0;">
+    <p><a class="bento-cta" href="concepts/gap-and-upstream.html">Inspect governance model &rarr;</a></p>
+    <hr class="bento-section-split">
     <span class="bento-eyebrow">{icon("cpu")} Multi-Arch Silicon Twin</span>
-    <p>Models real rustup-emitted assembly on both host <code>x86_64 skylake</code> (<code>IPC 2.17</code>, SIMD <code>4/9</code>) and cross-arch <code>aarch64 apple-m3</code> (<code>IPC 1.31</code>, SIMD <code>7/8</code>) via LLVM 23.1.8 <code>llvm-mca</code>.</p>
-    <p class="mb-0"><a href="concepts/verification-and-silicon.html">View measured silicon data</a></p>
+    <p>Models real rustup-emitted assembly on both host <code>x86_64 skylake</code> (IPC 2.17, SIMD 4/9) and cross-arch <code>aarch64 apple-m3</code> (IPC 1.31, SIMD 7/8) via LLVM 23.1.8 <code>llvm-mca</code>.</p>
+    <p class="mb-0"><a class="bento-cta" href="concepts/verification-and-silicon.html">View measured silicon data &rarr;</a></p>
   </article>
   <article class="bento-card span-12" id="router-calc">
     <span class="bento-eyebrow">{icon("bolt")} Interactive 8-Axis Constraint Router {toggletip("tip-router", "What is the 8-axis router?", "Scores your module across extension, ownership, hotness, sharing, trust, execution, lifecycle, and repetition before code generation, blocking lethal anti-synergies.")}</span>
     <h2>Pick Paradigms &amp; Rust-Native DSA Before Writing Code</h2>
-    <div class="chip-row" id="router-presets">
-      <button type="button" class="chip is-active" data-preset="performance">Performance</button>
-      <button type="button" class="chip" data-preset="security">Security</button>
-      <button type="button" class="chip" data-preset="distributed">Distributed</button>
-      <button type="button" class="chip" data-preset="legacy-migration">Legacy Migration</button>
-      <button type="button" class="chip" data-preset="mega-repo">Mega-Repo</button>
+    <div class="router-preset-bar">
+      <div class="chip-row mb-0 mt-0" id="router-presets">
+        <button type="button" class="chip is-active" data-preset="performance">Performance</button>
+        <button type="button" class="chip" data-preset="security">Security</button>
+        <button type="button" class="chip" data-preset="distributed">Distributed</button>
+        <button type="button" class="chip" data-preset="legacy-migration">Legacy Migration</button>
+        <button type="button" class="chip" data-preset="mega-repo">Mega-Repo</button>
+      </div>
+      <span id="router-mode-badge" class="badge badge-acc">Preset: Performance</span>
     </div>
     <div class="router-grid" id="router-controls">
-      <div class="router-field"><label for="ax-ext">1. Extension</label><select id="ax-ext"><option value="fixed">Fixed variants, many ops</option><option value="open">Open types, fixed ops</option></select></div>
-      <div class="router-field"><label for="ax-own">2. Ownership Graph</label><select id="ax-own"><option value="tree">Tree / DAG</option><option value="cyclic">Cyclic / Shared graph</option></select></div>
-      <div class="router-field"><label for="ax-hot">3. Hotness</label><select id="ax-hot"><option value="hot">Hot path</option><option value="cold">Cold path</option></select></div>
-      <div class="router-field"><label for="ax-share">4. Sharing</label><select id="ax-share"><option value="pure">Pure transform</option><option value="read">Read-mostly</option><option value="multi">Multi-writer</option></select></div>
-      <div class="router-field"><label for="ax-trust">5. Trust Boundary</label><select id="ax-trust"><option value="untrusted">Untrusted external</option><option value="internal">Validated internal</option></select></div>
-      <div class="router-field"><label for="ax-exec">6. Execution Mode</label><select id="ax-exec"><option value="cpu">CPU-bound</option><option value="io">I/O-bound</option><option value="rt">Hard real-time</option></select></div>
-      <div class="router-field"><label for="ax-life">7. Lifecycle</label><select id="ax-life"><option value="compile">Compile-time order</option><option value="runtime">Runtime protocol events</option></select></div>
-      <div class="router-field"><label for="ax-rep">8. Repetition</label><select id="ax-rep"><option value="behavior">Behavior abstraction</option><option value="schema">Syntax / schema boilerplate</option></select></div>
+      <div class="router-field"><label for="ax-ext"><span class="router-axis-num">01</span> Extension</label><select class="router-select" id="ax-ext" name="ax-ext"><option value="fixed" selected>Fixed variants, many ops</option><option value="open">Open types, fixed ops</option></select></div>
+      <div class="router-field"><label for="ax-own"><span class="router-axis-num">02</span> Ownership Graph</label><select class="router-select" id="ax-own" name="ax-own"><option value="tree">Tree / DAG</option><option value="cyclic" selected>Cyclic / Shared graph</option></select></div>
+      <div class="router-field"><label for="ax-hot"><span class="router-axis-num">03</span> Hotness</label><select class="router-select" id="ax-hot" name="ax-hot"><option value="hot" selected>Hot path</option><option value="cold">Cold path</option></select></div>
+      <div class="router-field"><label for="ax-share"><span class="router-axis-num">04</span> Sharing</label><select class="router-select" id="ax-share" name="ax-share"><option value="pure" selected>Pure transform</option><option value="read">Read-mostly</option><option value="multi">Multi-writer</option></select></div>
+      <div class="router-field"><label for="ax-trust"><span class="router-axis-num">05</span> Trust Boundary</label><select class="router-select" id="ax-trust" name="ax-trust"><option value="untrusted">Untrusted external</option><option value="internal" selected>Validated internal</option></select></div>
+      <div class="router-field"><label for="ax-exec"><span class="router-axis-num">06</span> Execution Mode</label><select class="router-select" id="ax-exec" name="ax-exec"><option value="cpu" selected>CPU-bound</option><option value="io">I/O-bound</option><option value="rt">Hard real-time</option></select></div>
+      <div class="router-field"><label for="ax-life"><span class="router-axis-num">07</span> Lifecycle</label><select class="router-select" id="ax-life" name="ax-life"><option value="compile" selected>Compile-time order</option><option value="runtime">Runtime protocol events</option></select></div>
+      <div class="router-field"><label for="ax-rep"><span class="router-axis-num">08</span> Repetition</label><select class="router-select" id="ax-rep" name="ax-rep"><option value="behavior" selected>Behavior abstraction</option><option value="schema">Syntax / schema boilerplate</option></select></div>
     </div>
     <div class="router-output" id="router-output" aria-live="polite"></div>
   </article>
@@ -101,15 +102,16 @@ def _home_bento_and_router_en() -> str:
   {data_table(
       ["Gate", "Hypothesis", "Status", "Measured Result"],
       [
-          ["G0", "Workspace integrity", "PASS", "`clippy -D warnings`: 0 code & 0 manifest warns · `90/91` full + `88/88` fast (`gap 2.` fix verified) · `forbid(unsafe)`: 13/13 roots"],
-          ["G1 / H1", "Toolchain isolation", "PASS", "Live PATH shadowing caught · `1.98.1`/`stable` resolved via rustup · 9 LLVM tools · `ddmin` `E0308`: `40 -> 4` lines"],
+          ["G0", "Workspace integrity", "PASS", "`clippy -D warnings`: 0 code & 0 manifest warns · 90/91 full + 88/88 fast (`gap 2.1.1` fix verified) · `forbid(unsafe)`: 13/13 roots"],
+          ["G1 / H1", "Toolchain isolation", "PASS", "Live PATH shadowing caught · `1.98.1`/`stable` resolved via rustup · 9 LLVM tools · `ddmin` `E0308`: 40 → 4 lines"],
           ["G2 / H2", "Borrow repair & LSP", "PASS", "12/12 real borrow errors parsed & structural ranked #1 · `rust-analyzer`: `let x: Vec<String>` + 248 completions · 0 orphans"],
-          ["G3 / H3", "Design-as-Lints", "PASS", "`OR001`-`OR010`: 10/10 TP (`TPR=1.0`), 0/10 FP (`FPR=0.0`), workspace dogfood 0 errors / 0 warns"],
+          ["G3 / H3", "Design-as-Lints", "PASS", "`OR001`-`OR010`: 10/10 TP (TPR=1.0), 0/10 FP (FPR=0.0), workspace dogfood 0 errors / 0 warns"],
           ["G4 / H4", "DST determinism", "PASS", "Blind 500 seeds: `skip_fsync` 477/500, `unordered_net` 497/500, bit-exact `BLAKE3` replay, `fixed` 0/500"],
-          ["G5 / H5", "Silicon twin & spike", "PASS", "`skylake` + `apple-m3` `llvm-mca` live · Micro-spike `0` vs `66,048` allocs, `220ns` vs `18,263ns` (`83.01x`)"],
+          ["G5 / H5", "Silicon twin & spike", "PASS", "`skylake` + `apple-m3` `llvm-mca` live · Micro-spike 0 vs 66,048 allocs, 220ns vs 18,263ns (83.01x)"],
           ["G6 / H6", "Port oracle & VC", "PASS", "`rust-anything 5.1.1` selftest 4/4 caught · parity 8/8 clean vs 6/8 mutant · 1-byte VC tamper rejected"],
-          ["G7", "GAP NGC, MCP & receipt", "PASS", "NGC 4 branches (`0700`/`0600` UDS, submit denied `-32003`) · MCP 6 tools (`2402 B` / `~600 tok`) · 11 Cedar policies"],
+          ["G7", "GAP NGC, MCP & receipt", "PASS", "NGC 4 branches (`0700`/`0600` UDS, submit denied `-32003`) · MCP 6 tools (2402 B / ~600 tok) · 11 Cedar policies"],
       ],
+      label="Verified Scientific Audit Gates G0-G7",
   )}
 </section>"""
 
@@ -373,7 +375,7 @@ cargo install --locked cargo-mutants""",
                     "id": "upstream-policy",
                     "title": "Co-Evolution Watchdog & Rust Aug 2026 AI Policy",
                     "html": (
-                        "<p><code>omni-rustup</code> tracks installed toolchains (<code>matrix</code>) and version-tagged migration recipes (<code>watch --from 1.80.0 --to 1.88.0</code> -> 6 recipes) without overwriting legacy MSRV guidance. "
+                        "<p><code>omni-rustup</code> tracks installed toolchains (<code>matrix</code>) and version-tagged migration recipes (<code>watch --from 1.80.0 --to 1.88.0</code> → 6 recipes) without overwriting legacy MSRV guidance. "
                         "When a compiler bug or ICE occurs, the built-in <code>ddmin</code> delta reducer shrinks a 40-line <code>E0308</code> reproducer down to <strong>4 lines</strong> in 76 iterations inside <code>.omni-rust/upstream-inbox/</code>.</p>"
                         + callout("Human-in-the-Loop Upstream Lock", "Automated PR/issue submission is unconditionally forbidden (`AUTO_SUBMIT_FORBIDDEN = true`, CLI exit `3`, NGC error `-32003`, MCP `isError: true`, Cedar forbid) in compliance with the rust-lang/rust LLM/AI Contribution Policy (August 2026).", "warn")
                     ),
@@ -438,7 +440,7 @@ cp -R skills/omni-rust ~/.agents/skills/omni-rust""",
                 {
                     "id": "skill-preview",
                     "title": "SKILL.md Live Preview",
-                    "html": '<div id="skill-md-preview" class="code-wrap"><div class="code-head"><span>skills/omni-rust/SKILL.md</span></div><pre><code>__SKILL_MD_PREVIEW__</code></pre></div>',
+                    "html": '<div id="skill-md-preview" class="code-wrap"><div class="code-head"><span>skills/omni-rust/SKILL.md</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre class="code-pre-capped"><code>__SKILL_MD_PREVIEW__</code></pre></div>',
                 },
             ],
         },
@@ -464,8 +466,18 @@ cp -R skills/omni-rust ~/.agents/skills/omni-rust""",
       <g class="wiki-node" data-wiki-topic="gate" tabindex="0" role="button" aria-label="Filter audit gates" style="cursor:pointer"><rect x="680" y="34" width="120" height="52" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/><text x="740" y="65" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Gates (8)</text></g>
     </svg>
   </div>
-  <label for="wiki-filter-input" class="sr-only">Filter wiki entries</label>
-  <input id="wiki-filter-input" class="filter-input" type="search" placeholder="Filter crates, OR001-OR010, MSRV 1.80, G5, llvm-mca...">
+  <div class="chip-row" id="wiki-topic-chips" aria-label="Filter wiki category">
+    <button type="button" class="chip is-active" data-wiki-topic="all">All (49)</button>
+    <button type="button" class="chip" data-wiki-topic="crate">Crates (12)</button>
+    <button type="button" class="chip" data-wiki-topic="lint">Lints (10)</button>
+    <button type="button" class="chip" data-wiki-topic="version">Catalog (19)</button>
+    <button type="button" class="chip" data-wiki-topic="gate">Gates (8)</button>
+  </div>
+  <div class="wiki-toolbar">
+    <label for="wiki-filter-input" class="sr-only">Filter wiki entries</label>
+    <input id="wiki-filter-input" class="filter-input" type="search" placeholder="Filter crates, OR001-OR010, MSRV 1.80, G5, llvm-mca...">
+    <span id="wiki-count" class="badge" aria-live="polite">49 / 49</span>
+  </div>
   <div id="wiki-concept-grid" class="wiki-grid"></div>
 </div>""",
                 },
