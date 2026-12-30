@@ -4,3 +4,10 @@
 .DS_Store
 *.swp
 *.bak
+video/**/node_modules/
+video/**/out/
+video/**/.hyperframes/
+video/**/assets/audio/
+video/shared-shots/
+video/**/*.raw.wav
+web/__pycache__/

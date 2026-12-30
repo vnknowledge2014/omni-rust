@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Omni-Rust — Launch Commercial (27s)</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #050507;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1920" data-height="1080">
+      <div id="s1" class="scene-host" data-composition-id="s1" data-composition-src="compositions/01-ignition.html" data-start="0" data-duration="4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s2" class="scene-host" data-composition-id="s2" data-composition-src="compositions/02-problem.html" data-start="4" data-duration="3" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s3" class="scene-host" data-composition-id="s3" data-composition-src="compositions/03-rings.html" data-start="7" data-duration="3.5" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s4" class="scene-host" data-composition-id="s4" data-composition-src="compositions/04-borrow.html" data-start="10.5" data-duration="3.5" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s5" class="scene-host" data-composition-id="s5" data-composition-src="compositions/05-xray-dst.html" data-start="14" data-duration="3.5" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s6" class="scene-host" data-composition-id="s6" data-composition-src="compositions/06-silicon.html" data-start="17.5" data-duration="3.5" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s7" class="scene-host" data-composition-id="s7" data-composition-src="compositions/07-trust.html" data-start="21" data-duration="3" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="s8" class="scene-host" data-composition-id="s8" data-composition-src="compositions/08-finale.html" data-start="24" data-duration="3" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <audio id="bed" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="27" data-volume="0.90" data-fade-out="1.2" data-track-index="5"></audio>
+      <audio id="sfx-open" class="clip" src="assets/audio/sfx/whoosh.wav" data-start="0.15" data-duration="0.45" data-volume="0.42" data-track-index="6"></audio>
+      <audio id="sfx-s2" class="clip" src="assets/audio/sfx/whoosh.wav" data-start="3.82" data-duration="0.45" data-volume="0.52" data-track-index="6"></audio>
+      <audio id="sfx-s3" class="clip" src="assets/audio/sfx/swish.wav" data-start="6.88" data-duration="0.22" data-volume="0.48" data-track-index="6"></audio>
+      <audio id="sfx-s4" class="clip" src="assets/audio/sfx/whoosh.wav" data-start="10.32" data-duration="0.45" data-volume="0.48" data-track-index="6"></audio>
+      <audio id="sfx-click1" class="clip" src="assets/audio/sfx/click.wav" data-start="11.35" data-duration="0.05" data-volume="0.45" data-track-index="6"></audio>
+      <audio id="sfx-s5" class="clip" src="assets/audio/sfx/swish.wav" data-start="13.88" data-duration="0.22" data-volume="0.48" data-track-index="6"></audio>
+      <audio id="sfx-s5b" class="clip" src="assets/audio/sfx/swish.wav" data-start="15.63" data-duration="0.22" data-volume="0.46" data-track-index="6"></audio>
+      <audio id="sfx-s6-rise" class="clip" src="assets/audio/sfx/riser.wav" data-start="15.55" data-duration="2" data-volume="0.32" data-track-index="7"></audio>
+      <audio id="sfx-s6-hit" class="clip" src="assets/audio/sfx/hit.wav" data-start="17.52" data-duration="2.2" data-volume="0.34" data-track-index="6"></audio>
+      <audio id="sfx-s7" class="clip" src="assets/audio/sfx/whoosh.wav" data-start="20.82" data-duration="0.45" data-volume="0.48" data-track-index="6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 27 }, 0);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

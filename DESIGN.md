@@ -24,10 +24,10 @@ Bilingual EN/VI portal fusing a `type-only-statement` landing page (Epilogue, se
 - Buttons `0px` landing / `6px` Playground and docs; slabs `0px` / `data-ui` panels `6px`; status pills `999px`.
 
 ## Components
-- Editable headline input (`data-ui`), proportional timing bar, 4 flat-slab screenshot showcases, 50/50 statement split, cycling crate sentence, full-bleed CTA band, cropped-wordmark footer, 1px-underline tabs, native sliders.
+- Cinema hero with 27s 1080p launch commercial + modal lightbox theater, sticky GSAP scroll-reveal keynote stage (`hold: 2.2`, `phone: rest`), 34s 6-chapter feature demo theater, editable intent input (`data-ui`), timing bar, 4 flat-slab screenshots, 50/50 split, crate sentence, CTA band, cropped-wordmark footer.
 
 ## Motion & Game-Feel
-- Scroll-linked wordmark scale (`1.0 -> 0.94`), `IntersectionObserver` section entrances (`18px` rise, `180ms` ease-out), subtle drift, instant hovers. `transform`/`opacity` only under `prefers-reduced-motion: no-preference`.
+- Self-hosted GSAP 3.15 + ScrollTrigger + Lenis 1.3.26 (`prefers-reduced-motion` safe): sticky keynote frame expansion, scroll-linked wordmark scale, `IntersectionObserver` section entrances (`18px` rise, `180ms` ease-out). `transform`/`opacity` only.
 
 ## Do's and Don'ts
 - Do: `<= 2`-line headings, body `>= 16px`, contrast `>= 4.5:1`, inline SVG icons only.

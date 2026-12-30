@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; }
+    .s6-bg { position: absolute; inset: 0; background: #050507; }
+    .s6-glow {
+      position: absolute; left: 50%; top: 28%; width: 1300px; height: 640px;
+      margin: -320px 0 0 -650px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255,104,49,0.40) 0%, rgba(255,104,49,0.06) 48%, rgba(5,5,7,0) 72%);
+    }
+    .s6-hero {
+      position: absolute; left: 0; right: 0; top: 56px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .s6-num {
+      font-family: "Archivo Black", sans-serif; font-size: 210px; line-height: 0.88;
+      letter-spacing: -0.055em; color: #ff6831;
+    }
+    .s6-sub {
+      font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 600;
+      color: #f4f4f5; margin-top: 16px;
+    }
+    .s6-sub span { color: #a7ff9c; }
+    .s6-frame {
+      position: absolute; left: 160px; right: 160px; top: 380px; bottom: 48px;
+      border-radius: 22px; overflow: hidden; border: 2px solid rgba(255,104,49,0.45);
+      background: #111114;
+    }
+    .s6-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; display: block; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div class="s6-bg"></div>
+    <div id="s6-glow-el" class="s6-glow" data-layout-allow-overflow></div>
+    <div id="s6-hero-el" class="clip s6-hero" data-start="0" data-duration="3.5" data-track-index="1">
+      <div id="s6-n" class="s6-num">83.01×</div>
+      <div id="s6-s" class="s6-sub"><span>0 heap allocs</span> · 220 ns p50 vs 18,263 ns · skylake + apple-m3</div>
+    </div>
+    <div id="s6-frame-el" class="clip s6-frame" data-start="0" data-duration="3.5" data-track-index="2">
+      <img id="s6-img" src="assets/shots/silicon.png" alt="Dual-arch llvm-mca Silicon Twin and 83.01x SoA race" />
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-glow-el", { scale: 0.7, opacity: 0.25 }, { scale: 1.25, opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#s6-n", { scale: 1.22, opacity: 0, y: -24 }, { scale: 1, opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s6-s", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.30);
+    tl.fromTo("#s6-img", { scale: 1.0, y: 18 }, { scale: 1.07, y: -12, duration: 3.4, ease: "none" }, 0);
+    tl.to("#s6-n, #s6-s, #s6-img", { opacity: 0, duration: 0.22, ease: "power2.in" }, 3.26);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

@@ -12,31 +12,101 @@ from .render import callout, code_block, data_table, icon, toggletip
 
 
 def _home_hero_vi() -> str:
-    return f"""<section class="ts-hero" aria-label="Omni-Rust">
-  <div class="ts-corner ts-tl">
-    <p class="ts-hero-desc">Hệ sinh thái Rust cho AI Agent, bọc trực tiếp rustup, rustc và rust-analyzer thật.</p>
-    <a class="ts-btn-primary" href="learn/playground.html">Mở sân chơi</a>
+    return f"""<section class="ts-hero ts-hero-cinema" aria-label="Omni-Rust">
+  <header class="ts-hero-bar">
+    <a class="ts-brand-mini" href="index.html">Omni-Rust</a>
+    <nav class="ts-tr" aria-label="Chính">
+      <a href="#feature-demo">Demo</a>
+      <a href="getting-started/install.html">Cài đặt</a>
+      <a href="concepts/compiler-cal.html">Khái niệm</a>
+      <a href="learn/tour.html">Tour</a>
+      <a href="wiki/index.html">Wiki</a>
+      <a href="../index.html" aria-label="EN: Switch to English">EN</a>
+      <button type="button" id="theme-toggle" class="ts-icon-link theme-toggle" aria-label="Đổi giao diện"><span class="icon-sun">{icon("sun")}</span><span class="icon-moon">{icon("moon")}</span></button>
+      <button type="button" id="search-open" class="ts-icon-link" aria-label="Tìm tài liệu">{icon("search")}</button>
+      <button type="button" id="drawer-open" class="ts-icon-link ts-menu-only" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">{icon("menu")}</button>
+    </nav>
+  </header>
+  <div class="ts-hero-stage">
+    <div class="ts-hero-copy">
+      <h1 class="ts-wordmark-cinema ts-wordmark-scale">Omni-Rust</h1>
+      <p class="ts-hero-desc">Hệ sinh thái Rust cho AI Agent, bọc trực tiếp rustup, rustc và rust-analyzer thật.</p>
+      <div class="ts-hero-actions">
+        <button type="button" class="ts-btn-primary" id="open-launch-film">Xem video ra mắt</button>
+        <a class="ts-btn-ghost" href="learn/playground.html">Mở sân chơi</a>
+      </div>
+    </div>
+    <figure class="ts-cinema-box">
+      <video id="launch-film-video" class="ts-cinema-video" src="../assets/media/omni-rust-launch.mp4" poster="../assets/media/omni-rust-launch-poster.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Video quảng cáo Omni-Rust 27 giây"></video>
+      <div class="ts-cinema-bar">
+        <span class="ts-cinema-label">Video ra mắt · 0:27 · 1080p · 120 BPM</span>
+        <div class="ts-cinema-ctrls">
+          <button type="button" class="ts-ctrl-btn" id="hero-play-toggle" aria-pressed="false">Tạm dừng</button>
+          <button type="button" class="ts-ctrl-btn" id="hero-sound-toggle" aria-pressed="false">Bật tiếng</button>
+        </div>
+      </div>
+    </figure>
   </div>
-  <nav class="ts-corner ts-tr" aria-label="Chính">
-    <a href="getting-started/install.html">Cài đặt</a>
-    <a href="concepts/compiler-cal.html">Khái niệm</a>
-    <a href="learn/tour.html">Tour</a>
-    <a href="wiki/index.html">Wiki</a>
-    <a href="../index.html" aria-label="EN: Switch to English">EN</a>
-    <button type="button" id="theme-toggle" class="ts-icon-link theme-toggle" aria-label="Đổi giao diện"><span class="icon-sun">{icon("sun")}</span><span class="icon-moon">{icon("moon")}</span></button>
-    <button type="button" id="drawer-open" class="ts-icon-link ts-menu-only" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">{icon("menu")}</button>
-  </nav>
-  <div class="ts-hero-center">
-    <h1 class="ts-wordmark ts-wordmark-scale">Omni-Rust</h1>
+</section>
+
+<dialog id="film-lightbox" class="ts-lightbox" aria-label="Rạp video Omni-Rust">
+  <div class="ts-lb-head">
+    <div class="ts-lb-tabs" role="tablist" aria-label="Chọn video">
+      <button type="button" class="ts-lb-tab is-active" data-lb-src="../assets/media/omni-rust-launch.mp4" data-lb-poster="../assets/media/omni-rust-launch-poster.jpg">Video ra mắt · 0:27</button>
+      <button type="button" class="ts-lb-tab" data-lb-src="../assets/media/omni-rust-demo.mp4" data-lb-poster="../assets/media/omni-rust-demo-poster.jpg">Demo tính năng · 0:34</button>
+    </div>
+    <button type="button" id="lb-close" class="icon-btn" aria-label="Đóng video">{icon("close")}</button>
   </div>
-  <div class="ts-corner ts-bl">
-    <span>Edition 2024 · MSRV 1.88.0 · Apache-2.0</span>
+  <video id="lightbox-video" class="ts-lb-video" controls playsinline preload="none" width="1920" height="1080"></video>
+</dialog>
+
+<section id="keynote-scene" class="scene ts-keynote-scene" data-scene="keynote-reveal" data-options='{{"hold":2.2}}' aria-label="Điểm nổi bật kiến trúc Omni-Rust">
+  <div class="scene-stage ts-kn-stage">
+    <div class="ts-kn-frame">
+      <h2 class="ts-h2 ts-kn-head">Xây từ sự thật trình biên dịch</h2>
+      <div class="ts-kn-beats">
+        <div class="ts-kn-beat" data-move>
+          <strong class="ts-kn-stat">13/13 crate root</strong>
+          <span class="ts-kn-cap">Không unsafe trên toàn bộ control plane 4 vòng bọc rustup, rustc và rust-analyzer chính chủ.</span>
+        </div>
+        <div class="ts-kn-beat" data-move>
+          <strong class="ts-kn-stat">500 seed DST</strong>
+          <span class="ts-kn-cap">Lint AST OR001 đến OR010 (10/10 TPR, 0/10 FPR) kèm replay BLAKE3 khớp bit-exact.</span>
+        </div>
+        <div class="ts-kn-beat" data-move>
+          <strong class="ts-kn-stat">Nhanh 83.01×</strong>
+          <span class="ts-kn-cap">Mô hình hóa skylake và apple-m3 bằng llvm-mca với 0 lần cấp phát heap ở đường nóng.</span>
+        </div>
+      </div>
+      <div class="ts-kn-progress" aria-hidden="true">
+        <span class="ts-kn-track"><span class="ts-kn-bar"></span></span>
+        <span class="ts-kn-track"><span class="ts-kn-bar"></span></span>
+        <span class="ts-kn-track"><span class="ts-kn-bar"></span></span>
+      </div>
+    </div>
   </div>
-  <div class="ts-corner ts-br">
-    <a href="agents/agent-skill.html">Agent skill</a>
-    <a href="getting-started/architecture.html">Kiến trúc</a>
-    <button type="button" id="search-open" class="ts-text-btn" aria-label="Tìm tài liệu">Tìm</button>
+</section>
+
+<section class="ts-section ts-demo-section" id="feature-demo" aria-labelledby="ts-demo-h">
+  <div class="ts-demo-head">
+    <div>
+      <h2 id="ts-demo-h" class="ts-h2 ts-reveal">Sáu phòng lab trong 34 giây</h2>
+      <p class="ts-demo-sub">Chọn từng chương để tua thẳng tới màn demo thực tế kèm lệnh CLI tương ứng.</p>
+    </div>
+    <a class="ts-btn-primary" href="learn/playground.html" id="demo-open-lab">Mở lab trực tiếp</a>
   </div>
+  <figure class="ts-demo-frame">
+    <video id="demo-video" class="ts-demo-video" src="../assets/media/omni-rust-demo.mp4" poster="../assets/media/omni-rust-demo-poster.jpg" controls playsinline preload="metadata" width="1920" height="1080" aria-label="Video demo tính năng Omni-Rust 34 giây qua sáu phòng lab"></video>
+  </figure>
+  <div id="demo-chapters" class="ts-chapters" role="group" aria-label="Các chương video demo">
+    <button type="button" class="ts-chap-btn is-active" data-seek="0" data-end="6" data-cmd="omni-rustc borrow diag.json --source src/lib.rs --json" data-lab="learn/playground.html#borrow">Đồ thị borrow</button>
+    <button type="button" class="ts-chap-btn" data-seek="6" data-end="12" data-cmd="omni-rust lint . --json" data-lab="learn/playground.html#xray">X-Ray OR001-010</button>
+    <button type="button" class="ts-chap-btn" data-seek="12" data-end="17.5" data-cmd="omni-rustc layout --file src/types.rs --types Header,Frame --json" data-lab="learn/playground.html#layout">Layout &amp; ddmin</button>
+    <button type="button" class="ts-chap-btn" data-seek="17.5" data-end="23" data-cmd="omni-rust dst --seeds 500 --json" data-lab="learn/playground.html#dst">Replay DST</button>
+    <button type="button" class="ts-chap-btn" data-seek="23" data-end="28.5" data-cmd="omni-rust silicon spike --warmup 100 --samples 500 --json" data-lab="learn/playground.html#silicon">Silicon twin</button>
+    <button type="button" class="ts-chap-btn" data-seek="28.5" data-end="34" data-cmd="omni-rust receipt verify self-receipt.vc.json --pubkey self-pubkey.pem" data-lab="learn/playground.html#trust">Trust &amp; Cedar</button>
+  </div>
+  <pre class="ts-demo-cli"><code id="demo-cli-code">$ omni-rustc borrow diag.json --source src/lib.rs --json</code></pre>
 </section>"""
 
 

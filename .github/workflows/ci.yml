@@ -65,7 +65,7 @@ jobs:
         run: |
           python3 web/build_site.py --check
           python3 -m py_compile web/build_site.py web/serve.py
-          node --check web/app.js web/playground-data.js web/playground.js
+          node --check web/app.js web/playground-data.js web/playground.js web/assets/scenes/stage.js web/assets/scenes/keynote.js
       - name: Verify #![forbid(unsafe_code)] on all 13 control-plane roots
         run: |
           python3 - <<'PY'

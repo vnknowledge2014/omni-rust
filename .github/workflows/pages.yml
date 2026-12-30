@@ -37,7 +37,7 @@ jobs:
       - name: Build and strictly validate web portal
         run: |
           python3 -m py_compile web/build_site.py web/serve.py
-          node --check web/app.js web/playground-data.js web/playground.js
+          node --check web/app.js web/playground-data.js web/playground.js web/assets/scenes/stage.js web/assets/scenes/keynote.js
           python3 web/build_site.py
           python3 web/build_site.py --check
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

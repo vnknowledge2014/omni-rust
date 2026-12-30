@@ -209,7 +209,60 @@ def make_handler(bound_port: int):
             if not candidate.is_relative_to(WEB_DIR):
                 self._send_json(403, {"error": "Path traversal forbidden"})
                 return
+            if candidate.is_file() and candidate.suffix.lower() in (".mp4", ".webm", ".m4v", ".wav", ".mp3"):
+                self._serve_range_file(candidate)
+                return
             super().do_GET()
+
+        def _serve_range_file(self, fpath: Path) -> None:
+            file_size = fpath.stat().st_size
+            ctype = self.guess_type(str(fpath)) or "application/octet-stream"
+            range_hdr = self.headers.get("Range")
+            if range_hdr and range_hdr.startswith("bytes="):
+                spec = range_hdr[6:].split(",", 1)[0].strip()
+                start_s, _, end_s = spec.partition("-")
+                try:
+                    if start_s == "" and end_s:
+                        length = int(end_s)
+                        start = max(0, file_size - length)
+                        end = file_size - 1
+                    else:
+                        start = int(start_s)
+                        end = int(end_s) if end_s else file_size - 1
+                    if start < 0 or end < start or start >= file_size:
+                        self.send_response(416)
+                        self.send_header("Content-Range", f"bytes */{file_size}")
+                        self.end_headers()
+                        return
+                    end = min(end, file_size - 1)
+                except ValueError:
+                    self.send_response(400)
+                    self.end_headers()
+                    return
+                count = end - start + 1
+                self.send_response(206)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
+                self.send_header("Content-Length", str(count))
+                self.end_headers()
+                with fpath.open("rb") as fh:
+                    fh.seek(start)
+                    remaining = count
+                    while remaining > 0:
+                        chunk = fh.read(min(65536, remaining))
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
+                        remaining -= len(chunk)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(file_size))
+            self.end_headers()
+            with fpath.open("rb") as fh:
+                shutil.copyfileobj(fh, self.wfile)
 
         def do_POST(self) -> None:
             route = self.path.split("?", 1)[0]

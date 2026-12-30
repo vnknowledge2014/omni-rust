@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; }
+    .s3-bg { position: absolute; inset: 0; background: #070709; }
+    .s3-glow {
+      position: absolute; left: 50%; top: 58%; width: 1400px; height: 700px;
+      margin: -350px 0 0 -700px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255,104,49,0.22) 0%, rgba(167,255,156,0.08) 42%, rgba(7,7,9,0) 70%);
+    }
+    .s3-head {
+      position: absolute; left: 100px; right: 100px; top: 96px;
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .s3-title {
+      font-family: "Archivo Black", sans-serif; font-size: 92px; letter-spacing: -0.04em;
+      color: #ffffff; line-height: 0.98;
+    }
+    .s3-badge {
+      font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 600;
+      color: #a7ff9c; background: rgba(167,255,156,0.12); padding: 14px 28px;
+      border: 1.5px solid rgba(167,255,156,0.45); border-radius: 999px;
+    }
+    .s3-row {
+      position: absolute; left: 100px; right: 100px; top: 340px; height: 560px;
+      display: flex; gap: 28px; align-items: stretch;
+    }
+    .s3-card {
+      flex: 1; border-radius: 20px; padding: 40px 32px;
+      background: #111116; border: 1.5px solid rgba(255,255,255,0.14);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .s3-card.accent { border-color: #ff6831; background: #18100d; }
+    .s3-card.mint { border-color: #a7ff9c; background: #0d1610; }
+    .s3-tag { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 600; color: #ff7a47; }
+    .s3-card.mint .s3-tag { color: #a7ff9c; }
+    .s3-name { font-family: "Archivo Black", sans-serif; font-size: 38px; color: #ffffff; line-height: 1.08; margin: 14px 0; }
+    .s3-desc { font-size: 28px; line-height: 1.4; color: #d4d4d8; }
+    .s3-crates { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #a1a1aa; margin-top: 24px; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="s3-bg"></div>
+    <div class="s3-glow" data-layout-allow-overflow></div>
+    <div id="s3-head-el" class="clip s3-head" data-start="0" data-duration="3.5" data-track-index="1">
+      <div id="s3-t" class="s3-title">13/13 roots. Zero unsafe.</div>
+      <div id="s3-b" class="s3-badge">#![forbid(unsafe_code)]</div>
+    </div>
+    <div id="s3-row-el" class="clip s3-row" data-start="0" data-duration="3.5" data-track-index="2">
+      <div id="s3-c1" class="s3-card">
+        <div><div class="s3-tag">Ring 0 · Core</div><div class="s3-name">Pure Schemas &amp; VC</div><div class="s3-desc">Hardware catalog, version index, Ed25519 + BLAKE3 receipts.</div></div>
+        <div class="s3-crates">omni-rust-core</div>
+      </div>
+      <div id="s3-c2" class="s3-card">
+        <div><div class="s3-tag">Ring 1 · Ports</div><div class="s3-name">Scrubbed OS Boundary</div><div class="s3-desc">Clock, Fs, direct-argv Process, deterministic ChaCha8 Rng.</div></div>
+        <div class="s3-crates">omni-rust-ports</div>
+      </div>
+      <div id="s3-c3" class="s3-card accent">
+        <div><div class="s3-tag">Ring 2 · Engines</div><div class="s3-name">Architect, Borrow &amp; DST</div><div class="s3-desc">8-axis router, OR001-OR010 AST lints, 500-seed simulation.</div></div>
+        <div class="s3-crates">architect · borrow · dst</div>
+      </div>
+      <div id="s3-c4" class="s3-card mint">
+        <div><div class="s3-tag">Rings 3-4 · Live</div><div class="s3-name">Compiler, Silicon &amp; GAP</div><div class="s3-desc">LSP, llvm-mca, 6-tool MCP &amp; Cedar.</div></div>
+        <div class="s3-crates">up · compiler · silicon · protocol</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-t", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s3-b", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.2)" }, 0.25);
+    tl.fromTo("#s3-c1", { opacity: 0, y: 70, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power4.out" }, 0.28);
+    tl.fromTo("#s3-c2", { opacity: 0, y: 70, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power4.out" }, 0.42);
+    tl.fromTo("#s3-c3", { opacity: 0, y: 70, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power4.out" }, 0.56);
+    tl.fromTo("#s3-c4", { opacity: 0, y: 70, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power4.out" }, 0.70);
+    tl.to("#s3-c1, #s3-c2, #s3-c3, #s3-c4", { y: -12, duration: 2.0, ease: "none" }, 1.2);
+    tl.to("#s3-t, #s3-b, #s3-c1, #s3-c2, #s3-c3, #s3-c4", { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, 3.24);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

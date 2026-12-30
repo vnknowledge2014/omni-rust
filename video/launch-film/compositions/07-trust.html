@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; }
+    .s7-bg { position: absolute; inset: 0; background: #a7ff9c; }
+    .s7-dark { position: absolute; inset: 0; background: #070709; }
+    .s7-head {
+      position: absolute; left: 96px; right: 96px; top: 68px;
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .s7-title { font-family: "Archivo Black", sans-serif; font-size: 76px; letter-spacing: -0.04em; color: #ffffff; line-height: 1; }
+    .s7-title span { color: #a7ff9c; }
+    .s7-pills { display: flex; gap: 14px; font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 600; }
+    .s7-p { padding: 10px 20px; border-radius: 999px; background: #141418; color: #f4f4f5; border: 1.5px solid #2e2e36; }
+    .s7-p.lock { color: #f27c90; border-color: rgba(242,124,144,0.5); }
+    .s7-frame {
+      position: absolute; left: 96px; right: 96px; top: 196px; bottom: 56px;
+      border-radius: 20px; overflow: hidden; border: 2px solid rgba(167,255,156,0.35);
+      background: #111114;
+    }
+    .s7-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div class="s7-bg"></div>
+    <div id="s7-veil" class="s7-dark"></div>
+    <div id="s7-head-el" class="clip s7-head" data-start="0" data-duration="3" data-track-index="1">
+      <div id="s7-t" class="s7-title">Verified. <span>Fail-closed.</span></div>
+      <div id="s7-ps" class="s7-pills">
+        <span class="s7-p">W3C VC v2.0</span>
+        <span class="s7-p">~600 tok MCP</span>
+        <span class="s7-p lock">exit 3 · -32003</span>
+      </div>
+    </div>
+    <div id="s7-frame-el" class="clip s7-frame" data-start="0" data-duration="3" data-track-index="2">
+      <img id="s7-img" src="assets/shots/trust.png" alt="W3C VC tamper proof, port oracle, and Cedar wall" />
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-veil", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" }, 0.08);
+    tl.fromTo("#s7-t", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.16);
+    tl.fromTo("#s7-ps", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.28);
+    tl.fromTo("#s7-img", { scale: 1.0, opacity: 0.85 }, { scale: 1.06, opacity: 1, duration: 2.85, ease: "none" }, 0.1);
+    tl.to("#s7-t, #s7-ps, #s7-img", { opacity: 0, duration: 0.22, ease: "power2.in" }, 2.75);
+    window.__timelines["s7"] = tl;
+  </script>
+</template>

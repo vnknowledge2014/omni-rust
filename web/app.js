@@ -547,4 +547,116 @@
       reveals.forEach((el) => el.classList.add("is-in"));
     }
   }
+  // Apple-keynote hero video, lightbox theater, chaptered feature demo & Stage.js
+  const heroVideo = document.getElementById("launch-film-video");
+  const playToggle = document.getElementById("hero-play-toggle");
+  const soundToggle = document.getElementById("hero-sound-toggle");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroVideo && reducedMotion) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+    if (playToggle) {
+      playToggle.textContent = lang === "vi" ? "Phát" : "Play";
+      playToggle.setAttribute("aria-pressed", "true");
+    }
+  }
+  playToggle?.addEventListener("click", () => {
+    if (!heroVideo) return;
+    if (heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+      playToggle.textContent = lang === "vi" ? "Tạm dừng" : "Pause";
+      playToggle.setAttribute("aria-pressed", "false");
+    } else {
+      heroVideo.pause();
+      playToggle.textContent = lang === "vi" ? "Phát" : "Play";
+      playToggle.setAttribute("aria-pressed", "true");
+    }
+  });
+  soundToggle?.addEventListener("click", () => {
+    if (!heroVideo) return;
+    heroVideo.muted = !heroVideo.muted;
+    if (!heroVideo.muted && heroVideo.paused) heroVideo.play().catch(() => {});
+    soundToggle.textContent = heroVideo.muted
+      ? (lang === "vi" ? "Bật tiếng" : "Sound on")
+      : (lang === "vi" ? "Tắt tiếng" : "Mute");
+    soundToggle.setAttribute("aria-pressed", String(!heroVideo.muted));
+  });
+
+  const lightbox = document.getElementById("film-lightbox");
+  const lbVideo = document.getElementById("lightbox-video");
+  const lbOpenBtn = document.getElementById("open-launch-film");
+  const lbCloseBtn = document.getElementById("lb-close");
+  const lbTabs = Array.from(document.querySelectorAll(".ts-lb-tab"));
+  function loadLightboxSource(src, poster) {
+    if (!lbVideo) return;
+    lbVideo.src = src;
+    if (poster) lbVideo.poster = poster;
+    lbVideo.currentTime = 0;
+    lbVideo.muted = false;
+    lbVideo.play().catch(() => {});
+  }
+  lbOpenBtn?.addEventListener("click", () => {
+    if (!lightbox || !lbVideo) return;
+    heroVideo?.pause();
+    const first = lbTabs[0];
+    if (first) {
+      lbTabs.forEach((t) => t.classList.remove("is-active"));
+      first.classList.add("is-active");
+      loadLightboxSource(first.dataset.lbSrc || "", first.dataset.lbPoster || "");
+    }
+    lightbox.showModal();
+  });
+  lbTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      lbTabs.forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+      loadLightboxSource(tab.dataset.lbSrc || "", tab.dataset.lbPoster || "");
+    });
+  });
+  function closeLightbox() {
+    if (!lightbox) return;
+    lbVideo?.pause();
+    lightbox.close();
+    if (heroVideo && !reducedMotion && playToggle?.getAttribute("aria-pressed") !== "true") {
+      heroVideo.play().catch(() => {});
+    }
+  }
+  lbCloseBtn?.addEventListener("click", closeLightbox);
+  lightbox?.addEventListener("cancel", (ev) => {
+    ev.preventDefault();
+    closeLightbox();
+  });
+  lightbox?.addEventListener("click", (ev) => {
+    if (ev.target === lightbox) closeLightbox();
+  });
+
+  const demoVideo = document.getElementById("demo-video");
+  const demoCli = document.getElementById("demo-cli-code");
+  const demoLabLink = document.getElementById("demo-open-lab");
+  const chapBtns = Array.from(document.querySelectorAll("#demo-chapters .ts-chap-btn"));
+  function activateChapter(btn) {
+    chapBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+    if (demoCli && btn.dataset.cmd) demoCli.textContent = `$ ${btn.dataset.cmd}`;
+    if (demoLabLink && btn.dataset.lab) demoLabLink.href = btn.dataset.lab;
+  }
+  chapBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activateChapter(btn);
+      if (demoVideo) {
+        demoVideo.currentTime = Number(btn.dataset.seek || 0);
+        demoVideo.play().catch(() => {});
+      }
+    });
+  });
+  demoVideo?.addEventListener("timeupdate", () => {
+    const t = demoVideo.currentTime;
+    const hit = chapBtns.find((b) => t >= Number(b.dataset.seek || 0) && t < Number(b.dataset.end || 999));
+    if (hit && !hit.classList.contains("is-active")) activateChapter(hit);
+  });
+
+  if (window.Stage && typeof window.Stage.init === "function") {
+    window.Stage.smooth({ lerp: 0.11 });
+    window.Stage.init();
+    window.Stage.ready();
+  }
 })();

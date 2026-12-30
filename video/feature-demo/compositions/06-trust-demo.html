@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; }
+    .d6-bg { position: absolute; inset: 0; background: #08080b; }
+    .d6-hud { position: absolute; left: 72px; right: 72px; top: 44px; display: flex; justify-content: space-between; align-items: center; }
+    .d6-chap { display: inline-flex; align-items: center; gap: 14px; padding: 12px 24px; border-radius: 999px; background: #141418; border: 1.5px solid rgba(242,124,144,0.55); color: #ffffff; font-size: 24px; font-weight: 700; }
+    .d6-dot { width: 12px; height: 12px; border-radius: 50%; background: #f27c90; }
+    .d6-sub { font-size: 26px; color: #d4d4d8; font-weight: 500; }
+    .d6-stage { position: absolute; left: 72px; right: 72px; top: 126px; bottom: 112px; border-radius: 18px; overflow: hidden; border: 2px solid #26262a; background: #0b0b0d; }
+    .d6-img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+    .d6-spot { position: absolute; left: 260px; top: 265px; width: 410px; height: 220px; border: 3px solid #f27c90; border-radius: 12px; background: rgba(242,124,144,0.06); }
+    .d6-cli { position: absolute; left: 72px; right: 72px; bottom: 32px; height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; border-radius: 12px; background: #111116; border: 1.5px solid #26262a; font-family: "JetBrains Mono", monospace; font-size: 26px; color: #a7ff9c; }
+    .d6-cli span.note { font-family: "Outfit", sans-serif; color: #a1a1aa; font-size: 22px; }
+  </style>
+  <div id="root" data-composition-id="d6" data-width="1920" data-height="1080">
+    <div class="d6-bg"></div>
+    <div id="d6-hud-el" class="clip d6-hud" data-start="0" data-duration="5.5" data-track-index="1">
+      <div id="d6-c" class="d6-chap"><span class="d6-dot"></span>Trust, Port Oracle &amp; Cedar Wall</div>
+      <div id="d6-s" class="d6-sub">1-byte VC tamper rejected · HARD FORBID -32003</div>
+    </div>
+    <div id="d6-stage-el" class="clip d6-stage" data-start="0" data-duration="5.5" data-track-index="2">
+      <img id="d6-img" class="d6-img" src="assets/shots/trust.png" alt="Lab 6 Trust and Cedar Wall" />
+      <div id="d6-spot" class="d6-spot"></div>
+    </div>
+    <div id="d6-cli-el" class="clip d6-cli" data-start="0" data-duration="5.5" data-track-index="3">
+      <span id="d6-cmd">$ omni-rust receipt verify self-receipt.vc.json --pubkey self-pubkey.pem</span>
+      <span class="note">Lab 6 of 6 · Live Playground</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#d6-c", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 0.08);
+    tl.fromTo("#d6-s", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 0.16);
+    tl.fromTo("#d6-img", { scale: 1.0 }, { scale: 1.05, y: -10, duration: 5.3, ease: "none" }, 0);
+    tl.fromTo("#d6-spot", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 0.65);
+    tl.to("#d6-spot", { x: 430, borderColor: "#ff6831", duration: 0.85, ease: "power3.inOut" }, 2.1);
+    tl.to("#d6-spot", { x: 860, borderColor: "#a7ff9c", duration: 0.85, ease: "power3.inOut" }, 3.5);
+    tl.fromTo("#d6-cmd", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.3);
+    window.__timelines["d6"] = tl;
+  </script>
+</template>

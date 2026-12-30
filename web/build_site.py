@@ -43,6 +43,7 @@ CSP_CONTENT = (
     "script-src 'self' 'unsafe-inline'; "
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "img-src 'self' data:; "
+    "media-src 'self'; "
     "font-src 'self' https://fonts.gstatic.com; "
     "connect-src 'self'; "
     "base-uri 'self'; "
@@ -69,7 +70,21 @@ FAVICON_URI = (
 )
 
 EXPECTED_PAGE_IDS = {
-    "home": {"ts-intent-input", "ts-intent-output", "router-calc", "router-presets", "router-output", "gates", "visual-labs"},
+    "home": {
+        "launch-film-video",
+        "film-lightbox",
+        "keynote-scene",
+        "feature-demo",
+        "demo-video",
+        "demo-chapters",
+        "ts-intent-input",
+        "ts-intent-output",
+        "router-calc",
+        "router-presets",
+        "router-output",
+        "gates",
+        "visual-labs",
+    },
     "architecture": {"ring-explorer", "ring-chips", "ring-crates-grid"},
     "playground": {"pg-workbench", "pg-engine-bar", "pg-tablist", "pg-stage"},
     "primers": {"primer-stage-root"},
@@ -141,7 +156,19 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
 
     search_idx_asset = link_to_asset(slug, lang, f"search-index.{lang}.js")
     extra_scripts = ""
-    if slug == "playground":
+    extra_head = ""
+    pre_app_scripts = ""
+    if slug == "home":
+        extra_head = (
+            "<script>document.documentElement.classList.add('js')</script>"
+            f'<link rel="stylesheet" href="{esc(link_to_asset(slug, lang, "assets/scenes/stage.css"))}">'
+        )
+        pre_app_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "assets/vendor/gsap.min.js"))}"></script>'
+        pre_app_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "assets/vendor/ScrollTrigger.min.js"))}"></script>'
+        pre_app_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "assets/vendor/lenis.min.js"))}"></script>'
+        pre_app_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "assets/scenes/stage.js"))}"></script>'
+        pre_app_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "assets/scenes/keynote.js"))}"></script>'
+    elif slug == "playground":
         extra_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "playground-data.js"))}"></script>'
         extra_scripts += f'<script defer src="{esc(link_to_asset(slug, lang, "playground.js"))}"></script>'
     elif slug == "primers":
@@ -260,6 +287,7 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
   <link rel="alternate" hreflang="en" href="{esc(en_alt)}">
   <link rel="alternate" hreflang="vi" href="{esc(vi_alt)}">
   {GOOGLE_FONTS_LINK}
+  {extra_head}
   <link rel="stylesheet" href="{esc(link_to_asset(slug, lang, 'styles.css'))}">
   <title>{esc(page_title)}</title>
 </head>
@@ -285,6 +313,7 @@ def render_page(slug: str, lang: str, pdata: dict, skill_md_raw: str) -> str:
   {body_main}
 {footer_html}
   <script defer src="{esc(search_idx_asset)}"></script>
+  {pre_app_scripts}
   <script defer src="{esc(link_to_asset(slug, lang, 'app.js'))}"></script>
   {extra_scripts}
 </body>
@@ -568,6 +597,16 @@ def validate_site() -> list[str]:
         "assets/lab-xray.png",
         "assets/lab-dst.png",
         "assets/lab-silicon.png",
+        "assets/media/omni-rust-launch.mp4",
+        "assets/media/omni-rust-launch-poster.jpg",
+        "assets/media/omni-rust-demo.mp4",
+        "assets/media/omni-rust-demo-poster.jpg",
+        "assets/vendor/gsap.min.js",
+        "assets/vendor/ScrollTrigger.min.js",
+        "assets/vendor/lenis.min.js",
+        "assets/scenes/stage.css",
+        "assets/scenes/stage.js",
+        "assets/scenes/keynote.js",
         "playground-data.js",
         "playground.js",
         "primers.js",

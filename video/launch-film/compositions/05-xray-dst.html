@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Outfit", sans-serif; }
+    .s5-bg { position: absolute; inset: 0; background: #070709; }
+    .s5-panel { position: absolute; inset: 0; padding: 64px 96px 56px; display: flex; flex-direction: column; gap: 28px; }
+    .s5-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .s5-title { font-family: "Archivo Black", sans-serif; font-size: 72px; letter-spacing: -0.04em; color: #ffffff; line-height: 1; }
+    .s5-title span.orange { color: #ff6831; }
+    .s5-title span.mint { color: #a7ff9c; }
+    .s5-pill {
+      font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 600;
+      padding: 10px 22px; border-radius: 999px; background: #18181f; color: #a7ff9c;
+      border: 1.5px solid rgba(167,255,156,0.4);
+    }
+    .s5-frame { flex: 1; border-radius: 20px; overflow: hidden; border: 2px solid rgba(255,255,255,0.14); background: #111114; }
+    .s5-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div class="s5-bg"></div>
+    <div id="s5-a" class="clip s5-panel" data-start="0" data-duration="1.8" data-track-index="1">
+      <div class="s5-top">
+        <div id="s5-ta" class="s5-title">OR001-OR010 <span class="orange">X-Ray.</span></div>
+        <div id="s5-pa" class="s5-pill">10/10 TPR · 0/10 FPR</div>
+      </div>
+      <div class="s5-frame"><img id="s5-ia" src="assets/shots/xray.png" alt="AI-Slop X-Ray AST lint scanner" /></div>
+    </div>
+    <div id="s5-b" class="clip s5-panel" data-start="1.75" data-duration="1.75" data-track-index="2">
+      <div class="s5-top">
+        <div id="s5-tb" class="s5-title">500-Seed <span class="mint">DST Replay.</span></div>
+        <div id="s5-pb" class="s5-pill">477/500 caught · BLAKE3 exact</div>
+      </div>
+      <div class="s5-frame"><img id="s5-ib" src="assets/shots/dst.png" alt="500-seed deterministic simulation heatmap" /></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-ta", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.25, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s5-pa", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.2)" }, 0.14);
+    tl.fromTo("#s5-ia", { scale: 1.0 }, { scale: 1.06, duration: 1.72, ease: "none" }, 0);
+    tl.to("#s5-ta, #s5-pa, #s5-ia", { x: -80, opacity: 0, duration: 0.18, ease: "power3.in" }, 1.6);
+
+    tl.fromTo("#s5-tb", { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.25, ease: "power4.out" }, 1.77);
+    tl.fromTo("#s5-pb", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.2)" }, 1.85);
+    tl.fromTo("#s5-ib", { x: 60, scale: 1.02 }, { x: 0, scale: 1.08, duration: 1.68, ease: "power2.out" }, 1.75);
+    tl.to("#s5-tb, #s5-pb, #s5-ib", { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.28);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>
